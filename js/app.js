@@ -1,5 +1,7 @@
 (function(){
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
+var SKEY = 'revi5-progress-v1';
+var MAXES = { 'fr.discours.ddi':10, 'fr.discours.idd':6, 'fr.conj.choix':6, 'fr.conj.fill':8, 'fr.trainer':22 };
 function $(id){ return document.getElementById(id); }
 function app(){ return $('app'); }
 function norm(s){
@@ -17,8 +19,39 @@ function match(v, item){
   for(i=0;i<alts.length;i++){ if(n === norm(alts[i])) return true; }
   return false;
 }
+/* ---------- suivi des points (persistant sur l'appareil) ---------- */
+function loadScore(){ try { return JSON.parse(localStorage.getItem(SKEY)) || {}; } catch(e){ return {}; } }
+function saveScore(s){ try { localStorage.setItem(SKEY, JSON.stringify(s)); } catch(e){} }
+function addPoint(id){
+  var s = loadScore();
+  if(!s[id]){ s[id] = 1; saveScore(s); return true; }
+  return false;
+}
+function countPoints(prefix){
+  var s = loadScore(), n = 0;
+  for(var k in s){ if(k.indexOf(prefix) === 0) n++; }
+  return n;
+}
+function totalMax(){ var t = 0; for(var k in MAXES) t += MAXES[k]; return t; }
+function noteGlobale(){
+  var pts = countPoints('fr.');
+  var total = totalMax();
+  var note = Math.round(pts / total * 20 * 2) / 2;
+  return { pts: pts, total: total, note: note, minutes: pts * 5 };
+}
+/* ---------- vues ---------- */
 function home(){
-  var h = '<section class="hero"><h1>Bienvenue sur Révi5</h1><p>Choisis une matière pour réviser. Chaque module contient un cours clair puis des exercices interactifs corrigés immédiatement.</p></section><div class="grid">';
+  var g = noteGlobale();
+  var pct = Math.round(g.pts / g.total * 100);
+  var h = '<section class="hero"><h1>Bienvenue sur Révi5</h1><p>Choisis une matière pour réviser. Chaque bonne réponse rapporte 1 point, et 1 point = 5 minutes de jeu Fortnite gagnées.</p></section>';
+  h += '<section class="exo"><h2>Ma progression</h2>' +
+    '<div class="pbar"><span style="width:' + pct + '%"></span></div>' +
+    '<p class="score">' + g.pts + ' / ' + g.total + ' points' +
+    (g.pts ? ' — note globale : <b>' + g.note + ' / 20</b> — <b>' + g.minutes + ' min</b> de jeu Fortnite gagnées' : ' — commence à réviser pour gagner du temps de jeu !') +
+    '</p>' +
+    '<p style="font-size:.8rem; color:var(--muted); margin:.2rem 0 0">Détail : discours ' + countPoints('fr.discours.') + '/' + (MAXES['fr.discours.ddi']+MAXES['fr.discours.idd']) +
+    ' — conjugaison ' + countPoints('fr.conj.') + '+' + countPoints('fr.trainer') + '/' + (MAXES['fr.conj.choix']+MAXES['fr.conj.fill']+MAXES['fr.trainer']) + '</p></section>';
+  h += '<div class="grid">';
   var S = window.DATA.subjects;
   for(var i=0;i<S.length;i++){
     var s = S[i];
@@ -39,6 +72,7 @@ function subject(id){
     var M = window.DATA.modules[id];
     for(var j=0;j<M.length;j++){
       var m = M[j];
+      var pts = countPoints('fr.' + m.id + '.') + (m.id==='conjugaison' ? countPoints('fr.trainer') + countPoints('fr.conj.') : 0);
       h += '<a class="mod" href="#/' + id + '/' + m.id + '">' +
         '<span class="ic" style="background:' + m.color + '">' + m.ic + '</span>' +
         '<span><span class="mt">' + m.title + '</span><br><span class="md">' + m.desc + '</span></span></a>';
@@ -54,13 +88,21 @@ function modulePage(subj, modId){
   for(var i=0;i<M.length;i++){ if(M[i].id===modId) m=M[i]; }
   if(!m){ home(); return; }
   currentModule = m;
+  var max = modId === 'discours' ? (MAXES['fr.discours.ddi'] + MAXES['fr.discours.idd']) : (MAXES['fr.conj.choix'] + MAXES['fr.conj.fill'] + MAXES['fr.trainer']);
+  var pfx = modId === 'discours' ? 'fr.discours.' : 'fr.';
+  var pts = modId === 'discours' ? countPoints('fr.discours.') : countPoints('fr.conj.') + countPoints('fr.trainer');
   var h = '<a class="back" href="#/' + subj + '">← ' + m.title + '</a>' +
     '<h1>' + m.title + '</h1>' +
+    '<p class="score">' + pts + ' / ' + max + ' points gagnés dans ce module</p>' +
     '<div class="tabs"><button id="tab-cours" class="act" onclick="showTab(\'cours\')">Cours</button>' +
     '<button id="tab-exos" onclick="showTab(\'exos\')">Exercices</button></div>' +
     '<div id="view-cours"></div><div id="view-exos" style="display:none"></div>';
   app().innerHTML = h;
-  $('view-cours').innerHTML = '<section class="lesson">' + window.DATA.lessons[modId].join('') + '</section>';
+  $('view-cours').innerHTML = '<section class="lesson">' +
+    window.DATA.fiches[modId].join('') +
+    '<details class="big"><summary>📖 Cours détaillé</summary><div>' +
+    window.DATA.lessons[modId].join('') +
+    '</div></details></section>';
   renderExos(modId);
 }
 window.showTab = function(t){
@@ -90,8 +132,14 @@ window.checkTransform = function(key, i){
   var it = window.DATA.exos.discours[key][i];
   var v = $(key + '-in-' + i).value;
   var fb = $(key + '-fb-' + i);
-  fb.className = 'fb ' + (match(v, it) ? 'ok' : 'bad');
-  fb.innerHTML = match(v, it) ? "Bravo, c'est exactement ça !" : 'Pas encore. Vérifie : mots de liaison, pronoms, temps, indicateurs de temps et de lieu.';
+  var ok = match(v, it);
+  fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+  if(ok){
+    var isNew = addPoint('fr.discours.' + key + '.' + i);
+    fb.innerHTML = 'Bravo, c\u2019est exactement ça !' + (isNew ? ' +1 point (+' + 5 + ' min de jeu Fortnite)' : '');
+  } else {
+    fb.innerHTML = 'Pas encore. Vérifie : mots de liaison, pronoms, temps, indicateurs de temps et de lieu.';
+  }
   updateScore(key);
 };
 window.revealTransform = function(key, i){
@@ -121,7 +169,22 @@ function renderExos(modId){
     h += trainerExo();
   }
   v.innerHTML = h;
-  if(modId === 'conjugaison'){ buildTrainer(); var L = window.DATA.exos.conjugaison.fill; for(var z=0;z<L.length;z++){ var hd = $('fill-inputs-' + z); var it = L[z]; var segs = it.s.split(/\{[^}]+\}/); var marks = it.s.match(/\{[^}]+\}/g); var hh = ''; for(var y=0;y<marks.length;y++){ hh += '<div class="trainer-row"><span style="flex:1; font-size:.95rem">' + segs[y].trim() + '</span></div><div class="trainer-row"><span class="pn" style="width:auto">(' + marks[y].replace(/[{}]/g,'') + ')</span><input type="text" class="f-in" placeholder="verbe conjugué"></div>'; } hh += '<div class="trainer-row"><span style="flex:1; font-size:.95rem">' + segs[segs.length-1].trim() + '</span></div>'; hd.innerHTML = hh; } }
+  if(modId === 'conjugaison'){
+    buildTrainer();
+    var L = window.DATA.exos.conjugaison.fill;
+    for(var z=0;z<L.length;z++){
+      var hd = $('fill-inputs-' + z);
+      var it = L[z];
+      var segs = it.s.split(/\{[^}]+\}/);
+      var marks = it.s.match(/\{[^}]+\}/g);
+      var hh = '';
+      for(var y=0;y<marks.length;y++){
+        hh += '<div class="trainer-row"><span style="flex:1; font-size:.95rem">' + segs[y].trim() + '</span></div><div class="trainer-row"><span class="pn" style="width:auto">(' + marks[y].replace(/[{}]/g,'') + ')</span><input type="text" class="f-in" placeholder="verbe conjugué"></div>';
+      }
+      hh += '<div class="trainer-row"><span style="flex:1; font-size:.95rem">' + segs[segs.length-1].trim() + '</span></div>';
+      hd.innerHTML = hh;
+    }
+  }
 }
 function choiceExo(){
   var list = window.DATA.exos.conjugaison.choix;
@@ -137,7 +200,6 @@ function choiceExo(){
 }
 window.pickChoice = function(i, t){
   var it = window.DATA.exos.conjugaison.choix[i];
-  var btns = document.querySelectorAll('#view-exos .exo')[i+1] ? null : null;
   var exo = $('expl-' + i).parentNode;
   var buttons = exo.querySelectorAll('.choice button');
   var good = it.t === t;
@@ -146,7 +208,12 @@ window.pickChoice = function(i, t){
   if(!good){ buttons[t==='imparfait'?0:1].className += ' badpick'; }
   var ex = $('expl-' + i);
   ex.className = 'expl show';
-  ex.innerHTML = (good ? '<b>Correct !</b> ' : '<b>Raté.</b> ') + it.e;
+  var gained = '';
+  if(good){
+    var isNew = addPoint('fr.conj.choix.' + i);
+    gained = isNew ? ' +1 point (+5 min de jeu Fortnite)' : '';
+  }
+  ex.innerHTML = (good ? '<b>Correct !</b> ' : '<b>Raté.</b> ') + it.e + gained;
   var done = 0, all = window.DATA.exos.conjugaison.choix;
   for(var k=0;k<all.length;k++){
     var e = $('expl-' + k);
@@ -160,12 +227,8 @@ function fillExo(){
     '<p style="font-size:.85rem; color:var(--muted)">Conjugue le verbe entre parenthèses au temps qui convient (imparfait ou passé simple).</p>';
   for(var i=0;i<list.length;i++){
     var it = list[i];
-    var html = it.s.replace(/\{([^}]+)\}/g, function(m, inf){
-      var idx = 0;
-      return '</p><div class="row"><input type="text" class="fill-in" data-verb="' + inf + '" placeholder="' + inf + '"></div><p class="q" style="display:none">';
-    });
     h += '<div class="exo" style="box-shadow:none; border:1.5px solid #e2e8f0; margin:.5rem 0">' +
-      '<p class="q">' + (i+1) + '. ' + it.s.replace(/\{([^}]+)\}/g, '______ (<i>$1</i>)') + '</p>' +
+      '<p class="q">' + (i+1) + '. ' + it.s.replace(/\{([^}]+)\}/g, '______ (<i>$1</i>') + '</p>' +
       '<div id="fill-inputs-' + i + '"></div>' +
       '<div class="row" style="margin-top:.5rem"><button class="btn" onclick="checkFill(' + i + ')">Vérifier</button></div>' +
       '<div class="fb" id="fill-fb-' + i + '"></div></div>';
@@ -175,23 +238,6 @@ function fillExo(){
 window.checkFill = function(i){
   var it = window.DATA.exos.conjugaison.fill[i];
   var holder = $('fill-inputs-' + i);
-  if(!holder.hasChildNodes()){
-    var parts = it.s.split(/\{[^}]+\}/);
-    var html = '';
-    for(var k=0;k<parts.length-1;k++){
-      html += '<span>' + (k>0?'' :'') + '</span>';
-    }
-    var segs = it.s.split(/\{[^}]+\}/);
-    html = '';
-    for(var j=0;j<segs.length-1;j++){
-      html += '<div class="trainer-row"><span style="flex:1; font-size:.95rem">' + segs[j].trim() + '</span></div>' +
-              '<div class="trainer-row"><span class="pn" style="width:auto">(' + it.s.match(/\{[^}]+\}/g)[j].replace(/[{}]/g,'') + ')</span>' +
-              '<input type="text" class="f-in" placeholder="verbe conjugué"></div>';
-    }
-    html += '<div class="trainer-row"><span style="flex:1; font-size:.95rem">' + segs[segs.length-1].trim() + '</span></div>';
-    holder.innerHTML = html;
-    return;
-  }
   var inputs = holder.querySelectorAll('.f-in');
   var allOk = true, details = '';
   for(var n=0;n<inputs.length;n++){
@@ -201,7 +247,12 @@ window.checkFill = function(i){
   }
   var fb = $('fill-fb-' + i);
   fb.className = 'fb ' + (allOk ? 'ok' : 'bad');
-  fb.innerHTML = allOk ? 'Parfait ! ' + it.e : ('À revoir.' + details + '<br><i>' + it.e + '</i>');
+  if(allOk){
+    var isNew = addPoint('fr.conj.fill.' + i);
+    fb.innerHTML = 'Parfait ! ' + it.e + (isNew ? ' +1 point (+5 min de jeu Fortnite)' : '');
+  } else {
+    fb.innerHTML = 'À revoir.' + details + '<br><i>' + it.e + '</i>';
+  }
   var done = 0, L = window.DATA.exos.conjugaison.fill;
   for(var q=0;q<L.length;q++){
     var f = $('fill-fb-' + q);
@@ -214,7 +265,7 @@ function trainerExo(){
   var opt = '';
   for(var i=0;i<verbs.length;i++){ opt += '<option>' + verbs[i] + '</option>'; }
   return exoCard('Exercice 3 : entraîneur de conjugaison',
-    '<p style="font-size:.85rem; color:var(--muted)">Choisis un verbe et un temps, puis écris les six formes.</p>' +
+    '<p style="font-size:.85rem; color:var(--muted)">Choisis un verbe et un temps, puis écris les six formes. Un tableau sans faute = 1 point (chaque tableau ne compte qu\u2019une fois).</p>' +
     '<div class="row" style="margin:.4rem 0"><select id="tr-verb">' + opt + '</select>' +
     '<select id="tr-tense"><option>imparfait</option><option>passe simple</option></select>' +
     '<button class="btn" onclick="buildTrainer()">Charger</button></div>' +
@@ -225,8 +276,6 @@ function trainerExo(){
 }
 window.buildTrainer = function(){
   var g = $('tr-grid'); if(!g) return;
-  var verb = $('tr-verb').value, tense = $('tr-tense').value;
-  var forms = window.DATA.exos.conjugaison.verbs[tense][verb];
   var h = '';
   for(var i=0;i<6;i++){
     h += '<div class="trainer-row"><span class="pn">' + PRONOUNS[i] + '</span>' +
@@ -246,8 +295,14 @@ window.checkTrainer = function(){
     if(good) ok++;
   }
   var fb = $('tr-fb');
-  fb.className = 'fb ' + (ok===6 ? 'ok' : 'bad');
-  fb.innerHTML = ok===6 ? 'Sans faute, bravo !' : (ok + ' / 6 formes correctes. Les encadrées en rouge sont à revoir.');
+  if(ok===6){
+    var isNew = addPoint('fr.trainer.' + tense + '.' + verb);
+    fb.className = 'fb ok';
+    fb.innerHTML = 'Sans faute, bravo !' + (isNew ? ' +1 point (+5 min de jeu Fortnite)' : ' (point déjà gagné sur ce tableau)');
+  } else {
+    fb.className = 'fb bad';
+    fb.innerHTML = ok + ' / 6 formes correctes. Les encadrées en rouge sont à revoir.';
+  }
 };
 window.showTrainerAnswers = function(){
   var verb = $('tr-verb').value, tense = $('tr-tense').value;

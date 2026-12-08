@@ -13,6 +13,34 @@ modules: {
     {id:'conjugaison', title:'Passé simple / imparfait', desc:'Quand utiliser quel temps, conjugaison, 3 séries d’exercices', ic:'T', color:'#8b5cf6'}
   ]
 },
+fiches: {
+  discours: [
+    '<h2>Fiche synthétique — discours direct / indirect</h2>',
+    '<p><b>Discours direct</b> : les paroles exactes, entre guillemets « », après un verbe de parole et deux points.</p>',
+    '<p><b>Discours indirect</b> : paroles transformées, sans guillemets, introduites par <b>que</b> (affirmation) ou <b>si</b> (question).</p>',
+    '<table><tr><th>Direct</th><th>Indirect</th></tr>',
+    '<tr><td>je, tu, nous, vous</td><td>il/elle, ils/elles</td></tr>',
+    '<tr><td>présent</td><td>imparfait</td></tr>',
+    '<tr><td>passé composé</td><td>plus-que-parfait</td></tr>',
+    '<tr><td>futur</td><td>conditionnel</td></tr>',
+    '<tr><td>aujourd’hui</td><td>ce jour-là</td></tr>',
+    '<tr><td>hier</td><td>la veille</td></tr>',
+    '<tr><td>demain</td><td>le lendemain</td></tr>',
+    '<tr><td>maintenant / ici</td><td>alors / là</td></tr></table>',
+    '<div class="tip"><b>Règle d’or :</b> si le verbe introducteur est au passé, tout recule d’un cran (temps, pronoms, indicateurs).</div>'
+  ],
+  conjugaison: [
+    '<h2>Fiche synthétique — passé simple / imparfait</h2>',
+    '<table><tr><th>Imparfait</th><th>Passé simple</th></tr>',
+    '<tr><td>description, décor</td><td>action ponctuelle</td></tr>',
+    '<tr><td>action qui dure</td><td>actions successives</td></tr>',
+    '<tr><td>habitude (chaque été...)</td><td>événement daté (en 1515...)</td></tr></table>',
+    '<p><b>Imparfait</b> : radical de « nous » au présent + <b>-ais, -ais, -ait, -ions, -iez, -aient</b> (identique pour tous les groupes).</p>',
+    '<p><b>Passé simple</b> : 1er groupe <b>-ai, -as, -a, -âmes, -âtes, -èrent</b> ; 2e groupe <b>-is, -it, -irent</b>.</p>',
+    '<p><b>Irréguliers</b> : il <b>fut</b> (être), il <b>eut</b> (avoir), il <b>fit</b> (faire), il <b>prit</b> (prendre), il <b>vint</b> (venir), il <b>put</b> (pouvoir), il <b>vit</b> (voir), il <b>dit</b> (dire).</p>',
+    '<div class="tip"><b>Astuce image :</b> imparfait = la pelouse (le décor) ; passé simple = les buts du match (les actions qui comptent).</div>'
+  ]
+},
 lessons: {
   discours: [
     '<h2>1. Quest-ce que le discours direct ?</h2>',

@@ -68,3 +68,9 @@ select{padding:.55rem .6rem; border:1.5px solid #cbd5e1; border-radius:10px; fon
 .trainer-row input{flex:1}
 .soon{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:1.4rem; text-align:center; color:var(--muted)}
 ul{padding-left:1.2rem} li{margin:.25rem 0}
+.pbar{height:12px; background:#e2e8f0; border-radius:6px; overflow:hidden; margin:.6rem 0}
+.pbar>span{display:block; height:100%; background:linear-gradient(90deg,var(--primary),var(--cyan)); transition:width .4s}
+details.big{margin:.9rem 0 0; border:1.5px solid #e2e8f0; border-radius:12px; overflow:hidden}
+details.big summary{padding:.8rem 1rem; font-weight:800; background:#f8fafc; cursor:pointer; list-style-position:inside}
+details.big[open] summary{border-bottom:1.5px solid #e2e8f0}
+details.big>div{padding:0 .8rem}
