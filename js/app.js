@@ -721,7 +721,11 @@ try {
   var _ls = document.getElementById('lvl-switch');
   if(_ls){
     var _bs = _ls.querySelectorAll('button');
-    for(var _i=0; _i<_bs.length; _i++){ _bs[_i].className = (_bs[_i].getAttribute('data-lvl') === _lvl) ? 'on' : ''; }
+    for(var _i=0; _i<_bs.length; _i++){
+      var _b = _bs[_i];
+      _b.className = (_b.getAttribute('data-lvl') === _lvl) ? 'on' : '';
+      if(_b.getAttribute('data-lvl') === 'daron'){ _b.style.display = (_lvl === 'daron') ? '' : 'none'; }
+    }
   }
   var _sub = document.querySelector('.brand-sub');
   if(_sub){ _sub.textContent = (_lvl === '4') ? 'Révisions 4e' : (_lvl === 'daron' ? 'Mode Daron' : 'Révisions 5e'); }
