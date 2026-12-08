@@ -121,7 +121,7 @@ function renderExos(modId){
     h += trainerExo();
   }
   v.innerHTML = h;
-  if(modId === 'conjugaison'){ buildTrainer(); }
+  if(modId === 'conjugaison'){ buildTrainer(); var L = window.DATA.exos.conjugaison.fill; for(var z=0;z<L.length;z++){ var hd = $('fill-inputs-' + z); var it = L[z]; var segs = it.s.split(/\{[^}]+\}/); var marks = it.s.match(/\{[^}]+\}/g); var hh = ''; for(var y=0;y<marks.length;y++){ hh += '<div class="trainer-row"><span style="flex:1; font-size:.95rem">' + segs[y].trim() + '</span></div><div class="trainer-row"><span class="pn" style="width:auto">(' + marks[y].replace(/[{}]/g,'') + ')</span><input type="text" class="f-in" placeholder="verbe conjugué"></div>'; } hh += '<div class="trainer-row"><span style="flex:1; font-size:.95rem">' + segs[segs.length-1].trim() + '</span></div>'; hd.innerHTML = hh; } }
 }
 function choiceExo(){
   var list = window.DATA.exos.conjugaison.choix;
@@ -190,6 +190,7 @@ window.checkFill = function(i){
     }
     html += '<div class="trainer-row"><span style="flex:1; font-size:.95rem">' + segs[segs.length-1].trim() + '</span></div>';
     holder.innerHTML = html;
+    return;
   }
   var inputs = holder.querySelectorAll('.f-in');
   var allOk = true, details = '';
