@@ -540,7 +540,7 @@ function fillExo(){
   for(var i=0;i<list.length;i++){
     var it = list[i];
     h += '<div class="exo" style="box-shadow:none; border:1.5px solid #e2e8f0; margin:.5rem 0">' +
-      '<p class="q">' + (i+1) + '. ' + it.s.replace(/\{([^}]+)\}/g, '______ (<i>$1</i>') + '</p>' +
+      '<p class="q">' + (i+1) + '. ' + it.s.replace(/\{([^}]+)\}/g, '… (<i>$1</i>)') + '</p>' +
       '<div id="fill-inputs-' + i + '"></div>' +
       '<div class="row" style="margin-top:.5rem"><button class="btn" onclick="checkFill(' + i + ')">Vérifier</button></div>' +
       '<div class="fb" id="fill-fb-' + i + '"></div></div>';
@@ -636,6 +636,12 @@ function renderGenericExos(subj, modId){
   for(var f=0; f<lists.length; f++){
     if(lists[f].type === 'fill') genBuildFillInputs(modId, f);
   }
+  var sc = loadScore();
+  for(var a=0; a<lists.length; a++){
+    for(var b=0; b<lists[a].items.length; b++){
+      if(sc[genKey(subj, modId, a, b)]) window.genLock(subj, modId, a, b);
+    }
+  }
 }
 function genItems(subj, modId, li, L){
   var h = '';
@@ -645,18 +651,18 @@ function genItems(subj, modId, li, L){
     if(L.type === 'transform'){
       h += '<p class="q">' + (i+1) + '. ' + it.q + '</p>' +
         '<div class="row"><input type="text" id="gin-' + li + '-' + i + '" placeholder="Ta réponse">' +
-        '<button class="btn" onclick="checkGenTransform(\'' + subj + '\',\'' + modId + '\',' + li + ',' + i + ')">Vérifier</button></div>' +
+        '<button class="btn" id="gbtn-' + li + '-' + i + '" onclick="checkGenTransform(\'' + subj + '\',\'' + modId + '\',' + li + ',' + i + ')">Vérifier</button></div>' +
         '<div class="fb" id="gfb-' + li + '-' + i + '"></div>';
     } else if(L.type === 'choice'){
-      h += '<p class="q">' + (i+1) + '. ' + it.q + '</p><div class="choice">';
+      h += '<p class="q">' + (i+1) + '. ' + it.q + '</p><div class="choice" id="gch-' + li + '-' + i + '">';
       for(var o=0;o<it.opts.length;o++){
         h += '<button onclick="checkGenChoice(\'' + subj + '\',\'' + modId + '\',' + li + ',' + i + ',' + o + ')">' + it.opts[o] + '</button>';
       }
       h += '</div><div class="expl" id="gex-' + li + '-' + i + '"></div>';
     } else {
-      h += '<p class="q">' + (i+1) + '. ' + it.s.replace(/\{([^}]+)\}/g, '______ (<i>$1</i>') + '</p>' +
+      h += '<p class="q">' + (i+1) + '. ' + it.s.replace(/\{([^}]+)\}/g, '… (<i>$1</i>)') + '</p>' +
         '<div id="gin-' + li + '-' + i + '"></div>' +
-        '<div class="row" style="margin-top:.5rem"><button class="btn" onclick="checkGenFill(\'' + subj + '\',\'' + modId + '\',' + li + ',' + i + ')">Vérifier</button></div>' +
+        '<div class="row" style="margin-top:.5rem"><button class="btn" id="gbtn-' + li + '-' + i + '" onclick="checkGenFill(\'' + subj + '\',\'' + modId + '\',' + li + ',' + i + ')">Vérifier</button></div>' +
         '<div class="fb" id="gfb-' + li + '-' + i + '"></div>';
     }
     h += '</div>';
@@ -682,6 +688,26 @@ function genBuildFillInputs(modId, li){
   }
 }
 function genKey(subj, modId, li, i){ return 'g.' + subj + '.' + modId + '.' + li + '.' + i; }
+window.genLock = function(subj, modId, li, i){
+  var it = window.DATA.generic[modId].lists[li].items[i];
+  var btn = $('gbtn-' + li + '-' + i);
+  if(btn) btn.disabled = true;
+  var inp = $('gin-' + li + '-' + i);
+  if(inp){
+    var ins = inp.tagName === 'INPUT' ? [inp] : (inp.querySelectorAll ? inp.querySelectorAll('.gf-in') : []);
+    for(var k=0;k<ins.length;k++){ ins[k].readOnly = true; ins[k].style.borderColor = 'var(--ok)'; }
+  }
+  var ch = $('gch-' + li + '-' + i);
+  if(ch){
+    var bs = ch.querySelectorAll('button');
+    for(var b=0;b<bs.length;b++){ bs[b].disabled = true; if(b === it.a) bs[b].className = 'good'; }
+    var ex = $('gex-' + li + '-' + i);
+    if(ex && ex.className.indexOf('show') < 0){ ex.className = 'expl show'; ex.innerHTML = '<b>Réussie !</b> ' + it.e; }
+  }
+  var fb = $('gfb-' + li + '-' + i);
+  if(fb && fb.className.indexOf('ok') < 0){ fb.className = 'fb ok show'; fb.innerHTML = 'Question verrouillée — déjà réussie. ' + (it.e || ''); }
+  genUpdateScore(modId, li);
+};
 window.checkGenTransform = function(subj, modId, li, i){
   var it = window.DATA.generic[modId].lists[li].items[i];
   var v = $('gin-' + li + '-' + i).value;
@@ -690,6 +716,7 @@ window.checkGenTransform = function(subj, modId, li, i){
   fb.className = 'fb ' + (ok ? 'ok' : 'bad');
   if(ok){
     var isNew = addPoint(genKey(subj, modId, li, i));
+    window.genLock(subj, modId, li, i);
     fb.innerHTML = 'Bravo !' + (isNew ? ' +1 Révi point (+1 min de jeu)' : '') + (it.e ? ' ' + it.e : '');
   } else {
     fb.innerHTML = 'Pas encore, réessaie !' + (it.hint ? ' <i>Indice : ' + it.hint + '</i>' : '');
@@ -709,6 +736,7 @@ window.checkGenChoice = function(subj, modId, li, i, o){
   var gained = '';
   if(good){
     var isNew = addPoint(genKey(subj, modId, li, i));
+    window.genLock(subj, modId, li, i);
     gained = isNew ? ' +1 Révi point (+1 min de jeu)' : '';
   }
   ex.innerHTML = (good ? '<b>Correct !</b> ' : '<b>Raté.</b> ') + it.e + gained;
@@ -720,14 +748,19 @@ window.checkGenFill = function(subj, modId, li, i){
   var inputs = holder.querySelectorAll('.gf-in');
   var allOk = true, details = '';
   for(var n=0;n<inputs.length;n++){
-    var ok = norm(inputs[n].value) === norm(it.a[n]);
+    var acc = it.a[n];
+    if(inputs.length === 1) acc = it.a;
+    if(!Array.isArray(acc)) acc = [acc];
+    var ok = false;
+    for(var v=0;v<acc.length;v++){ if(norm(inputs[n].value) === norm(acc[v])){ ok = true; break; } }
     inputs[n].style.borderColor = ok ? 'var(--ok)' : 'var(--bad)';
-    if(!ok){ details += '<br>Réponse : <b>' + it.a[n] + '</b>'; allOk = false; }
+    if(!ok){ details += '<br>Réponse : <b>' + (Array.isArray(it.a[n]) ? it.a[n] : it.a[0]) + '</b>'; allOk = false; }
   }
   var fb = $('gfb-' + li + '-' + i);
   fb.className = 'fb ' + (allOk ? 'ok' : 'bad');
   if(allOk){
     var isNew = addPoint(genKey(subj, modId, li, i));
+    window.genLock(subj, modId, li, i);
     fb.innerHTML = 'Parfait ! ' + it.e + (isNew ? ' +1 Révi point (+1 min de jeu)' : '');
   } else {
     fb.innerHTML = 'À revoir.' + details + '<br><i>' + it.e + '</i>';
