@@ -335,11 +335,16 @@ window.adventDone = function(){
   try { return JSON.parse(localStorage.getItem('revi5-advent-' + (getActiveId() || 'invite')) || '{}'); } catch(e){ return {}; }
 };
 var MEDALS = [
-  { n:'Cailloux', ic:'\u{1FAA8}', c:'#9ca3af', at:0 },
-  { n:'Bois', ic:'\u{1FAB5}', c:'#a16207', at:10 },
-  { n:'Argent', ic:'\u{1F948}', c:'#64748b', at:25 },
-  { n:'Or', ic:'\u{1F947}', c:'#d97706', at:50 },
-  { n:'Diamant', ic:'\u{1F48E}', c:'#0891b2', at:100 }
+  { n:'Œuf', ic:'\u{1F95A}', c:'#9ca3af', at:0 },
+  { n:'Jeune', ic:'\u{1F331}', c:'#16a34a', at:1 },
+  { n:'Bronze', ic:'\u{1F949}', c:'#b45309', at:9 },
+  { n:'Argent', ic:'\u{1F948}', c:'#64748b', at:22 },
+  { n:'Or', ic:'\u{1F947}', c:'#d97706', at:42 },
+  { n:'Cristal', ic:'\u{1F48E}', c:'#0891b2', at:72 },
+  { n:'Élite', ic:'\u{2B50}', c:'#7c3aed', at:115 },
+  { n:'Champion', ic:'\u{1F3DF}', c:'#2563eb', at:171 },
+  { n:'Maître', ic:'\u{1F3C6}', c:'#dc2626', at:243 },
+  { n:'Légende', ic:'\u{1F409}', c:'#0f172a', at:444 }
 ];
 function badgesHtml(pts){
   var cur = 0;
@@ -350,7 +355,7 @@ function badgesHtml(pts){
     h += '<span class="medal' + (got ? ' got' : '') + (j === cur ? ' cur' : '') + '" style="--mc:' + t.c + '">' + t.ic + ' ' + t.n + '</span>';
   }
   var nx = MEDALS[cur + 1];
-  h += '<span class="medal-next">' + (nx ? nx.ic + ' Prochaine : ' + nx.n + ' à ' + nx.at + ' Révi points' : '\u{1F48E} Diamant atteint !') + '</span>';
+  h += '<span class="medal-next">' + (nx ? nx.ic + ' Prochaine : ' + nx.n + ' à ' + nx.at + ' Révi points' : '\u{1F409} Légende atteinte !') + '</span>';
   return h;
 }
 window.dailyPick = function(o){
