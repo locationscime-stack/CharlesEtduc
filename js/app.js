@@ -258,13 +258,55 @@ window.logoutProfile = function(){
   refreshChip();
   route();
 };
+function adventNow(){ return new Date(Date.now() + 3600000 - 7 * 3600000); }
 function todayStr(){
-  var d = new Date();
-  return d.getFullYear() + '-' + ('0' + (d.getMonth()+1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  var d = adventNow();
+  return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth()+1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2);
 }
-window.dailyIndex = function(){
-  return Math.floor(Date.now() / 86400000) % window.DATA.daily.items.length;
+var MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+window.frenchDate = function(str){
+  var p = String(str).split('-');
+  return parseInt(p[2], 10) + ' ' + MOIS[parseInt(p[1], 10) - 1];
 };
+window.adventWindow = function(){
+  var d = adventNow();
+  var m = d.getUTCMonth() + 1, day = d.getUTCDate();
+  return (m === 12 && day >= 1 && day <= 24) ? day : 0;
+};
+window.dailyIndex = function(){
+  return Math.floor((Date.now() + 3600000 - 7 * 3600000) / 86400000) % window.DATA.daily.items.length;
+};
+window.adventLog = function(dateStr, idx, ok){
+  try {
+    var k = 'revi5-advent-' + (getActiveId() || 'invite');
+    var log = {};
+    try { log = JSON.parse(localStorage.getItem(k) || '{}'); } catch(e){}
+    log[dateStr] = { i: idx, ok: ok ? 1 : 0, mod: (window.DATA.daily.items[idx] || {}).mod || '' };
+    localStorage.setItem(k, JSON.stringify(log));
+  } catch(e){}
+};
+window.adventDone = function(){
+  try { return JSON.parse(localStorage.getItem('revi5-advent-' + (getActiveId() || 'invite')) || '{}'); } catch(e){ return {}; }
+};
+var MEDALS = [
+  { n:'Cailloux', ic:'\u{1FAA8}', c:'#9ca3af', at:0 },
+  { n:'Bois', ic:'\u{1FAB5}', c:'#a16207', at:10 },
+  { n:'Argent', ic:'\u{1F948}', c:'#64748b', at:25 },
+  { n:'Or', ic:'\u{1F947}', c:'#d97706', at:50 },
+  { n:'Diamant', ic:'\u{1F48E}', c:'#0891b2', at:100 }
+];
+function badgesHtml(pts){
+  var cur = 0;
+  for(var i=0;i<MEDALS.length;i++){ if(pts >= MEDALS[i].at) cur = i; }
+  var h = '';
+  for(var j=0;j<MEDALS.length;j++){
+    var t = MEDALS[j], got = pts >= t.at;
+    h += '<span class="medal' + (got ? ' got' : '') + (j === cur ? ' cur' : '') + '" style="--mc:' + t.c + '">' + t.ic + ' ' + t.n + '</span>';
+  }
+  var nx = MEDALS[cur + 1];
+  h += '<span class="medal-next">' + (nx ? nx.ic + ' Prochaine : ' + nx.n + ' à ' + nx.at + ' Révi points' : '\u{1F48E} Diamant atteint !') + '</span>';
+  return h;
+}
 window.dailyPick = function(o){
   var it = window.DATA.daily.items[window.dailyIndex()];
   var wrap = $('daily-choice');
@@ -272,11 +314,12 @@ window.dailyPick = function(o){
   var good = it.a === o;
   for(var b=0;b<buttons.length;b++){ buttons[b].className = b === it.a ? 'good' : ''; }
   if(!good){ buttons[o].className += ' badpick'; }
+  window.adventLog(todayStr(), window.dailyIndex(), good);
   var fb = $('daily-fb');
   fb.className = 'fb ' + (good ? 'ok' : 'bad');
   if(good){
     var isNew = addPoint('bonus' + getLevel() + '.' + todayStr(), window.DATA.daily.bonus);
-    fb.innerHTML = isNew ? 'Bravo, +2 Révi points bonus ! Reviens demain pour un nouvel exercice.' : 'Bonus déjà gagné aujourd’hui.';
+    fb.innerHTML = isNew ? 'Bravo, fenêtre ouverte : +2 Révi points bonus ! Nouvelle fenêtre demain matin à 7h.' : 'Bonus déjà gagné aujourd’hui.';
   } else {
     fb.innerHTML = 'Pas ça. ' + it.e;
   }
@@ -293,6 +336,7 @@ function home(){
     '<p class="score">' + g.pts + ' / ' + g.total + ' Révi points' +
     (g.pts ? ' — note globale : <b>' + g.note + ' / 20</b> — <b>' + g.minutes + ' min</b> de jeu Fortnite gagnées' + (g.minutes >= 120 ? ' (maximum atteint !)' : '') : ' — commence à réviser pour gagner du temps de jeu !') +
     '</p>' +
+    '<div class="medals">' + badgesHtml(g.pts) + '</div>' +
     '<p style="font-size:.8rem; color:var(--muted); margin:.2rem 0 0">' + (function(){
     var det = [];
     var SS = window.DATA.subjects;
@@ -305,13 +349,16 @@ function home(){
   if(window.DATA.daily){
     var dIt = window.DATA.daily.items[window.dailyIndex()];
     var dAlready = !!loadScore()['bonus' + getLevel() + '.' + todayStr()];
-    h += '<section class="exo quest"><h2><span class="qnew">NOUVELLE QUÊTE !</span>Exercice du jour — ' + dIt.mod + '</h2>' +
+    var aw = window.adventWindow();
+    var dLog = window.adventDone();
+    var dDone = 0; for(var dkk in dLog){ if(dLog[dkk].ok) dDone++; }
+    h += '<section class="exo quest"><h2><span class="qnew">' + (aw ? 'AVENT !' : 'NOUVELLE QUÊTE !') + '</span>' + (aw ? 'Calendrier de l’Avent — fenêtre n°' + aw : 'Exercice du jour') + ' — ' + frenchDate(todayStr()) + ' — ' + dIt.mod + '</h2>' +
       '<p class="q">' + dIt.q + '</p><div class="choice" id="daily-choice">';
     for(var dq=0; dq<dIt.opts.length; dq++){
       h += '<button' + (dAlready ? ' disabled' : '') + ' onclick="dailyPick(' + dq + ')">' + dIt.opts[dq] + '</button>';
     }
-    h += '</div><div class="' + (dAlready ? 'fb info show' : 'fb') + '" id="daily-fb">' + (dAlready ? 'Bonus déjà gagné aujourd’hui — reviens demain !' : '') + '</div>' +
-      '<p style="font-size:.8rem; color:var(--muted)">Nouvel exercice chaque matin à 7h. Réponse juste : +2 Révi points bonus.</p></section>';
+    h += '</div><div class="' + (dAlready ? 'fb info show' : 'fb') + '" id="daily-fb">' + (dAlready ? 'Fenêtre déjà ouverte aujourd’hui — reviens demain à 7h !' : '') + '</div>' +
+      '<p style="font-size:.8rem; color:var(--muted)">Aujourd’hui : ' + frenchDate(todayStr()) + '. Nouvelle fenêtre chaque matin à 7h. Réponse juste : +2 Révi points bonus. Quêtes réussies : ' + dDone + '.</p></section>';
   }
   h += '<div class="grid">';
   var S = window.DATA.subjects;
