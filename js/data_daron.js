@@ -13,7 +13,8 @@ modules: {
   histecco: [
     {id:'industries', title:'Les révolutions industrielles', desc:'Vapeur, électricité, pétrole, numérique', ic:'I', color:'#0ea5e9'},
     {id:'crises', title:'Les grandes crises', desc:'De 1929 aux subprimes, New Deal', ic:'C', color:'#0ea5e9'},
-    {id:'monnaies', title:'Histoire de la monnaie', desc:'Du troc à l’euro : étalon-or, Bretton Woods', ic:'M', color:'#0ea5e9'}
+    {id:'monnaies', title:'Histoire de la monnaie', desc:'Du troc à l’euro : étalon-or, Bretton Woods', ic:'M', color:'#0ea5e9'},
+    {id:'rgpd', title:'RGPD et données perso', desc:'Consentement, droits, CNIL, sanctions', ic:'R', color:'#0ea5e9'}
   ],
   philo: [
     {id:'antiquite', title:'Socrate, Platon, Aristote', desc:'Maïeutique, allégorie de la caverne, eudémonisme', ic:'A', color:'#8b5cf6'},
@@ -21,6 +22,13 @@ modules: {
   ]
 },
 fiches: {
+  rgpd: [
+    '<h2>Fiche — RGPD</h2>',
+    '<p><b>Règlement Général sur la Protection des Données</b> (UE 2016/679), en vigueur depuis le <b>25 mai 2018</b>, applicable à toute organisation traitant des données de résidents de l’UE.</p>',
+    '<p><b>Principes</b> : objectif précis et légitime, durée limitée, minimisation — on ne collecte que le nécessaire. Tout traitement repose sur un <b>fondement légal</b> (consentement, contrat, obligation légale, intérêt légitime…).</p>',
+    '<p><b>Droits des personnes</b> : information, accès, rectification, effacement (droit à l’oubli), portabilité, opposition, limitation.</p>',
+    '<p><b>Sanctions</b> : jusqu’à <b>20 M€ ou 4 % du chiffre d’affaires mondial</b>. En France, l’autorité de contrôle est la <b>CNIL</b>.</p>'
+  ],
   interets: [
     '<h2>Fiche — intérêts</h2>',
     '<p><b>Intérêts simples</b> (calculés sur le capital initial) : <b>V = V0 × (1 + t × n)</b>. Court terme.</p>',
@@ -146,6 +154,23 @@ lessons: {
   ]
 },
 generic: {
+  rgpd: { lists: [
+    {type:'choice', title:'Question de cours', items:[
+      {q:'Le RGPD est en vigueur depuis :', opts:['25 mai 2018','1er janvier 2000','juillet 2023'], a:0, e:'Règlement UE 2016/679, applicable le 25 mai 2018.'},
+      {q:'L’autorité de contrôle en France est :', opts:['la BCE','la CNIL','l’INSEE'], a:1, e:'Commission Nationale de l’Informatique et des Libertés.'},
+      {q:'Le « droit à l’oubli » correspond au droit :', opts:['d’effacement','de propriété','de vote'], a:0, e:'Demander la suppression de ses données personnelles.'},
+      {q:'Amende maximale :', opts:['20 M€ ou 4 % du CA mondial','1 000 €','10 % du CA français'], a:0, e:'Le plus élevé des deux s’applique.'},
+      {q:'La minimisation signifie :', opts:['collecter toutes les données possibles','ne collecter que le nécessaire','tout anonymiser'], a:1, e:'Limiter les données à ce qui est strictement nécessaire.'},
+      {q:'Un traitement doit reposer sur :', opts:['l’humeur du dirigeant','un fondement légal','une majorité des actionnaires'], a:1, e:'Consentement, contrat, obligation légale, intérêt légitime… au choix parmi les 6.'}
+    ]},
+    {type:'fill', title:'À retenir', items:[
+      {q:'Le sigle RGPD signifie Règlement Général sur la Protection des {}', a:['Données'], e:'Données personnelles des résidents de l’UE.'},
+      {q:'En France, l’autorité de contrôle du RGPD est la {}', a:['CNIL'], e:'Commission Nationale de l’Informatique et des Libertés.'},
+      {q:'L’amende maximale est de 20 millions d’euros ou {} % du chiffre d’affaires mondial', a:['4'], e:'Le plus élevé des deux s’applique.'},
+      {q:'Le droit à l’{} permet de demander la suppression de ses données', a:['oubli'], e:'Appelé aussi droit d’effacement.'},
+      {q:'Le RGPD s’applique depuis le {} mai 2018', a:['25'], e:'Vingt-cinq mai 2018.'}
+    ]}
+  ]},
   interets: { lists: [
     {type:'choice', title:'Question de cours', items:[
       {q:'Les intérêts simples sont calculés sur :', opts:['le capital initial uniquement','le capital + les intérêts passés','la dernière mensualité'], a:0, e:'Toujours V0 : c’est la différence avec les composés.'},
