@@ -116,7 +116,7 @@ function noteGlobale(){
   var pts = countPoints('');
   var total = totalMax();
   var note = Math.min(20, Math.round(pts / total * 20 * 2) / 2);
-  return { pts: pts, total: total, note: note, minutes: pts * 5 };
+  return { pts: pts, total: total, note: note, minutes: Math.min(pts * 5, 120) };
 }
 /* ---------- vues ---------- */
 function renderProfiles(){
@@ -291,7 +291,7 @@ function home(){
   h += '<section class="exo"><h2>Ma progression</h2>' +
     '<div class="pbar"><span style="width:' + pct + '%"></span></div>' +
     '<p class="score">' + g.pts + ' / ' + g.total + ' points' +
-    (g.pts ? ' — note globale : <b>' + g.note + ' / 20</b> — <b>' + g.minutes + ' min</b> de jeu Fortnite gagnées' : ' — commence à réviser pour gagner du temps de jeu !') +
+    (g.pts ? ' — note globale : <b>' + g.note + ' / 20</b> — <b>' + g.minutes + ' min</b> de jeu Fortnite gagnées' + (g.minutes >= 120 ? ' (maximum atteint !)' : '') : ' — commence à réviser pour gagner du temps de jeu !') +
     '</p>' +
     '<p style="font-size:.8rem; color:var(--muted); margin:.2rem 0 0">' + (function(){
     var det = [];
