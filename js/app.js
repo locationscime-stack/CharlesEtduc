@@ -116,7 +116,7 @@ function noteGlobale(){
   var pts = countPoints('');
   var total = totalMax();
   var note = Math.min(20, Math.round(pts / total * 20 * 2) / 2);
-  return { pts: pts, total: total, note: note, minutes: Math.min(pts * 5, 120) };
+  return { pts: pts, total: total, note: note, minutes: Math.min(pts, 120) };
 }
 /* ---------- vues ---------- */
 function renderProfiles(){
@@ -276,7 +276,7 @@ window.dailyPick = function(o){
   fb.className = 'fb ' + (good ? 'ok' : 'bad');
   if(good){
     var isNew = addPoint('bonus' + getLevel() + '.' + todayStr(), window.DATA.daily.bonus);
-    fb.innerHTML = isNew ? 'Bravo, +2 points bonus ! Reviens demain pour un nouvel exercice.' : 'Bonus déjà gagné aujourd’hui.';
+    fb.innerHTML = isNew ? 'Bravo, +2 Révi points bonus ! Reviens demain pour un nouvel exercice.' : 'Bonus déjà gagné aujourd’hui.';
   } else {
     fb.innerHTML = 'Pas ça. ' + it.e;
   }
@@ -287,10 +287,10 @@ function home(){
   var p = getActiveProfile();
   var h = '<section class="hero"><span class="hero-tag">SAISON 1 — NOUVELLES QUÊTES</span><h1>Bienvenue sur Révi5</h1>' +
     '<p>' + (p ? 'Profil : <b>' + esc(p.name) + '</b> (code ' + esc(p.code) + ') — ' : '') +
-    'chaque bonne réponse rapporte 1 point, et 1 point = 5 minutes de jeu Fortnite gagnées.</p></section>';
+    'chaque bonne réponse rapporte 1 Révi point, et 1 Révi point = 1 minute de jeu gagnée (120 min max).</p></section>';
   h += '<section class="exo"><h2>Ma progression</h2>' +
     '<div class="pbar"><span style="width:' + pct + '%"></span></div>' +
-    '<p class="score">' + g.pts + ' / ' + g.total + ' points' +
+    '<p class="score">' + g.pts + ' / ' + g.total + ' Révi points' +
     (g.pts ? ' — note globale : <b>' + g.note + ' / 20</b> — <b>' + g.minutes + ' min</b> de jeu Fortnite gagnées' + (g.minutes >= 120 ? ' (maximum atteint !)' : '') : ' — commence à réviser pour gagner du temps de jeu !') +
     '</p>' +
     '<p style="font-size:.8rem; color:var(--muted); margin:.2rem 0 0">' + (function(){
@@ -300,7 +300,7 @@ function home(){
       var sp = countPoints('g.' + SS[d].id + '.') + (SS[d].id === 'francais' ? countPoints('fr.') : 0);
       if(sp > 0) det.push(SS[d].name + ' : ' + sp);
     }
-    return det.length ? 'Points par matière — ' + det.join(' · ') : 'Des points à gagner dans toutes les matières';
+    return det.length ? 'Révi points par matière — ' + det.join(' · ') : 'Des points à gagner dans toutes les matières';
   })() + '</p></section>';
   if(window.DATA.daily){
     var dIt = window.DATA.daily.items[window.dailyIndex()];
@@ -311,7 +311,7 @@ function home(){
       h += '<button' + (dAlready ? ' disabled' : '') + ' onclick="dailyPick(' + dq + ')">' + dIt.opts[dq] + '</button>';
     }
     h += '</div><div class="' + (dAlready ? 'fb info show' : 'fb') + '" id="daily-fb">' + (dAlready ? 'Bonus déjà gagné aujourd’hui — reviens demain !' : '') + '</div>' +
-      '<p style="font-size:.8rem; color:var(--muted)">Nouvel exercice chaque matin à 7h. Réponse juste : +2 points bonus.</p></section>';
+      '<p style="font-size:.8rem; color:var(--muted)">Nouvel exercice chaque matin à 7h. Réponse juste : +2 Révi points bonus.</p></section>';
   }
   h += '<div class="grid">';
   var S = window.DATA.subjects;
@@ -357,7 +357,7 @@ function modulePage(subj, modId){
   }
   var h = '<a class="back" href="#/' + subj + '">← ' + m.title + '</a>' +
     '<h1 class="banner" style="--bc:' + m.color + '">' + m.title.toUpperCase() + '</h1>' +
-    '<p class="score">' + pts + ' / ' + max + ' points gagnés dans ce module</p>' +
+    '<p class="score">' + pts + ' / ' + max + ' Révi points gagnés dans ce module</p>' +
     '<div class="tabs"><button id="tab-cours" class="act" onclick="showTab(\'cours\')">Cours</button>' +
     '<button id="tab-exos" onclick="showTab(\'exos\')">Exercices</button></div>' +
     '<div id="view-cours"></div><div id="view-exos" style="display:none"></div>';
@@ -400,7 +400,7 @@ window.checkTransform = function(key, i){
   fb.className = 'fb ' + (ok ? 'ok' : 'bad');
   if(ok){
     var isNew = addPoint('fr.discours.' + key + '.' + i);
-    fb.innerHTML = 'Bravo, c\u2019est exactement ça !' + (isNew ? ' +1 point (+5 min de jeu Fortnite)' : '');
+    fb.innerHTML = 'Bravo, c\u2019est exactement ça !' + (isNew ? ' +1 Révi point (+1 min de jeu)' : '');
   } else {
     fb.innerHTML = 'Pas encore. Vérifie : mots de liaison, pronoms, temps, indicateurs de temps et de lieu.';
   }
@@ -476,7 +476,7 @@ window.pickChoice = function(i, t){
   var gained = '';
   if(good){
     var isNew = addPoint('fr.conj.choix.' + i);
-    gained = isNew ? ' +1 point (+5 min de jeu Fortnite)' : '';
+    gained = isNew ? ' +1 Révi point (+1 min de jeu)' : '';
   }
   ex.innerHTML = (good ? '<b>Correct !</b> ' : '<b>Raté.</b> ') + it.e + gained;
   var done = 0, all = window.DATA.exos.conjugaison.choix;
@@ -514,7 +514,7 @@ window.checkFill = function(i){
   fb.className = 'fb ' + (allOk ? 'ok' : 'bad');
   if(allOk){
     var isNew = addPoint('fr.conj.fill.' + i);
-    fb.innerHTML = 'Parfait ! ' + it.e + (isNew ? ' +1 point (+5 min de jeu Fortnite)' : '');
+    fb.innerHTML = 'Parfait ! ' + it.e + (isNew ? ' +1 Révi point (+1 min de jeu)' : '');
   } else {
     fb.innerHTML = 'À revoir.' + details + '<br><i>' + it.e + '</i>';
   }
@@ -563,7 +563,7 @@ window.checkTrainer = function(){
   if(ok===6){
     var isNew = addPoint('fr.trainer.' + tense + '.' + verb);
     fb.className = 'fb ok';
-    fb.innerHTML = 'Sans faute, bravo !' + (isNew ? ' +1 point (+5 min de jeu Fortnite)' : ' (point déjà gagné sur ce tableau)');
+    fb.innerHTML = 'Sans faute, bravo !' + (isNew ? ' +1 Révi point (+1 min de jeu)' : ' (point déjà gagné sur ce tableau)');
   } else {
     fb.className = 'fb bad';
     fb.innerHTML = ok + ' / 6 formes correctes. Les encadrées en rouge sont à revoir.';
@@ -643,7 +643,7 @@ window.checkGenTransform = function(subj, modId, li, i){
   fb.className = 'fb ' + (ok ? 'ok' : 'bad');
   if(ok){
     var isNew = addPoint(genKey(subj, modId, li, i));
-    fb.innerHTML = 'Bravo !' + (isNew ? ' +1 point (+5 min de jeu Fortnite)' : '') + (it.e ? ' ' + it.e : '');
+    fb.innerHTML = 'Bravo !' + (isNew ? ' +1 Révi point (+1 min de jeu)' : '') + (it.e ? ' ' + it.e : '');
   } else {
     fb.innerHTML = 'Pas encore, réessaie !' + (it.hint ? ' <i>Indice : ' + it.hint + '</i>' : '');
   }
@@ -662,7 +662,7 @@ window.checkGenChoice = function(subj, modId, li, i, o){
   var gained = '';
   if(good){
     var isNew = addPoint(genKey(subj, modId, li, i));
-    gained = isNew ? ' +1 point (+5 min de jeu Fortnite)' : '';
+    gained = isNew ? ' +1 Révi point (+1 min de jeu)' : '';
   }
   ex.innerHTML = (good ? '<b>Correct !</b> ' : '<b>Raté.</b> ') + it.e + gained;
   genUpdateScore(modId, li);
@@ -681,7 +681,7 @@ window.checkGenFill = function(subj, modId, li, i){
   fb.className = 'fb ' + (allOk ? 'ok' : 'bad');
   if(allOk){
     var isNew = addPoint(genKey(subj, modId, li, i));
-    fb.innerHTML = 'Parfait ! ' + it.e + (isNew ? ' +1 point (+5 min de jeu Fortnite)' : '');
+    fb.innerHTML = 'Parfait ! ' + it.e + (isNew ? ' +1 Révi point (+1 min de jeu)' : '');
   } else {
     fb.innerHTML = 'À revoir.' + details + '<br><i>' + it.e + '</i>';
   }
