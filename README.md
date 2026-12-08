@@ -1,18 +1,38 @@
-# Révi5
+# Révi5 — Révisions 5e, 4e et Mode Daron
 
-Application de révision niveau 5e (collège, France) : **maths, français, anglais, espagnol, SVT, histoire-géo**.
+Application web de révision **100 % statique** (HTML/CSS/JS vanilla, zéro dépendance), utilisable sur téléphone, déployée sur GitHub Pages :
 
-## Modules disponibles
+**https://locationscime-stack.github.io/CharlesEtduc/**
 
-### Français
-1. **Discours direct et indirect** : cours complet (règles de transformation, concordance des temps, indicateurs de temps et de lieu) + exercices interactifs dans les deux sens (direct vers indirect, indirect vers direct).
-2. **Passé simple / imparfait** : cours (quand utiliser quel temps, terminaisons, tableaux de conjugaison) + 3 séries d'exercices : choisir le bon temps, conjuguer dans un texte, entraîneur de conjugaison libre.
+## Niveaux
 
-Les autres matières sont des pages d'accueil prêtes à recevoir leurs modules.
+L'application contient trois programmes, sélectionnables depuis la barre supérieure :
 
-## Utilisation avec npm (serveur local)
+### Niveau 5e
+Maths (triangles, unités, angles), français (discours direct/indirect, passé simple/imparfait), anglais (Thanksgiving), espagnol (couleurs, présent), SVT (volcans).
 
-Le dépôt inclut un mini serveur Node **sans aucune dépendance** (aucun package à installer, mais la commande npm install reste valable pour initialiser).
+### Niveau 4e
+Maths (théorème de Pythagore, puissances, fractions), français (propositions subordonnées, figures de style), anglais (London, comparatifs/superlatifs), espagnol (familia, ciudad), SVT (système digestif), histoire-géo (Révolution française).
+
+### Mode Daron (masqué)
+Maths financières (intérêts simples/composés, règle de 72, emprunts, TAEG, budget, TVA, inflation), histoire de l'économie (révolutions industrielles, crises de 1929 à 2008, histoire de la monnaie), philosophie (Socrate, Platon, Aristote, stoïciens, Kant, Spinoza, Sartre). Le bouton n'apparaît que si le mode est actif.
+
+## Fonctionnalités
+
+- **Profils** : plusieurs profils sur le même appareil, code d'accès par profil, code parental requis pour créer/supprimer un profil (R5-6667 ou l'ancien R5-8742).
+- **Points** : chaque bonne réponse rapporte 1 point (le bonus du jour en vaut 2), 1 point = 5 minutes de jeu gagnées. Note globale sur 20 plafonnée. Progression par matière.
+- **Exercice du jour** : un QCM par matin (rotation automatique), +2 points bonus une fois par jour, pool distinct par niveau.
+- **Fiches-résumés** : chaque module a sa fiche (2-3 phrases) et son cours détaillé repliable.
+- **Skin battle pass** : bannière SAISON 1, badges NOUVELLE QUÊTE, cartes 3D, barre de progression type XP, fond d'écran illustré pour les modes 5e/4e.
+- **Tâches planifiées** : pool quotidien vérifié chaque matin à 7h (Europe/Paris) ; 2-4 exercices ajoutés chaque lundi à 7h.
+
+## Utilisation
+
+### En ligne
+Ouvrir https://locationscime-stack.github.io/CharlesEtduc/ sur un téléphone ou un ordinateur.
+
+### En local (wifi)
+Mini serveur Node **sans aucune dépendance** :
 
 ```bash
 npm install
@@ -23,19 +43,55 @@ Le serveur affiche dans le terminal toutes les adresses accessibles :
 - local : http://localhost:8080
 - wifi : http://IP_DE_L_ORDINATEUR:8080
 
-Sur le téléphone connecté au **même réseau wifi**, ouvrir l'adresse wifi affichée. C'est tout.
-
-Autres options : ouvrir directement index.html dans un navigateur, ou passer le dépôt public et activer GitHub Pages.
+Sur le téléphone connecté au même réseau wifi, ouvrir l'adresse wifi affichée.
 
 ## Structure
 
-- server.js + package.json : serveur statique Node (npm install puis npm start)
-- index.html : page d'accueil et navigation
-- css/style.css : style mobile-first
-- js/data.js : contenus (cours, exercices, conjugaisons)
-- js/app.js : logique et exercices interactifs
-- logo.svg : logo Révi5
+- `server.js` + `package.json` : serveur statique Node (npm start)
+- `index.html` : page d'accueil et navigation (sélecteur 5e/4e/Daron)
+- `css/style.css` : style mobile-first + skin battle pass + fond d'écran
+- `js/data.js` : contenus niveau 5e
+- `js/data4.js` : contenus niveau 4e
+- `js/data_daron.js` : contenus Mode Daron
+- `js/app.js` : logique, profils, points, exercices
+- `logo.svg` : logo éclair · `logo-robot.svg` : logo robot (barre supérieure et favicon)
+
+## Historique des versions
+
+### v1.0 — Fondations (5e)
+- Application 5e : français (discours direct/indirect, passé simple/imparfait), modules maths/anglais/espagnol/SVT.
+- Profils multiples avec code parental, points, note globale, serveur Node sans dépendance, déploiement GitHub Pages.
+
+### v1.1 — Contenu 5e enrichi
+- Modules triangles, unités, angles, couleurs, présent, Thanksgiving, volcans.
+- Entraîneur de conjugaison libre, système de fiches-résumés.
+
+### v1.2 — Gamification
+- Exercice du jour avec bonus +2 (pool de 10 QCM, rotation quotidienne).
+- Code parental actualisé (R5-6667).
+- Tâches planifiées : vérification quotidienne 7h, enrichissement hebdomadaire (lundi 7h).
+
+### v1.3 — Fiches simplifiées
+- Fiches-résumés raccourcies (2-3 phrases par leçon), cours détaillé toujours accessible.
+
+### v1.4 — Codes compatibles
+- L'ancien code parental R5-8742 accepté à côté de R5-6667 (testé sur les deux variantes avec et sans tiret).
+
+### v1.5 — Identité visuelle
+- Illustration robot intégrée comme logo circulaire (barre supérieure + favicon).
+
+### v2.0 — Niveau 4e
+- Programme complet 4e : 10 modules toutes matières, y compris histoire-géo (Révolution française).
+- Sélecteur de niveau 5e/4e mémorisé, exercice du jour et bonus distincts par niveau.
+
+### v2.1 — Mode Daron
+- Troisième programme : maths financières, histoire de l'économie, philosophie (8 modules).
+- Bouton Daron masqué par défaut, visible uniquement quand le mode est actif.
+
+### v3.0 — Skin SAISON 1
+- Refonte visuelle inspirée des menus de jeu : bannière SAISON 1, badge NOUVELLE QUÊTE, cartes à relief, boutons 3D, onglets pills, barre de progression XP.
+- Fond d'écran illustré pour les modes 5e et 4e (voile clair, cartes translucides), mode Daron inchangé.
 
 ## Ajouter un module
 
-Tout le contenu est dans js/data.js : ajouter une entrée dans modules/ et lessons/ pour créer un nouveau cours-exercices.
+Tout le contenu est dans `js/data.js` (5e), `js/data4.js` (4e) et `js/data_daron.js` (Daron) : ajouter une entrée dans `modules`, `fiches`, `lessons` et `generic` (ou `exos`) du niveau concerné.
