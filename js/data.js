@@ -21,7 +21,7 @@ modules: {
     {id:'thanksgiving', title:'Thanksgiving et les verbes', desc:'La fête, le vocabulaire du repas et les verbes essentiels', ic:'T', color:'#10b981'}
   ],
   svt: [
-    {id:'volcanes', title:'Les volcans', desc:'Magma et lave, éruptions, roches volcaniques', ic:'V', color:'#84cc16'}
+    {id:'volcanes', title:'Volcans, séismes et tectonique', desc:'Éruptions, séismes, plaques et dérive des continents', ic:'V', color:'#84cc16'}
   ],
   francais: [
     {id:'discours', title:'Discours direct et indirect', desc:'Cours complet + transformations de phrases dans les deux sens', ic:'D', color:'#6366f1'},
@@ -65,9 +65,10 @@ fiches: {
     '<p>Irréguliers : soy (ser) · voy (ir) · tengo (tener) · estoy (estar).</p>'
   ],
   volcanes: [
-    '<h2>Fiche — les volcans</h2>',
-    '<p><b>Magma</b> sous terre, <b>lave</b> à la surface. Effusif : lave fluide, calme. Explosif : cendres et projectiles.</p>',
-    '<p>Mots-clés : chambre magmatique, cheminée, cratère. Roches : basalte, pierre ponce (elle flotte), obsidienne.</p>'
+    '<h2>Fiche — volcans, séismes, tectonique</h2>',
+    '<p><b>Volcans</b> : magma sous terre, lave à la surface. Effusif = lave fluide, calme ; explosif = cendres et projectiles.</p>',
+    '<p><b>Séismes</b> : le <b>foyer</b> est en profondeur, l<b>épicentre</b> à la surface au-dessus. On mesure la magnitude avec l<b>échelle de Richter</b> ; le sismographe enregistre les ondes.</p>',
+    '<p><b>Tectonique</b> : la <b>lithosphère</b> est découpée en <b>plaques</b> qui bougent de quelques cm par an. Dorsale = plaques qui s’écartent ; fosse / subduction = une plaque plonge sous l’autre. Volcans et séismes se concentrent le long des frontières de plaques.</p>'
   ],
   thanksgiving: [
     '<h2>Fiche — Thanksgiving</h2>',
@@ -153,7 +154,19 @@ lessons: {
     '</ul>',
     '<h2>4. Un exemple historique</h2>',
     '<p>En <b>79 après J.-C.</b>, l’éruption du <b>Vésuve</b> (Italie) a enseveli les villes de <b>Pompéi</b> et d’<b>Herculanum</b> sous les cendres.</p>',
-    '<div class="tip"><b>Astuce</b> : magma sous terre, lave à la surface.</div>'
+    '<h2>5. Les séismes</h2>',
+    '<p>Un <b>séisme</b> est une secousse brutale du sol causée par la rupture des roches en profondeur. Le point de départ de la rupture, en profondeur, est le <b>foyer</b> (ou hypocentre) ; le point de la surface situé à sa verticale est l<b>épicentre</b>. Les secousses se propagent sous forme d<b>ondes sismiques</b>, enregistrées par le <b>sismographe</b>.</p>',
+    '<p>La force d’un séisme se mesure par sa <b>magnitude</b> (échelle de <b>Richter</b>, ou magnitude de moment) : elle ne dépend pas du lieu d’observation. L<b>intensité</b>, elle, décrit les effets ressentis en un endroit donné.</p>',
+    '<p>Après un grand séisme, il y a souvent des <b>répliques</b>. Un séisme sous-marin violent peut déclencher un <b>tsunami</b>. Dans les zones à risque, on construit des bâtiments <b>parasismiques</b>.</p>',
+    '<h2>6. La tectonique des plaques</h2>',
+    '<p>La surface de la Terre n’est pas d’un seul bloc : la partie rigide externe, la <b>lithosphère</b>, est découpée en une quinzaine de grandes <b>plaques</b> qui se déplacent de quelques <b>centimètres par an</b>, portées par les mouvements du manteau (convection).</p>',
+    '<p>Aux <b>dorsales océaniques</b>, deux plaques s’écartent : de la croûte nouvelle s’y crée, avec un volcanisme effusif. Au niveau des <b>fosses</b>, une plaque plonge sous une autre : c’est la <b>subduction</b>, source de séismes profonds et de volcans explosifs.</p>',
+    '<p>Quand deux continents se percutent, ils se plissent : la <b>collision</b> crée les montagnes (l’<b>Himalaya</b> naît de la collision Inde / Eurasie).</p>',
+    '<h2>7. La dérive des continents</h2>',
+    '<p>Au début du XXe siècle, <b>Alfred Wegener</b> propose que les continents dérivent : ils formaient autrefois un supercontinent unique, la <b>Pangée</b>, qui s’est fragmenté. Des indices le prouvent : fossiles identiques sur des continents séparés par un océan, mêmes chaînes de montagnes de part et d’autre de l’Atlantique.</p>',
+    '<h2>8. Tout se joue aux frontières de plaques</h2>',
+    '<p>Les séismes et les volcans ne sont pas répartis au hasard : ils s’alignent le long des <b>frontières de plaques</b> (dorsales, fosses, failles). Le pourtour de l’océan Pacifique concentre la majorité des volcans actifs : c’est la <b>ceinture de feu</b>.</p>',
+    '<div class="tip"><b>Astuce</b> : magma sous terre, lave à la surface ; foyer en profondeur, épicentre au-dessus ; dorsale on s’écarte, fosse on plonge.</div>'
   ],
   thanksgiving: [
     '<h2>1. L’histoire</h2>',
@@ -435,7 +448,25 @@ generic: {
     ]},
     {type:'fill', title:'Complète avec le mot juste', items:[
       {s:'Le réservoir de magma situé en profondeur s’appelle la chambre {mot attendu}.', a:['magmatique'], e:'La chambre magmatique alimente la cheminée.'},
-      {s:'L’ouverture du volcan au sommet s’appelle le {mot attendu}.', a:['cratère'], e:'Le cratère est l’ouverture du volcan au sommet.'}
+      {s:'L’ouverture du volcan au sommet s’appelle le {mot attendu}.', a:['cratère'], e:'Le cratère est l’ouverture du volcan au sommet.'},
+      {s:'Le point de départ d’un séisme, en profondeur, s’appelle le {mot attendu}.', a:['foyer','hypocentre'], e:'Le foyer (ou hypocentre) est le point de rupture en profondeur.'},
+      {s:'Le point de la surface situé à la verticale du foyer s’appelle l’{mot attendu}.', a:['epicentre','épicentre'], e:'L’épicentre est à la surface, à la verticale du foyer.'},
+      {s:'L’appareil qui enregistre les ondes sismiques s’appelle le {mot attendu}.', a:['sismographe','sismometre','sismomètre','seismographe','séismographe'], e:'Le sismographe enregistre les ondes sismiques.'},
+      {s:'La lithosphère est découpée en {mot attendu}.', a:['plaques'], e:'Une quinzaine de grandes plaques lithosphériques.'},
+      {s:'Les continents dérivent selon la théorie d’Alfred {nom}.', a:['wegener'], e:'Alfred Wegener, et le supercontinent s’appelle la Pangée.'},
+      {s:'Les plaques se déplacent de quelques {mot attendu} par an.', a:['centimetres','centimètres'], e:'Quelques centimètres par an, portées par la convection du manteau.'}
+    ]},
+    {type:'choice', title:'Séismes et tectonique', items:[
+      {q:'Le point de départ d’un séisme, en profondeur, s’appelle :', opts:['l’épicentre','le foyer (hypocentre)','le cratère'], a:1, e:'Le foyer est en profondeur ; l’épicentre est à la surface au-dessus.'},
+      {q:'L’appareil qui enregistre les séismes :', opts:['le sismographe','le baromètre','le voltmètre'], a:0, e:'Le sismographe (ou sismomètre) trace les ondes sismiques.'},
+      {q:'La force d’un séisme se mesure en :', opts:['degrés Celsius','magnitude (échelle de Richter)','kilomètres'], a:1, e:'La magnitude mesure l’énergie libérée au foyer.'},
+      {q:'La lithosphère est découpée en :', opts:['une dizaine de plaques rigides','un seul bloc fixe','des continents flottants sur l’eau'], a:0, e:'Une quinzaine de plaques qui se déplacent de quelques cm par an.'},
+      {q:'À une dorsale océanique, les plaques :', opts:['se percutent','s’écartent, créant de la croûte nouvelle','restent immobiles'], a:1, e:'Écartement = création de croûte et volcanisme effusif.'},
+      {q:'La subduction, c’est quand :', opts:['une plaque plonge sous une autre','deux plaques s’écartent','une plaque dérive toute seule'], a:0, e:'Au niveau des fosses, une plaque passe sous l’autre : séismes profonds et volcans explosifs.'},
+      {q:'L’Himalaya s’est formé par :', opts:['éruption volcanique','collision entre la plaque indienne et l’eurasienne','érosion du désert'], a:1, e:'La collision des deux continents plisse et soulève les roches.'},
+      {q:'La ceinture de feu du Pacifique est une zone :', opts:['sans aucun volcan','qui concentre la majorité des volcans actifs','recouverte de glace'], a:1, e:'Le pourtour du Pacifique aligne volcans et séismes, car ce sont des frontières de plaques.'},
+      {q:'Un très grand séisme sous-marin peut déclencher :', opts:['un tsunami','un arc-en-ciel','une éclipse'], a:0, e:'Le déplacement brutal du fond marin crée une vague géante : un tsunami.'},
+      {q:'Le supercontinent unique d’autrefois s’appelait :', opts:['la Pangée','l’Atlantide','l’Amazonie'], a:0, e:'La Pangée s’est fragmentée : c’est la dérive des continents de Wegener.'}
     ]}
   ]},
   thanksgiving: { lists: [
