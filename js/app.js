@@ -111,6 +111,7 @@ function renderProfiles(){
     '<p><button class="btn" onclick="createProfile()">Je suis un humain — créer le profil</button></p>' +
     '<p id="pf-msg" class="fb"></p>' +
     '</div></div></section>';
+  h += '<p style="text-align:center; margin:.8rem 0 0"><a href="#" onclick="inviteMode();return false">Continuer sans profil (mode invité)</a></p>';
   app().innerHTML = h;
   newCaptcha();
 }
