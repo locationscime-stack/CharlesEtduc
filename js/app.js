@@ -1,0 +1,270 @@
+(function(){
+var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
+function $(id){ return document.getElementById(id); }
+function app(){ return $('app'); }
+function norm(s){
+  return (s||'').toLowerCase()
+    .replace(/[\u2019\u2018]/g, "'")
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[\u00AB\u00BB\u201C\u201D\"'?!.,;:\u2013\u2014-]/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+}
+function match(v, item){
+  var n = norm(v);
+  if(!n) return false;
+  if(n === norm(item.a)) return true;
+  var i, alts = item.alts || [];
+  for(i=0;i<alts.length;i++){ if(n === norm(alts[i])) return true; }
+  return false;
+}
+function home(){
+  var h = '<section class="hero"><h1>Bienvenue sur Révi5</h1><p>Choisis une matière pour réviser. Chaque module contient un cours clair puis des exercices interactifs corrigés immédiatement.</p></section><div class="grid">';
+  var S = window.DATA.subjects;
+  for(var i=0;i<S.length;i++){
+    var s = S[i];
+    h += '<a class="card" href="#/' + s.id + '">' +
+      '<span class="bar" style="background:' + s.color + '"></span>' +
+      '<span class="t">' + s.name + '</span>' +
+      '<span class="s">' + (s.ready ? '<span class="badge on">' + window.DATA.modules[s.id].length + ' modules</span>' : '<span class="badge off">Bientôt</span>') + '</span></a>';
+  }
+  h += '</div>';
+  app().innerHTML = h;
+}
+function subject(id){
+  var S = window.DATA.subjects, subj = null;
+  for(var i=0;i<S.length;i++){ if(S[i].id===id) subj=S[i]; }
+  if(!subj){ home(); return; }
+  var h = '<a class="back" href="#/">← Accueil</a><h1>' + subj.name + '</h1>';
+  if(subj.ready && window.DATA.modules[id]){
+    var M = window.DATA.modules[id];
+    for(var j=0;j<M.length;j++){
+      var m = M[j];
+      h += '<a class="mod" href="#/' + id + '/' + m.id + '">' +
+        '<span class="ic" style="background:' + m.color + '">' + m.ic + '</span>' +
+        '<span><span class="mt">' + m.title + '</span><br><span class="md">' + m.desc + '</span></span></a>';
+    }
+  } else {
+    h += '<div class="soon"><p><b>' + subj.name + '</b></p><p>Les modules de cette matière arrivent bientôt.</p></div>';
+  }
+  app().innerHTML = h;
+}
+var currentModule = null;
+function modulePage(subj, modId){
+  var M = window.DATA.modules[subj], m = null;
+  for(var i=0;i<M.length;i++){ if(M[i].id===modId) m=M[i]; }
+  if(!m){ home(); return; }
+  currentModule = m;
+  var h = '<a class="back" href="#/' + subj + '">← ' + m.title + '</a>' +
+    '<h1>' + m.title + '</h1>' +
+    '<div class="tabs"><button id="tab-cours" class="act" onclick="showTab(\'cours\')">Cours</button>' +
+    '<button id="tab-exos" onclick="showTab(\'exos\')">Exercices</button></div>' +
+    '<div id="view-cours"></div><div id="view-exos" style="display:none"></div>';
+  app().innerHTML = h;
+  $('view-cours').innerHTML = '<section class="lesson">' + window.DATA.lessons[modId].join('') + '</section>';
+  renderExos(modId);
+}
+window.showTab = function(t){
+  $('tab-cours').className = t==='cours' ? 'act' : '';
+  $('tab-exos').className = t==='exos' ? 'act' : '';
+  $('view-cours').style.display = t==='cours' ? 'block' : 'none';
+  $('view-exos').style.display = t==='exos' ? 'block' : 'none';
+};
+function exoCard(title, inner){
+  return '<section class="exo"><h2>' + title + '</h2>' + inner + '</section>';
+}
+function transformExo(key, title){
+  var list = window.DATA.exos.discours[key];
+  var h = '<p class="score" id="sc-' + key + '">0 / ' + list.length + ' réussies</p>';
+  for(var i=0;i<list.length;i++){
+    var it = list[i];
+    h += '<div class="exo" style="box-shadow:none; border:1.5px solid #e2e8f0; margin:.5rem 0">' +
+      '<p class="q">' + (i+1) + '. ' + it.q + '</p>' +
+      '<div class="row"><input type="text" id="' + key + '-in-' + i + '" placeholder="Écris la phrase transformée">' +
+      '<button class="btn" onclick="checkTransform(\'' + key + '\',' + i + ')">Vérifier</button></div>' +
+      '<div class="fb" id="' + key + '-fb-' + i + '"></div>' +
+      '<p style="margin:.4rem 0 0"><button class="btn sec" onclick="revealTransform(\'' + key + '\',' + i + ')">Indice + correction</button></p></div>';
+  }
+  return exoCard(title, h);
+}
+window.checkTransform = function(key, i){
+  var it = window.DATA.exos.discours[key][i];
+  var v = $(key + '-in-' + i).value;
+  var fb = $(key + '-fb-' + i);
+  fb.className = 'fb ' + (match(v, it) ? 'ok' : 'bad');
+  fb.innerHTML = match(v, it) ? 'Bravo, c est exactement ça !' : 'Pas encore. Vérifie : mots de liaison, pronoms, temps, indicateurs de temps et de lieu.';
+  updateScore(key);
+};
+window.revealTransform = function(key, i){
+  var it = window.DATA.exos.discours[key][i];
+  var fb = $(key + '-fb-' + i);
+  fb.className = 'fb info';
+  fb.innerHTML = '<b>Indice :</b> ' + it.hint + '<br><b>Correction :</b> ' + it.a;
+  updateScore(key);
+};
+function updateScore(key){
+  var list = window.DATA.exos.discours[key], done = 0;
+  for(var i=0;i<list.length;i++){
+    var fb = $(key + '-fb-' + i);
+    if(fb && fb.className.indexOf('ok') >= 0) done++;
+  }
+  $('sc-' + key).innerHTML = done + ' / ' + list.length + ' réussies' + (done===list.length ? ' — parfait !' : '');
+}
+function renderExos(modId){
+  var v = $('view-exos'), h = '';
+  if(modId === 'discours'){
+    h += transformExo('ddi', 'Exercice 1 : du discours direct au discours indirect');
+    h += transformExo('idd', 'Exercice 2 : du discours indirect au discours direct');
+  }
+  if(modId === 'conjugaison'){
+    h += choiceExo();
+    h += fillExo();
+    h += trainerExo();
+  }
+  v.innerHTML = h;
+  if(modId === 'conjugaison'){ buildTrainer(); }
+}
+function choiceExo(){
+  var list = window.DATA.exos.conjugaison.choix;
+  var h = '<p class="score" id="sc-choix">0 / ' + list.length + ' réussies</p>';
+  for(var i=0;i<list.length;i++){
+    h += '<div class="exo" style="box-shadow:none; border:1.5px solid #e2e8f0; margin:.5rem 0">' +
+      '<p class="q">' + (i+1) + '. ' + list[i].s + '</p>' +
+      '<div class="choice"><button onclick="pickChoice(' + i + ',\'imparfait\')">Imparfait</button>' +
+      '<button onclick="pickChoice(' + i + ',\'passé simple\')">Passé simple</button></div>' +
+      '<div class="expl" id="expl-' + i + '"></div></div>';
+  }
+  return exoCard('Exercice 1 : imparfait ou passé simple ?', h);
+}
+window.pickChoice = function(i, t){
+  var it = window.DATA.exos.conjugaison.choix[i];
+  var btns = document.querySelectorAll('#view-exos .exo')[i+1] ? null : null;
+  var exo = $('expl-' + i).parentNode;
+  var buttons = exo.querySelectorAll('.choice button');
+  var good = it.t === t;
+  buttons[0].className = it.t === 'imparfait' ? 'good' : '';
+  buttons[1].className = it.t === 'passé simple' ? 'good' : '';
+  if(!good){ buttons[t==='imparfait'?0:1].className += ' badpick'; }
+  var ex = $('expl-' + i);
+  ex.className = 'expl show';
+  ex.innerHTML = (good ? '<b>Correct !</b> ' : '<b>Raté.</b> ') + it.e;
+  var done = 0, all = window.DATA.exos.conjugaison.choix;
+  for(var k=0;k<all.length;k++){
+    var e = $('expl-' + k);
+    if(e && e.className.indexOf('show')>=0 && e.innerHTML.indexOf('Correct')>=0) done++;
+  }
+  $('sc-choix').innerHTML = done + ' / ' + all.length + ' réussies' + (done===all.length ? ' — parfait !' : '');
+};
+function fillExo(){
+  var list = window.DATA.exos.conjugaison.fill;
+  var h = '<p class="score" id="sc-fill">0 / ' + list.length + ' phrases réussies</p>' +
+    '<p style="font-size:.85rem; color:var(--muted)">Conjugue le verbe entre parenthèses au temps qui convient (imparfait ou passé simple).</p>';
+  for(var i=0;i<list.length;i++){
+    var it = list[i];
+    var html = it.s.replace(/\{([^}]+)\}/g, function(m, inf){
+      var idx = 0;
+      return '</p><div class="row"><input type="text" class="fill-in" data-verb="' + inf + '" placeholder="' + inf + '"></div><p class="q" style="display:none">';
+    });
+    h += '<div class="exo" style="box-shadow:none; border:1.5px solid #e2e8f0; margin:.5rem 0">' +
+      '<p class="q">' + (i+1) + '. ' + it.s.replace(/\{([^}]+)\}/g, '______ (<i>$1</i>)') + '</p>' +
+      '<div id="fill-inputs-' + i + '"></div>' +
+      '<div class="row" style="margin-top:.5rem"><button class="btn" onclick="checkFill(' + i + ')">Vérifier</button></div>' +
+      '<div class="fb" id="fill-fb-' + i + '"></div></div>';
+  }
+  return exoCard('Exercice 2 : conjugue au bon temps', h);
+}
+window.checkFill = function(i){
+  var it = window.DATA.exos.conjugaison.fill[i];
+  var holder = $('fill-inputs-' + i);
+  if(!holder.hasChildNodes()){
+    var parts = it.s.split(/\{[^}]+\}/);
+    var html = '';
+    for(var k=0;k<parts.length-1;k++){
+      html += '<span>' + (k>0?'' :'') + '</span>';
+    }
+    var segs = it.s.split(/\{[^}]+\}/);
+    html = '';
+    for(var j=0;j<segs.length-1;j++){
+      html += '<div class="trainer-row"><span style="flex:1; font-size:.95rem">' + segs[j].trim() + '</span></div>' +
+              '<div class="trainer-row"><span class="pn" style="width:auto">(' + it.s.match(/\{[^}]+\}/g)[j].replace(/[{}]/g,'') + ')</span>' +
+              '<input type="text" class="f-in" placeholder="verbe conjugué"></div>';
+    }
+    html += '<div class="trainer-row"><span style="flex:1; font-size:.95rem">' + segs[segs.length-1].trim() + '</span></div>';
+    holder.innerHTML = html;
+  }
+  var inputs = holder.querySelectorAll('.f-in');
+  var allOk = true, details = '';
+  for(var n=0;n<inputs.length;n++){
+    var ok = norm(inputs[n].value) === norm(it.a[n]);
+    inputs[n].style.borderColor = ok ? 'var(--ok)' : 'var(--bad)';
+    if(!ok){ details += '<br>Réponse ' + (n+1) + ' : <b>' + it.a[n] + '</b>'; allOk = false; }
+  }
+  var fb = $('fill-fb-' + i);
+  fb.className = 'fb ' + (allOk ? 'ok' : 'bad');
+  fb.innerHTML = allOk ? 'Parfait ! ' + it.e : ('À revoir.' + details + '<br><i>' + it.e + '</i>');
+  var done = 0, L = window.DATA.exos.conjugaison.fill;
+  for(var q=0;q<L.length;q++){
+    var f = $('fill-fb-' + q);
+    if(f && f.className.indexOf('ok')>=0) done++;
+  }
+  $('sc-fill').innerHTML = done + ' / ' + L.length + ' phrases réussies' + (done===L.length ? ' — parfait !' : '');
+};
+function trainerExo(){
+  var verbs = Object.keys(window.DATA.exos.conjugaison.verbs['imparfait']);
+  var opt = '';
+  for(var i=0;i<verbs.length;i++){ opt += '<option>' + verbs[i] + '</option>'; }
+  return exoCard('Exercice 3 : entraîneur de conjugaison',
+    '<p style="font-size:.85rem; color:var(--muted)">Choisis un verbe et un temps, puis écris les six formes.</p>' +
+    '<div class="row" style="margin:.4rem 0"><select id="tr-verb">' + opt + '</select>' +
+    '<select id="tr-tense"><option>imparfait</option><option>passe simple</option></select>' +
+    '<button class="btn" onclick="buildTrainer()">Charger</button></div>' +
+    '<div id="tr-grid"></div>' +
+    '<div class="row" style="margin-top:.6rem"><button class="btn" onclick="checkTrainer()">Vérifier</button>' +
+    '<button class="btn sec" onclick="showTrainerAnswers()">Voir le tableau</button></div>' +
+    '<div class="fb" id="tr-fb"></div>');
+}
+window.buildTrainer = function(){
+  var g = $('tr-grid'); if(!g) return;
+  var verb = $('tr-verb').value, tense = $('tr-tense').value;
+  var forms = window.DATA.exos.conjugaison.verbs[tense][verb];
+  var h = '';
+  for(var i=0;i<6;i++){
+    h += '<div class="trainer-row"><span class="pn">' + PRONOUNS[i] + '</span>' +
+      '<input type="text" class="tr-in" data-i="' + i + '" autocapitalize="off"></div>';
+  }
+  g.innerHTML = h;
+  $('tr-fb').className = 'fb';
+};
+window.checkTrainer = function(){
+  var verb = $('tr-verb').value, tense = $('tr-tense').value;
+  var forms = window.DATA.exos.conjugaison.verbs[tense][verb];
+  var inputs = document.querySelectorAll('.tr-in');
+  var ok = 0;
+  for(var i=0;i<6;i++){
+    var good = norm(inputs[i].value) === norm(forms[i]);
+    inputs[i].style.borderColor = good ? 'var(--ok)' : 'var(--bad)';
+    if(good) ok++;
+  }
+  var fb = $('tr-fb');
+  fb.className = 'fb ' + (ok===6 ? 'ok' : 'bad');
+  fb.innerHTML = ok===6 ? 'Sans faute, bravo !' : (ok + ' / 6 formes correctes. Les encadrées en rouge sont à revoir.');
+};
+window.showTrainerAnswers = function(){
+  var verb = $('tr-verb').value, tense = $('tr-tense').value;
+  var forms = window.DATA.exos.conjugaison.verbs[tense][verb];
+  var fb = $('tr-fb');
+  fb.className = 'fb info';
+  var h = tense.charAt(0).toUpperCase() + tense.slice(1) + ' du verbe <b>' + verb + '</b> :<br>';
+  for(var i=0;i<6;i++){ h += PRONOUNS[i] + ' <b>' + forms[i] + '</b><br>'; }
+  fb.innerHTML = h;
+};
+function route(){
+  window.scrollTo(0,0);
+  var h = location.hash.replace(/^#\/?/, '');
+  var parts = h.split('/');
+  if(!parts[0]) { home(); return; }
+  if(parts.length === 1){ subject(parts[0]); return; }
+  modulePage(parts[0], parts[1]);
+}
+window.addEventListener('hashchange', route);
+route();
+})();
