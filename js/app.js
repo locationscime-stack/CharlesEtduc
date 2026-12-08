@@ -38,7 +38,7 @@ function genCode(){
   for(var i=0;i<4;i++) c += chars.charAt(Math.floor(Math.random()*chars.length));
   return 'R5-' + c;
 }
-var DEFAULT_PIN = 'R58742';
+var DEFAULT_PIN = 'R56667';
 function normPin(p){ return String(p||'').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
 function getPin(){ try { return localStorage.getItem('revi5-pin') || DEFAULT_PIN; } catch(e){ return DEFAULT_PIN; } }
 function setPin(p){ try { localStorage.setItem('revi5-pin', p); } catch(e){} }
@@ -75,14 +75,14 @@ function refreshChip(){
 /* ---------- points (par profil) ---------- */
 function loadScore(){ try { return JSON.parse(localStorage.getItem(pkey())) || {}; } catch(e){ return {}; } }
 function saveScore(s){ try { localStorage.setItem(pkey(), JSON.stringify(s)); } catch(e){} }
-function addPoint(id){
+function addPoint(id, val){
   var s = loadScore();
-  if(!s[id]){ s[id] = 1; saveScore(s); return true; }
+  if(!s[id]){ s[id] = val || 1; saveScore(s); return true; }
   return false;
 }
 function countPoints(prefix){
   var s = loadScore(), n = 0;
-  for(var k in s){ if(k.indexOf(prefix) === 0) n++; }
+  for(var k in s){ if(k.indexOf(prefix) === 0) n += s[k]; }
   return n;
 }
 function moduleMax(subj, modId){
@@ -103,7 +103,7 @@ function totalMax(){
 function noteGlobale(){
   var pts = countPoints('');
   var total = totalMax();
-  var note = Math.round(pts / total * 20 * 2) / 2;
+  var note = Math.min(20, Math.round(pts / total * 20 * 2) / 2);
   return { pts: pts, total: total, note: note, minutes: pts * 5 };
 }
 /* ---------- vues ---------- */
@@ -246,6 +246,29 @@ window.logoutProfile = function(){
   refreshChip();
   route();
 };
+function todayStr(){
+  var d = new Date();
+  return d.getFullYear() + '-' + ('0' + (d.getMonth()+1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+}
+window.dailyIndex = function(){
+  return Math.floor(Date.now() / 86400000) % window.DATA.daily.items.length;
+};
+window.dailyPick = function(o){
+  var it = window.DATA.daily.items[window.dailyIndex()];
+  var wrap = $('daily-choice');
+  var buttons = wrap.querySelectorAll('button');
+  var good = it.a === o;
+  for(var b=0;b<buttons.length;b++){ buttons[b].className = b === it.a ? 'good' : ''; }
+  if(!good){ buttons[o].className += ' badpick'; }
+  var fb = $('daily-fb');
+  fb.className = 'fb ' + (good ? 'ok' : 'bad');
+  if(good){
+    var isNew = addPoint('bonus.' + todayStr(), window.DATA.daily.bonus);
+    fb.innerHTML = isNew ? 'Bravo, +2 points bonus ! Reviens demain pour un nouvel exercice.' : 'Bonus déjà gagné aujourd’hui.';
+  } else {
+    fb.innerHTML = 'Pas ça. ' + it.e;
+  }
+};
 function home(){
   var g = noteGlobale();
   var pct = Math.round(g.pts / g.total * 100);
@@ -267,6 +290,17 @@ function home(){
     }
     return det.length ? 'Points par matière — ' + det.join(' · ') : 'Des points à gagner dans toutes les matières';
   })() + '</p></section>';
+  if(window.DATA.daily){
+    var dIt = window.DATA.daily.items[window.dailyIndex()];
+    var dAlready = !!loadScore()['bonus.' + todayStr()];
+    h += '<section class="exo"><h2>Exercice du jour — ' + dIt.mod + '</h2>' +
+      '<p class="q">' + dIt.q + '</p><div class="choice" id="daily-choice">';
+    for(var dq=0; dq<dIt.opts.length; dq++){
+      h += '<button' + (dAlready ? ' disabled' : '') + ' onclick="dailyPick(' + dq + ')">' + dIt.opts[dq] + '</button>';
+    }
+    h += '</div><div class="' + (dAlready ? 'fb info show' : 'fb') + '" id="daily-fb">' + (dAlready ? 'Bonus déjà gagné aujourd’hui — reviens demain !' : '') + '</div>' +
+      '<p style="font-size:.8rem; color:var(--muted)">Nouvel exercice chaque matin à 7h. Réponse juste : +2 points bonus.</p></section>';
+  }
   h += '<div class="grid">';
   var S = window.DATA.subjects;
   for(var i=0;i<S.length;i++){

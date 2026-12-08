@@ -29,110 +29,50 @@ modules: {
   ]
 },
 fiches: {
-  triangles: [
-    '<h2>Fiche synthétique — les triangles</h2>',
-    '<p><b>Somme des angles = 180°</b>, dans tout triangle.</p>',
-    '<table><tr><th>Type</th><th>Côtés</th><th>Angles</th></tr>',
-    '<tr><td>Équilatéral</td><td>3 côtés égaux</td><td>3 angles de 60°</td></tr>',
-    '<tr><td>Isocèle</td><td>2 côtés égaux</td><td>2 angles égaux</td></tr>',
-    '<tr><td>Rectangle</td><td>le plus long côté est l’hypoténuse</td><td>1 angle droit (90°)</td></tr></table>',
-    '<p><b>Inégalité triangulaire</b> : chaque côté est <b>plus petit</b> que la somme des deux autres.</p>',
-    '<div class="tip"><b>Droite des milieux</b> : le segment qui joint les milieux de deux côtés mesure la <b>moitié</b> du troisième côté et lui est <b>parallèle</b>.</div>'
-  ],
-  unites: [
-    '<h2>Fiche synthétique — unités et conversions</h2>',
-    '<table><tr><th>Préfixe</th><th>Valeur</th></tr>',
-    '<tr><td>kilo (k)</td><td>× 1 000</td></tr>',
-    '<tr><td>hecto (h)</td><td>× 100</td></tr>',
-    '<tr><td>déca (da)</td><td>× 10</td></tr>',
-    '<tr><td>déci (d)</td><td>÷ 10</td></tr>',
-    '<tr><td>centi (c)</td><td>÷ 100</td></tr>',
-    '<tr><td>milli (m)</td><td>÷ 1 000</td></tr></table>',
-    '<p><b>Longueur</b> : 1 km = 1 000 m ; 1 m = 100 cm ; 1 cm = 10 mm.</p>',
-    '<p><b>Masse</b> : 1 t = 1 000 kg ; 1 kg = 1 000 g.</p>',
-    '<p><b>Capacité</b> : 1 L = 1 000 mL.</p>',
-    '<p><b>Aire</b> : 1 m² = 100 dm² ; 1 dm² = 100 cm².</p>',
-    '<p><b>Durée</b> : 1 h = 60 min = 3 600 s.</p>'
-  ],
-  angles: [
-    '<h2>Fiche synthétique — les angles</h2>',
-    '<table><tr><th>Angle</th><th>Mesure</th></tr>',
-    '<tr><td>aigu</td><td>moins de 90°</td></tr>',
-    '<tr><td>droit</td><td>90°</td></tr>',
-    '<tr><td>obtus</td><td>entre 90° et 180°</td></tr>',
-    '<tr><td>plat</td><td>180°</td></tr></table>',
-    '<p><b>Complémentaires</b> : somme = 90°. <b>Supplémentaires</b> : somme = 180°.</p>',
-    '<p><b>Opposés par le sommet</b> : toujours égaux.</p>',
-    '<div class="tip"><b>Bissectrice</b> : la demi-droite qui partage l’angle en deux angles égaux.</div>'
-  ],
-  colores: [
-    '<h2>Fiche synthétique — los colores</h2>',
-    '<table><tr><th>Français</th><th>Espagnol</th></tr>',
-    '<tr><td>rouge</td><td>rojo / roja</td></tr>',
-    '<tr><td>bleu</td><td>azul</td></tr>',
-    '<tr><td>vert</td><td>verde</td></tr>',
-    '<tr><td>jaune</td><td>amarillo / amarilla</td></tr>',
-    '<tr><td>noir</td><td>negro / negra</td></tr>',
-    '<tr><td>blanc</td><td>blanco / blanca</td></tr>',
-    '<tr><td>orange</td><td>naranja</td></tr>',
-    '<tr><td>violet</td><td>morado / morada</td></tr>',
-    '<tr><td>rose</td><td>rosa</td></tr>',
-    '<tr><td>gris</td><td>gris</td></tr>',
-    '<tr><td>marron</td><td>marrón</td></tr></table>',
-    '<div class="tip">L’adjectif de couleur se place <b>après le nom</b> : un gato negro (un chat noir). Il s’accorde en genre : una casa roja.</div>'
-  ],
-  presente: [
-    '<h2>Fiche synthétique — el presente de indicativo</h2>',
-    '<table><tr><th>Pronom</th><th>-ar (hablar)</th><th>-er (comer)</th><th>-ir (vivir)</th></tr>',
-    '<tr><td>yo</td><td>hablo</td><td>como</td><td>vivo</td></tr>',
-    '<tr><td>tú</td><td>hablas</td><td>comes</td><td>vives</td></tr>',
-    '<tr><td>él/ella</td><td>habla</td><td>come</td><td>vive</td></tr>',
-    '<tr><td>nosotros</td><td>hablamos</td><td>comemos</td><td>vivimos</td></tr>',
-    '<tr><td>vosotros</td><td>habláis</td><td>coméis</td><td>vivís</td></tr>',
-    '<tr><td>ellos/ellas</td><td>hablan</td><td>comen</td><td>viven</td></tr></table>',
-    '<p><b>Irréguliers</b> : ser (soy, eres, es, somos, sois, son) — ir (voy, vas, va, vamos, vais, van) — tener (tengo, tienes, tiene...).</p>'
-  ],
-  volcanes: [
-    '<h2>Fiche synthétique — les volcans</h2>',
-    '<p><b>Magma</b> : roche en fusion sous terre. <b>Lave</b> : le magma une fois sorti à la surface.</p>',
-    '<table><tr><th>Éruption effusive</th><th>Éruption explosive</th></tr>',
-    '<tr><td>lave fluide, éruption calme</td><td>cendres, projectiles, explosions</td></tr>',
-    '<tr><td>exemple : Piton de la Fournaise</td><td>exemple : Mont Saint Helens</td></tr></table>',
-    '<p><b>Vocabulaire</b> : chambre magmatique, cheminée volcanique, cratère.</p>',
-    '<div class="tip"><b>Roches volcaniques</b> : basalte (effusif), pierre ponce (flotte : pleine de pores de gaz), obsidienne (verre volcanique noir).</div>'
-  ],
-  thanksgiving: [
-    '<h2>Fiche synthétique — Thanksgiving</h2>',
-    '<p>Célébré le <b>quatrième jeudi de novembre</b> aux États-Unis. Origine : la fête des récoltes des <b>Pilgrims</b> (Pèlerins) à <b>Plymouth</b> en <b>1621</b>.</p>',
-    '<p><b>Repas</b> : turkey (dinde), stuffing, cranberries, corn, pumpkin pie.</p>',
-    '<p><b>Verbes</b> : to gather (se réunir), to be thankful (être reconnaissant), to celebrate (célébrer), to cook (cuisiner), to share (partager).</p>',
-    '<div class="tip">Le lendemain est le <b>Black Friday</b>, début des promotions de Noël.</div>'
-  ],
   discours: [
-    '<h2>Fiche synthétique — discours direct / indirect</h2>',
-    '<p><b>Discours direct</b> : les paroles exactes, entre guillemets « », après un verbe de parole et deux points.</p>',
-    '<p><b>Discours indirect</b> : paroles transformées, sans guillemets, introduites par <b>que</b> (affirmation) ou <b>si</b> (question).</p>',
-    '<table><tr><th>Direct</th><th>Indirect</th></tr>',
-    '<tr><td>je, tu, nous, vous</td><td>il/elle, ils/elles</td></tr>',
-    '<tr><td>présent</td><td>imparfait</td></tr>',
-    '<tr><td>passé composé</td><td>plus-que-parfait</td></tr>',
-    '<tr><td>futur</td><td>conditionnel</td></tr>',
-    '<tr><td>aujourd’hui</td><td>ce jour-là</td></tr>',
-    '<tr><td>hier</td><td>la veille</td></tr>',
-    '<tr><td>demain</td><td>le lendemain</td></tr>',
-    '<tr><td>maintenant / ici</td><td>alors / là</td></tr></table>',
-    '<div class="tip"><b>Règle d’or :</b> si le verbe introducteur est au passé, tout recule d’un cran (temps, pronoms, indicateurs).</div>'
+    '<h2>Fiche — discours direct / indirect</h2>',
+    '<p><b>Direct</b> : paroles exactes entre guillemets « », après deux points. <b>Indirect</b> : sans guillemets, avec <b>que</b> ou <b>si</b>.</p>',
+    '<p>Verbe introducteur au passé : présent devient imparfait, passé composé devient plus-que-parfait, futur devient conditionnel. Et : hier devient la veille, demain devient le lendemain, aujourd’hui devient ce jour-là, ici devient là.</p>'
   ],
   conjugaison: [
-    '<h2>Fiche synthétique — passé simple / imparfait</h2>',
-    '<table><tr><th>Imparfait</th><th>Passé simple</th></tr>',
-    '<tr><td>description, décor</td><td>action ponctuelle</td></tr>',
-    '<tr><td>action qui dure</td><td>actions successives</td></tr>',
-    '<tr><td>habitude (chaque été...)</td><td>événement daté (en 1515...)</td></tr></table>',
-    '<p><b>Imparfait</b> : radical de « nous » au présent + <b>-ais, -ais, -ait, -ions, -iez, -aient</b> (identique pour tous les groupes).</p>',
-    '<p><b>Passé simple</b> : 1er groupe <b>-ai, -as, -a, -âmes, -âtes, -èrent</b> ; 2e groupe <b>-is, -it, -irent</b>.</p>',
-    '<p><b>Irréguliers</b> : il <b>fut</b> (être), il <b>eut</b> (avoir), il <b>fit</b> (faire), il <b>prit</b> (prendre), il <b>vint</b> (venir), il <b>put</b> (pouvoir), il <b>vit</b> (voir), il <b>dit</b> (dire).</p>',
-    '<div class="tip"><b>Astuce image :</b> imparfait = la pelouse (le décor) ; passé simple = les buts du match (les actions qui comptent).</div>'
+    '<h2>Fiche — passé simple / imparfait</h2>',
+    '<p><b>Imparfait</b> = décor, habitude, action qui dure : -ais, -ais, -ait, -ions, -iez, -aient.</p>',
+    '<p><b>Passé simple</b> = action ponctuelle ou datée : il fut, il eut, il fit, il prit, il vint, il vit.</p>'
+  ],
+  triangles: [
+    '<h2>Fiche — les triangles</h2>',
+    '<p>Somme des angles = <b>180°</b>. Équilatéral : 3 côtés égaux, angles de 60°. Isocèle : 2 côtés égaux, 2 angles égaux. Rectangle : 1 angle droit.</p>',
+    '<p>Chaque côté est plus petit que la somme des deux autres, sinon le triangle n’existe pas.</p>'
+  ],
+  unites: [
+    '<h2>Fiche — unités</h2>',
+    '<p>kilo × 1 000 · hecto × 100 · déca × 10 · déci ÷ 10 · centi ÷ 100 · milli ÷ 1 000.</p>',
+    '<p>1 h = 60 min = 3 600 s · 1 m² = 100 dm² · 1 kg = 1 000 g · 1 L = 1 000 mL.</p>'
+  ],
+  angles: [
+    '<h2>Fiche — les angles</h2>',
+    '<p>Aigu : moins de 90° · droit : 90° · obtus : entre 90° et 180° · plat : 180°.</p>',
+    '<p>Complémentaires : somme 90° · supplémentaires : somme 180° · bissectrice : coupe l’angle en deux parties égales.</p>'
+  ],
+  colores: [
+    '<h2>Fiche — los colores</h2>',
+    '<p>rojo (rouge) · azul (bleu) · verde (vert) · amarillo (jaune) · negro (noir) · blanco (blanc) · naranja (orange) · morado (violet) · rosa (rose) · gris · marrón.</p>',
+    '<p>La couleur se place <b>après le nom</b> et s’accorde : un gato negro, una casa blanca.</p>'
+  ],
+  presente: [
+    '<h2>Fiche — presente de indicativo</h2>',
+    '<p>-ar : o, as, a, amos, áis, an · -er : o, es, e, emos, éis, en · -ir : o, es, e, imos, ís, en.</p>',
+    '<p>Irréguliers : soy (ser) · voy (ir) · tengo (tener) · estoy (estar).</p>'
+  ],
+  volcanes: [
+    '<h2>Fiche — les volcans</h2>',
+    '<p><b>Magma</b> sous terre, <b>lave</b> à la surface. Effusif : lave fluide, calme. Explosif : cendres et projectiles.</p>',
+    '<p>Mots-clés : chambre magmatique, cheminée, cratère. Roches : basalte, pierre ponce (elle flotte), obsidienne.</p>'
+  ],
+  thanksgiving: [
+    '<h2>Fiche — Thanksgiving</h2>',
+    '<p>4e jeudi de novembre. Repas : turkey, pumpkin pie, cranberries, corn. Histoire : Pilgrims, Plymouth, 1621.</p>',
+    '<p>Verbes : to gather, to be thankful, to celebrate, to cook, to share. Le lendemain : Black Friday.</p>'
   ]
 },
 lessons: {
@@ -387,6 +327,18 @@ exos: {
   }
 }
 ,
+daily: { bonus: 2, items: [
+    {q:'Que vaut la somme des angles d’un triangle ?', opts:['90°','180°','360°'], a:1, e:'Toujours 180°.', mod:'Maths'},
+    {q:'« Le maître dit : « Vous êtes en retard. » » est du discours :', opts:['direct','indirect'], a:0, e:'Guillemets et paroles exactes : discours direct.', mod:'Français'},
+    {q:'Comment dit-on « rouge » en espagnol ?', opts:['rosso','rojo','rossa'], a:1, e:'rojo (roja au féminin).', mod:'Espagnol'},
+    {q:'« Une dinde » en anglais :', opts:['a turkey','a chicken','a duck'], a:0, e:'a turkey, le plat de Thanksgiving.', mod:'Anglais'},
+    {q:'La roche en fusion sous la surface s’appelle :', opts:['la lave','le magma','la cendre'], a:1, e:'Sous terre : magma. À la surface : lave.', mod:'SVT'},
+    {q:'« Soudain, la porte s’ouvrit. » Le temps employé est :', opts:['imparfait','passé simple'], a:1, e:'Action brève : passé simple.', mod:'Français'},
+    {q:'5 km = ?', opts:['500 m','5 000 m','50 m'], a:1, e:'1 km = 1 000 m.', mod:'Maths'},
+    {q:'Yo hablar, au présent :', opts:['hablo','hablas','hablan'], a:0, e:'-ar avec yo : -o.', mod:'Espagnol'},
+    {q:'Le complémentaire d’un angle de 35° mesure :', opts:['55°','65°','45°'], a:0, e:'90 − 35 = 55°.', mod:'Maths'},
+    {q:'« to be thankful » signifie :', opts:['être fatigué','être reconnaissant','être en retard'], a:1, e:'Thanksgiving : être reconnaissant.', mod:'Anglais'}
+  ]},
 generic: {
   triangles: { lists: [
     {type:'choice', title:'Question de cours', items:[
