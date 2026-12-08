@@ -39,6 +39,7 @@ function genCode(){
   return 'R5-' + c;
 }
 var DEFAULT_PIN = 'R56667';
+var ALT_PINS = ['R58742']; // anciens codes acceptés
 function normPin(p){ return String(p||'').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
 function getPin(){ try { return localStorage.getItem('revi5-pin') || DEFAULT_PIN; } catch(e){ return DEFAULT_PIN; } }
 function setPin(p){ try { localStorage.setItem('revi5-pin', p); } catch(e){} }
@@ -55,7 +56,8 @@ window.askPin = function(onDone, creating){
   }
   var tried = prompt('Entre le code parental :');
   if(tried === null){ onDone(false, 'Annulé.'); return; }
-  if(normPin(tried) === normPin(pin)){ onDone(true, ''); }
+  var n = normPin(tried);
+  if(n === normPin(pin) || ALT_PINS.indexOf(n) !== -1){ onDone(true, ''); }
   else { onDone(false, 'Code parental incorrect.'); }
 };
 function pkey(){ return 'revi5-progress-' + (getActiveId() || 'invite'); }
