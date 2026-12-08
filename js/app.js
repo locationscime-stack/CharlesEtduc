@@ -480,9 +480,10 @@ function route(){
   refreshChip();
   if(parts[0] === 'profil'){ renderProfiles(); return; }
   if(!getActiveId()){
-    if(parts[0] === 'invite'){ return; }
+    if(parts[0] === 'invite'){ setActive('invite'); }
     renderProfiles();
-    return;
+    if(getActiveId() === 'invite' && parts[0] === 'invite'){ home(); }
+    if(!getActiveId()){ return; }
   }
   if(!parts[0]) { home(); return; }
   if(parts.length === 1){ subject(parts[0]); return; }
