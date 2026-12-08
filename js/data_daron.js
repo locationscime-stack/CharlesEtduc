@@ -244,7 +244,7 @@ generic: {
       {s:'Les accords monétaires de 1944 se sont tenus à {ville}', a:['bretton woods'], e:'Bretton Woods, New Hampshire.'},
       {s:'Le président qui a suspendu la convertibilité du dollar en 1971 : Richard {nom}', a:['nixon'], e:'Le « Nixon shock », 15 août 1971.'},
       {s:'L’année des pièces et billets en euros : {année}', a:['2002'], e:'1er janvier 2002.'},
-      {q:'Le métal monétaire de référence de l’Antiquité au XIXe siècle : {mot}', a:['or','l or','l’or'], e:'L’or, rare, inaltérable, divisible.'},
+      {s:'Le métal monétaire de référence de l’Antiquité au XIXe siècle : {mot}', a:['or','l or','l’or'], e:'L’or, rare, inaltérable, divisible.'},
       {s:'Depuis 1971, les monnaies s’échangent librement sur le marché : on dit qu’elles sont {mot}', a:['flottantes','flottante'], e:'Leurs cours varient selon l’offre et la demande.'}
     ]}
   ]},
