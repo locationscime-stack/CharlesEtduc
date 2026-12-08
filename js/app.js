@@ -65,9 +65,23 @@ function countPoints(prefix){
   for(var k in s){ if(k.indexOf(prefix) === 0) n++; }
   return n;
 }
-function totalMax(){ var t = 0; for(var k in MAXES) t += MAXES[k]; return t; }
+function moduleMax(subj, modId){
+  if(window.DATA.generic && window.DATA.generic[modId]){
+    var L = window.DATA.generic[modId].lists, t = 0;
+    for(var i=0;i<L.length;i++) t += L.items.length;
+    return t;
+  }
+  if(modId === 'discours') return 16;
+  if(modId === 'conjugaison') return 36;
+  return 0;
+}
+function totalMax(){
+  var t = 0, Ms = window.DATA.modules;
+  for(var s in Ms){ var arr = Ms[s]; for(var i=0;i<arr.length;i++) t += moduleMax(s, arr[i].id); }
+  return t;
+}
 function noteGlobale(){
-  var pts = countPoints('fr.');
+  var pts = countPoints('');
   var total = totalMax();
   var note = Math.round(pts / total * 20 * 2) / 2;
   return { pts: pts, total: total, note: note, minutes: pts * 5 };
@@ -78,7 +92,7 @@ function renderProfiles(){
   var act = getActiveProfile();
   var list = loadProfiles();
   if(act){
-    var g = { pts: countPoints('fr.'), total: totalMax() };
+    var g = { pts: countPoints(''), total: totalMax() };
     h += '<section class="exo prof-card"><h2>Profil actif</h2>' +
       '<div class="prof-line">' + avatarHtml(act, 56) +
       '<div><b>' + esc(act.name) + '</b><br><span class="s">Code attribué : <b>' + esc(act.code) + '</b></span><br>' +
@@ -211,8 +225,15 @@ function home(){
     '<p class="score">' + g.pts + ' / ' + g.total + ' points' +
     (g.pts ? ' — note globale : <b>' + g.note + ' / 20</b> — <b>' + g.minutes + ' min</b> de jeu Fortnite gagnées' : ' — commence à réviser pour gagner du temps de jeu !') +
     '</p>' +
-    '<p style="font-size:.8rem; color:var(--muted); margin:.2rem 0 0">Détail : discours ' + countPoints('fr.discours.') + '/' + (MAXES['fr.discours.ddi']+MAXES['fr.discours.idd']) +
-    ' — conjugaison ' + countPoints('fr.conj.') + '+' + countPoints('fr.trainer') + '/' + (MAXES['fr.conj.choix']+MAXES['fr.conj.fill']+MAXES['fr.trainer']) + '</p></section>';
+    '<p style="font-size:.8rem; color:var(--muted); margin:.2rem 0 0">' + (function(){
+    var det = [];
+    var SS = window.DATA.subjects;
+    for(var d=0; d<SS.length; d++){
+      var sp = countPoints('g.' + SS[d].id + '.') + (SS[d].id === 'francais' ? countPoints('fr.') : 0);
+      if(sp > 0) det.push(SS[d].name + ' : ' + sp);
+    }
+    return det.length ? 'Points par matière — ' + det.join(' · ') : 'Des points à gagner dans toutes les matières';
+  })() + '</p></section>';
   h += '<div class="grid">';
   var S = window.DATA.subjects;
   for(var i=0;i<S.length;i++){
@@ -249,8 +270,12 @@ function modulePage(subj, modId){
   for(var i=0;i<M.length;i++){ if(M[i].id===modId) m=M[i]; }
   if(!m){ home(); return; }
   currentModule = m;
-  var max = modId === 'discours' ? (MAXES['fr.discours.ddi'] + MAXES['fr.discours.idd']) : (MAXES['fr.conj.choix'] + MAXES['fr.conj.fill'] + MAXES['fr.trainer']);
-  var pts = modId === 'discours' ? countPoints('fr.discours.') : countPoints('fr.conj.') + countPoints('fr.trainer');
+  var max = moduleMax(subj, modId);
+  var pts = countPoints('g.' + subj + '.' + modId + '.');
+  if(subj === 'francais'){
+    if(modId === 'discours') pts += countPoints('fr.discours.');
+    else pts += countPoints('fr.conj.') + countPoints('fr.trainer.');
+  }
   var h = '<a class="back" href="#/' + subj + '">← ' + m.title + '</a>' +
     '<h1>' + m.title + '</h1>' +
     '<p class="score">' + pts + ' / ' + max + ' points gagnés dans ce module</p>' +
@@ -263,7 +288,7 @@ function modulePage(subj, modId){
     '<details class="big"><summary>📖 Cours détaillé</summary><div>' +
     window.DATA.lessons[modId].join('') +
     '</div></details></section>';
-  renderExos(modId);
+  renderExos(subj, modId);
 }
 window.showTab = function(t){
   $('tab-cours').className = t==='cours' ? 'act' : '';
@@ -317,7 +342,8 @@ function updateScore(key){
   }
   $('sc-' + key).innerHTML = done + ' / ' + list.length + ' réussies' + (done===list.length ? ' — parfait !' : '');
 }
-function renderExos(modId){
+function renderExos(subj, modId){
+  if(window.DATA.generic && window.DATA.generic[modId]){ renderGenericExos(subj, modId); return; }
   var v = $('view-exos'), h = '';
   if(modId === 'discours'){
     h += transformExo('ddi', 'Exercice 1 : du discours direct au discours indirect');
@@ -473,6 +499,125 @@ window.showTrainerAnswers = function(){
   for(var i=0;i<6;i++){ h += PRONOUNS[i] + ' <b>' + forms[i] + '</b><br>'; }
   fb.innerHTML = h;
 };
+function renderGenericExos(subj, modId){
+  var lists = window.DATA.generic[modId].lists;
+  var v = $('view-exos'), h = '';
+  for(var li=0; li<lists.length; li++){
+    var L = lists[li];
+    h += exoCard(L.title, '<p class="score" id="gsc-' + li + '">0 / ' + L.items.length + ' réussies</p>' + genItems(subj, modId, li, L));
+  }
+  v.innerHTML = h;
+  for(var f=0; f<lists.length; f++){
+    if(lists[f].type === 'fill') genBuildFillInputs(modId, f);
+  }
+}
+function genItems(subj, modId, li, L){
+  var h = '';
+  for(var i=0;i<L.items.length;i++){
+    var it = L.items[i];
+    h += '<div class="exo" style="box-shadow:none; border:1.5px solid #e2e8f0; margin:.5rem 0">';
+    if(L.type === 'transform'){
+      h += '<p class="q">' + (i+1) + '. ' + it.q + '</p>' +
+        '<div class="row"><input type="text" id="gin-' + li + '-' + i + '" placeholder="Ta réponse">' +
+        '<button class="btn" onclick="checkGenTransform(\'' + subj + '\',\'' + modId + '\',' + li + ',' + i + ')">Vérifier</button></div>' +
+        '<div class="fb" id="gfb-' + li + '-' + i + '"></div>';
+    } else if(L.type === 'choice'){
+      h += '<p class="q">' + (i+1) + '. ' + it.q + '</p><div class="choice">';
+      for(var o=0;o<it.opts.length;o++){
+        h += '<button onclick="checkGenChoice(\'' + subj + '\',\'' + modId + '\',' + li + ',' + i + ',' + o + ')">' + it.opts[o] + '</button>';
+      }
+      h += '</div><div class="expl" id="gex-' + li + '-' + i + '"></div>';
+    } else {
+      h += '<p class="q">' + (i+1) + '. ' + it.s.replace(/\{([^}]+)\}/g, '______ (<i>$1</i>') + '</p>' +
+        '<div id="gin-' + li + '-' + i + '"></div>' +
+        '<div class="row" style="margin-top:.5rem"><button class="btn" onclick="checkGenFill(\'' + subj + '\',\'' + modId + '\',' + li + ',' + i + ')">Vérifier</button></div>' +
+        '<div class="fb" id="gfb-' + li + '-' + i + '"></div>';
+    }
+    h += '</div>';
+  }
+  return h;
+}
+function genBuildFillInputs(modId, li){
+  var L = window.DATA.generic[modId].lists[li];
+  for(var i=0;i<L.items.length;i++){
+    var it = L.items[i];
+    var holder = $('gin-' + li + '-' + i);
+    if(!holder || holder.hasChildNodes()) continue;
+    var segs = it.s.split(/\{[^}]+\}/);
+    var marks = it.s.match(/\{[^}]+\}/g);
+    var hh = '';
+    for(var y=0;y<marks.length;y++){
+      hh += '<div class="trainer-row"><span style="flex:1; font-size:.95rem">' + segs[y].trim() + '</span></div>' +
+        '<div class="trainer-row"><span class="pn" style="width:auto">(' + marks[y].replace(/[{}]/g,'') + ')</span>' +
+        '<input type="text" class="gf-in" placeholder="ta réponse"></div>';
+    }
+    hh += '<div class="trainer-row"><span style="flex:1; font-size:.95rem">' + segs[segs.length-1].trim() + '</span></div>';
+    holder.innerHTML = hh;
+  }
+}
+function genKey(subj, modId, li, i){ return 'g.' + subj + '.' + modId + '.' + li + '.' + i; }
+window.checkGenTransform = function(subj, modId, li, i){
+  var it = window.DATA.generic[modId].lists[li].items[i];
+  var v = $('gin-' + li + '-' + i).value;
+  var fb = $('gfb-' + li + '-' + i);
+  var ok = match(v, it);
+  fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+  if(ok){
+    var isNew = addPoint(genKey(subj, modId, li, i));
+    fb.innerHTML = 'Bravo !' + (isNew ? ' +1 point (+5 min de jeu Fortnite)' : '') + (it.e ? ' ' + it.e : '');
+  } else {
+    fb.innerHTML = 'Pas encore, réessaie !' + (it.hint ? ' <i>Indice : ' + it.hint + '</i>' : '');
+  }
+  genUpdateScore(modId, li);
+};
+window.checkGenChoice = function(subj, modId, li, i, o){
+  var it = window.DATA.generic[modId].lists[li].items[i];
+  var ex = $('gex-' + li + '-' + i);
+  var buttons = ex.parentNode.querySelectorAll('.choice button');
+  var good = it.a === o;
+  for(var b=0;b<buttons.length;b++){
+    buttons[b].className = b === it.a ? 'good' : '';
+  }
+  if(!good){ buttons[o].className += ' badpick'; }
+  ex.className = 'expl show';
+  var gained = '';
+  if(good){
+    var isNew = addPoint(genKey(subj, modId, li, i));
+    gained = isNew ? ' +1 point (+5 min de jeu Fortnite)' : '';
+  }
+  ex.innerHTML = (good ? '<b>Correct !</b> ' : '<b>Raté.</b> ') + it.e + gained;
+  genUpdateScore(modId, li);
+};
+window.checkGenFill = function(subj, modId, li, i){
+  var it = window.DATA.generic[modId].lists[li].items[i];
+  var holder = $('gin-' + li + '-' + i);
+  var inputs = holder.querySelectorAll('.gf-in');
+  var allOk = true, details = '';
+  for(var n=0;n<inputs.length;n++){
+    var ok = norm(inputs[n].value) === norm(it.a[n]);
+    inputs[n].style.borderColor = ok ? 'var(--ok)' : 'var(--bad)';
+    if(!ok){ details += '<br>Réponse : <b>' + it.a[n] + '</b>'; allOk = false; }
+  }
+  var fb = $('gfb-' + li + '-' + i);
+  fb.className = 'fb ' + (allOk ? 'ok' : 'bad');
+  if(allOk){
+    var isNew = addPoint(genKey(subj, modId, li, i));
+    fb.innerHTML = 'Parfait ! ' + it.e + (isNew ? ' +1 point (+5 min de jeu Fortnite)' : '');
+  } else {
+    fb.innerHTML = 'À revoir.' + details + '<br><i>' + it.e + '</i>';
+  }
+  genUpdateScore(modId, li);
+};
+function genUpdateScore(modId, li){
+  var L = window.DATA.generic[modId].lists[li];
+  var done = 0;
+  for(var i=0;i<L.items.length;i++){
+    var fb = $('gfb-' + li + '-' + i);
+    var ex = $('gex-' + li + '-' + i);
+    if((fb && fb.className.indexOf('ok') >= 0) || (ex && ex.className.indexOf('show') >= 0 && ex.innerHTML.indexOf('Correct') >= 0)) done++;
+  }
+  $('gsc-' + li).innerHTML = done + ' / ' + L.items.length + ' réussies' + (done === L.items.length ? ' — parfait !' : '');
+}
 function route(){
   window.scrollTo(0,0);
   var h = location.hash.replace(/^#\/?/, '');
