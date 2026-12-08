@@ -285,7 +285,7 @@ function home(){
   var g = noteGlobale();
   var pct = Math.round(g.pts / g.total * 100);
   var p = getActiveProfile();
-  var h = '<section class="hero"><span class="hero-tag">SAISON RÉVI5 — NOUVELLES QUÊTES</span><h1>Bienvenue sur Révi5</h1>' +
+  var h = '<section class="hero"><span class="hero-tag">SAISON 1 — NOUVELLES QUÊTES</span><h1>Bienvenue sur Révi5</h1>' +
     '<p>' + (p ? 'Profil : <b>' + esc(p.name) + '</b> (code ' + esc(p.code) + ') — ' : '') +
     'chaque bonne réponse rapporte 1 point, et 1 point = 5 minutes de jeu Fortnite gagnées.</p></section>';
   h += '<section class="exo"><h2>Ma progression</h2>' +
