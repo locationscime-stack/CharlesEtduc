@@ -1,0 +1,14 @@
+{
+  "name": "Saison 1 — Révi5",
+  "short_name": "Révi5",
+  "description": "Révisions 5e et 4e : chaque bonne réponse rapporte des minutes de jeu.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f5fb",
+  "theme_color": "#4f46e5",
+  "icons": [
+    { "src": "logo-robot.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
