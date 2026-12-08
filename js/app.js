@@ -6,11 +6,13 @@ var MAXES = { 'fr.discours.ddi':10, 'fr.discours.idd':6, 'fr.conj.choix':6, 'fr.
 var LEVEL_KEY = 'revi5-level-v1';
 window.getLevel = function(){ try { return localStorage.getItem(LEVEL_KEY) || '5'; } catch(e){ return '5'; } };
 window.setLevel = function(l){
-  l = (l === '4') ? '4' : '5';
+  l = (l === '4' || l === 'daron') ? l : '5';
   try { localStorage.setItem(LEVEL_KEY, l); } catch(e){}
   location.hash = '#/'; location.reload();
 };
-if(window.getLevel() === '4' && window.DATA4){ window.DATA5 = window.DATA; window.DATA = window.DATA4; }
+var _lvl0 = window.getLevel();
+if(_lvl0 === '4' && window.DATA4){ window.DATA5 = window.DATA; window.DATA = window.DATA4; }
+else if(_lvl0 === 'daron' && window.DATAD){ window.DATA5 = window.DATA; window.DATA = window.DATAD; }
 function $(id){ return document.getElementById(id); }
 function app(){ return $('app'); }
 function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -722,7 +724,7 @@ try {
     for(var _i=0; _i<_bs.length; _i++){ _bs[_i].className = (_bs[_i].getAttribute('data-lvl') === _lvl) ? 'on' : ''; }
   }
   var _sub = document.querySelector('.brand-sub');
-  if(_sub){ _sub.textContent = (_lvl === '4') ? 'Révisions 4e' : 'Révisions 5e'; }
-  document.title = (_lvl === '4') ? 'Révi5 — Révisions 4e' : 'Révi5 — Révisions 5e';
+  if(_sub){ _sub.textContent = (_lvl === '4') ? 'Révisions 4e' : (_lvl === 'daron' ? 'Mode Daron' : 'Révisions 5e'); }
+  document.title = (_lvl === '4') ? 'Révi5 — Révisions 4e' : (_lvl === 'daron' ? 'Révi5 — Mode Daron' : 'Révi5 — Révisions 5e');
 } catch(e){}
 })();
