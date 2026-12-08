@@ -89,7 +89,12 @@ function loadScore(){ try { return JSON.parse(localStorage.getItem(pkey())) || {
 function saveScore(s){ try { localStorage.setItem(pkey(), JSON.stringify(s)); } catch(e){} }
 function addPoint(id, val){
   var s = loadScore();
-  if(!s[id]){ s[id] = val || 1; saveScore(s); return true; }
+  if(!s[id]){
+    var before = countPoints('');
+    s[id] = val || 1; saveScore(s);
+    window.levelUpToast(before);
+    return true;
+  }
   return false;
 }
 function countPoints(prefix){
@@ -118,6 +123,48 @@ function noteGlobale(){
   var note = Math.min(20, Math.round(pts / total * 20 * 2) / 2);
   return { pts: pts, total: total, note: note, minutes: Math.min(pts, 120) };
 }
+/* ---------- niveaux d’expérience (style Pokémon) ---------- */
+var RANKS = [
+  {n:1,  t:'Œuf',                  e:'🥚'},
+  {n:2,  t:'Poké Débutant',        e:'🌱'},
+  {n:3,  t:'Jeune Dresseur',       e:'🐛'},
+  {n:4,  t:'Dresseur de Bronze',   e:'🥉'},
+  {n:5,  t:'Dresseur d’Argent',    e:'🥈'},
+  {n:6,  t:'Dresseur d’Or',        e:'🥇'},
+  {n:7,  t:'Dresseur Cristal',     e:'💎'},
+  {n:8,  t:'Dresseur Élite',       e:'⭐'},
+  {n:9,  t:'Champion d’Arène',     e:'🏟️'},
+  {n:10, t:'Maître de la Ligue',   e:'🏆'},
+  {n:11, t:'Légende Pokémon',      e:'🐉'}
+];
+function xpForLevel(n){ return Math.round(Math.pow(Math.max(0, n - 1), 3) / 3); }
+function levelInfo(pts){
+  var lvl = 1;
+  while (lvl < 12 && pts >= xpForLevel(lvl + 1)) lvl++;
+  var rank = RANKS[RANKS.length - 1];
+  for (var i = 0; i < RANKS.length; i++){ if (lvl <= RANKS[i].n){ rank = RANKS[i]; break; } }
+  var cur = xpForLevel(lvl), next = lvl < 12 ? xpForLevel(lvl + 1) : null;
+  var pct = next ? Math.min(100, Math.round((pts - cur) / (next - cur) * 100)) : 100;
+  return { level: lvl, rank: rank, xp: pts, cur: cur, next: next, pct: pct };
+}
+function xpBarHtml(pts){
+  var L = levelInfo(pts);
+  var label = L.next
+    ? 'Niveau ' + L.level + ' — ' + L.xp + ' / ' + L.next + ' XP (encore ' + Math.max(0, L.next - L.xp) + ' XP pour le niveau ' + (L.level + 1) + ')'
+    : 'Niveau ' + L.level + ' — NIVEAU MAXIMUM atteint !';
+  return '<div class="xpline"><span class="rank">' + L.rank.e + ' Niv. ' + L.level + '</span><span class="rankt">' + L.rank.t + '</span></div>' +
+    '<div class="xpbar" title="' + L.xp + ' XP"><span style="width:' + L.pct + '%"></span></div>' +
+    '<p class="s" style="margin:.2rem 0 0">' + label + '</p>';
+}
+window.levelUpToast = function(oldPts){
+  var before = levelInfo(oldPts), after = levelInfo(oldPts + 1);
+  if (after.level <= before.level) return;
+  var d = document.createElement('div');
+  d.className = 'lvlup';
+  d.innerHTML = '<div>' + after.rank.e + '</div><b>NIVEAU SUPÉRIEUR !</b><br>Tu passes niveau ' + after.level + '<br><span class="rankt">' + after.rank.t + '</span>';
+  document.body.appendChild(d);
+  setTimeout(function(){ if (d.parentNode) d.parentNode.removeChild(d); }, 4000);
+};
 /* ---------- vues ---------- */
 function renderProfiles(){
   var h = '<a class="back" href="#/">← Accueil</a><h1>Connexion</h1>';
@@ -128,7 +175,7 @@ function renderProfiles(){
     h += '<section class="exo prof-card"><h2>Profil actif</h2>' +
       '<div class="prof-line">' + avatarHtml(act, 56) +
       '<div><b>' + esc(act.name) + '</b><br><span class="s">Code attribué : <b>' + esc(act.code) + '</b></span><br>' +
-      '<span class="s">' + g.pts + ' / ' + g.total + ' points</span></div></div>' +
+      '<span class="s">' + g.pts + ' / ' + g.total + ' points</span><br><span class="s">' + (function(){ var L = levelInfo(g.pts); return L.rank.e + ' Niveau ' + L.level + ' — ' + L.rank.t; })() + '</span></div></div>' +
       '<div class="row"><a class="btn" style="text-decoration:none" href="#/">Continuer</a>' +
       '<button class="btn sec" onclick="deleteProfile(\'' + act.id + '\')">Supprimer ce profil</button></div></section>';
   } else if(getActiveId() === 'invite'){
@@ -336,7 +383,7 @@ function home(){
     '<p class="score">' + g.pts + ' / ' + g.total + ' Révi points' +
     (g.pts ? ' — note globale : <b>' + g.note + ' / 20</b> — <b>' + g.minutes + ' min</b> de jeu Fortnite gagnées' + (g.minutes >= 120 ? ' (maximum atteint !)' : '') : ' — commence à réviser pour gagner du temps de jeu !') +
     '</p>' +
-    '<div class="medals">' + badgesHtml(g.pts) + '</div>' +
+    '<div class="medals">' + badgesHtml(g.pts) + '</div>' + xpBarHtml(g.pts) +
     '<p style="font-size:.8rem; color:var(--muted); margin:.2rem 0 0">' + (function(){
     var det = [];
     var SS = window.DATA.subjects;
