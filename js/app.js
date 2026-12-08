@@ -389,7 +389,7 @@ function renderExos(subj, modId){
   }
   v.innerHTML = h;
   if(modId === 'conjugaison'){
-    buildTrainer();
+    window.buildTrainer();
     var L = window.DATA.exos.conjugaison.fill;
     for(var z=0;z<L.length;z++){
       var hd = $('fill-inputs-' + z);
