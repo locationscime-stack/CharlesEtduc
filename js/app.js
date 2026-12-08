@@ -88,7 +88,7 @@ function countPoints(prefix){
 function moduleMax(subj, modId){
   if(window.DATA.generic && window.DATA.generic[modId]){
     var L = window.DATA.generic[modId].lists, t = 0;
-    for(var i=0;i<L.length;i++) t += L.items.length;
+    for(var i=0;i<L.length;i++) t += L[i].items.length;
     return t;
   }
   if(modId === 'discours') return 16;
