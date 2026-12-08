@@ -38,7 +38,9 @@ function genCode(){
   for(var i=0;i<4;i++) c += chars.charAt(Math.floor(Math.random()*chars.length));
   return 'R5-' + c;
 }
-function getPin(){ try { return localStorage.getItem('revi5-pin') || ''; } catch(e){ return ''; } }
+var DEFAULT_PIN = 'R58742';
+function normPin(p){ return String(p||'').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+function getPin(){ try { return localStorage.getItem('revi5-pin') || DEFAULT_PIN; } catch(e){ return DEFAULT_PIN; } }
 function setPin(p){ try { localStorage.setItem('revi5-pin', p); } catch(e){} }
 window.askPin = function(onDone, creating){
   var pin = getPin();
@@ -46,14 +48,14 @@ window.askPin = function(onDone, creating){
     var p1 = prompt('Aucun code parental n\u2019est défini. Choisis un code à 4 chiffres (il protégera la création et la suppression des profils) :');
     if(!p1 || p1.length < 4){ onDone(false, 'Code trop court : 4 chiffres minimum.'); return; }
     var p2 = prompt('Confirme le code parental :');
-    if(p1 !== p2){ onDone(false, 'Les deux codes ne correspondent pas.'); return; }
-    setPin(p1);
+    if(normPin(p1) !== normPin(p2)){ onDone(false, 'Les deux codes ne correspondent pas.'); return; }
+    setPin(normPin(p1));
     onDone(true, '');
     return;
   }
   var tried = prompt('Entre le code parental :');
   if(tried === null){ onDone(false, 'Annulé.'); return; }
-  if(tried === pin){ onDone(true, ''); }
+  if(normPin(tried) === normPin(pin)){ onDone(true, ''); }
   else { onDone(false, 'Code parental incorrect.'); }
 };
 function pkey(){ return 'revi5-progress-' + (getActiveId() || 'invite'); }
