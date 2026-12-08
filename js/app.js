@@ -614,7 +614,14 @@ window.checkFill = function(i){
     var isNew = addPoint('fr.conj.fill.' + i);
     fb.innerHTML = 'Parfait ! ' + it.e + (isNew ? ' +1 Révi point (+1 min de jeu)' : '');
   } else {
-    fb.innerHTML = 'À revoir.' + details + '<br><i>' + it.e + '</i>';
+    var anyVal = false;
+    for(var z=0;z<inputs.length;z++){ if(norm(inputs[z].value)) anyVal = true; }
+    if(anyVal){
+      window.genFail(subj, modId, li, i);
+      fb.innerHTML = 'Raté, réponse figée.' + details + '<br><i>' + it.e + '</i>';
+    } else {
+      fb.innerHTML = 'Remplis les champs puis valide.';
+    }
   }
   var done = 0, L = window.DATA.exos.conjugaison.fill;
   for(var q=0;q<L.length;q++){
@@ -769,8 +776,11 @@ window.checkGenTransform = function(subj, modId, li, i){
     var isNew = addPoint(genKey(subj, modId, li, i));
     window.genLock(subj, modId, li, i);
     fb.innerHTML = 'Bravo !' + (isNew ? ' +1 Révi point (+1 min de jeu)' : '') + (it.e ? ' ' + it.e : '');
+  } else if(norm(v)){
+    window.genFail(subj, modId, li, i);
+    fb.innerHTML = 'Raté, réponse figée.' + (it.hint ? ' <i>Indice : ' + it.hint + '</i>' : '');
   } else {
-    fb.innerHTML = 'Pas encore, réessaie !' + (it.hint ? ' <i>Indice : ' + it.hint + '</i>' : '');
+    fb.innerHTML = 'Écris ta réponse puis valide.';
   }
   genUpdateScore(modId, li);
 };
@@ -789,9 +799,32 @@ window.checkGenChoice = function(subj, modId, li, i, o){
     var isNew = addPoint(genKey(subj, modId, li, i));
     window.genLock(subj, modId, li, i);
     gained = isNew ? ' +1 Révi point (+1 min de jeu)' : '';
+  } else {
+    window.genFail(subj, modId, li, i);
   }
-  ex.innerHTML = (good ? '<b>Correct !</b> ' : '<b>Raté.</b> ') + it.e + gained;
+  ex.innerHTML = (good ? '<b>Correct !</b> ' : '<b>Raté, réponse figée.</b> ') + it.e + gained;
   genUpdateScore(modId, li);
+};
+window.genFail = function(subj, modId, li, i){
+  var it = window.DATA.generic[modId].lists[li].items[i];
+  var btn = $('gbtn-' + li + '-' + i);
+  if(btn) btn.disabled = true;
+  var inp = $('gin-' + li + '-' + i);
+  if(inp){
+    var ins = inp.tagName === 'INPUT' ? [inp] : (inp.querySelectorAll ? inp.querySelectorAll('.gf-in') : []);
+    for(var k=0;k<ins.length;k++){ ins[k].readOnly = true; }
+  }
+  var ch = $('gch-' + li + '-' + i);
+  if(ch){
+    var bs = ch.querySelectorAll('button');
+    for(var b=0;b<bs.length;b++){ bs[b].disabled = true; }
+  }
+  var fb = $('gfb-' + li + '-' + i);
+  if(fb && fb.className.indexOf('ok') < 0){ fb.className = 'fb bad show'; }
+  var ex = $('gex-' + li + '-' + i);
+  if(ex && ex.className.indexOf('show') < 0){ ex.className = 'expl show'; }
+  ex = ex || fb;
+  if(ex && ex.innerHTML.indexOf('Correct') < 0){ ex.innerHTML = '<b>Raté, réponse figée.</b> ' + it.e; }
 };
 window.checkGenFill = function(subj, modId, li, i){
   var it = window.DATA.generic[modId].lists[li].items[i];
