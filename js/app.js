@@ -51,8 +51,15 @@ function genCode(){
 var DEFAULT_PIN = 'R56667';
 var ALT_PINS = ['R58742']; // anciens codes acceptés
 function normPin(p){ return String(p||'').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
-function getPin(){ try { return localStorage.getItem('revi5-pin') || DEFAULT_PIN; } catch(e){ return DEFAULT_PIN; } }
-function setPin(p){ try { localStorage.setItem('revi5-pin', p); } catch(e){} }
+function hashPin(p){ p = String(p||''); var h = 5381; for(var i=0;i<p.length;i++){ h = ((h << 5) + h + p.charCodeAt(i)) >>> 0; } return h.toString(16); }
+function getPin(){
+  var v = null;
+  try { v = localStorage.getItem('revi5-pin'); } catch(e){}
+  if(v && /^[0-9a-f]+$/.test(v)) return v;
+  if(v){ try { localStorage.setItem('revi5-pin', hashPin(normPin(v))); } catch(e){} return hashPin(normPin(v)); }
+  return hashPin(normPin(DEFAULT_PIN));
+}
+function setPin(p){ try { localStorage.setItem('revi5-pin', hashPin(normPin(p))); } catch(e){} }
 window.askPin = function(onDone, creating){
   var pin = getPin();
   if(!pin){
@@ -67,7 +74,8 @@ window.askPin = function(onDone, creating){
   var tried = prompt('Entre le code parental :');
   if(tried === null){ onDone(false, 'Annulé.'); return; }
   var n = normPin(tried);
-  if(n === normPin(pin) || ALT_PINS.indexOf(n) !== -1){ onDone(true, ''); }
+  var hh = hashPin(n), okPin = (hh === pin) || ALT_PINS.some(function(x){ return hashPin(normPin(x)) === hh; });
+  if(okPin){ onDone(true, ''); }
   else { onDone(false, 'Code parental incorrect.'); }
 };
 function pkey(){ return 'revi5-progress-' + (getActiveId() || 'invite'); }
@@ -163,6 +171,30 @@ window.levelUpToast = function(oldPts){
   d.innerHTML = '<div>' + after.rank.e + '</div><b>NIVEAU SUPÉRIEUR !</b><br>Tu passes niveau ' + after.level + '<br><span class="rankt">' + after.rank.t + '</span>';
   document.body.appendChild(d);
   setTimeout(function(){ if (d.parentNode) d.parentNode.removeChild(d); }, 4000);
+};
+/* ---------- confidentialite ---------- */
+function renderPrivacy(){
+  var h = '<a class="back" href="#/">← Accueil</a><h1>Confidentialité</h1>' +
+    '<section class="exo"><h2>Ce que Révi5 collecte</h2>' +
+    '<p><b>Rien.</b> Révi5 ne possède ni serveur ni base de données : le prénom du profil, l’avatar, les scores, les Révi points et le calendrier de l’Avent sont stockés uniquement dans le stockage local de <b>ton propre appareil</b> (localStorage du navigateur).</p>' +
+    '<p>Aucun cookie, aucun traceur, aucune statistique, aucune donnée envoyée à un tiers.</p></section>' +
+    '<section class="exo"><h2>Qui peut voir mes données ?</h2>' +
+    '<p>Seul cet appareil. Désinstaller le navigateur, vider les données de navigation ou utiliser la réinitialisation ci-dessous supprime tout, définitivement.</p>' +
+    '<p>L’hébergement (GitHub Pages) ne reçoit aucune donnée personnelle de l’application ; il journalise uniquement les adresses IP des visites, en qualité d’hébergeur.</p></section>' +
+    '<section class="exo"><h2>Réinitialiser mes données</h2>' +
+    '<p>Efface profils, progression, points et réglages de cet appareil. Action irréversible.</p>' +
+    '<button class="btn" onclick="wipeData()">Tout effacer</button></section>';
+  document.getElementById('app').innerHTML = h;
+}
+window.wipeData = function(){
+  if(!confirm('Effacer toutes tes données Révi5 sur cet appareil ? Action irréversible.')) return;
+  try {
+    var kill = [];
+    for(var i=0;i<localStorage.length;i++){ var k = localStorage.key(i); if(k.indexOf('revi5-') === 0) kill.push(k); }
+    for(var j=0;j<kill.length;j++) localStorage.removeItem(kill[j]);
+  } catch(e){}
+  location.hash = '#/';
+  location.reload();
 };
 /* ---------- vues ---------- */
 function renderProfiles(){
@@ -873,6 +905,7 @@ function route(){
   var h = location.hash.replace(/^#\/?/, '');
   var parts = h.split('/');
   refreshChip();
+  if(parts[0] === 'confidentialite'){ renderPrivacy(); return; }
   if(parts[0] === 'profil'){ renderProfiles(); return; }
   if(!getActiveId()){
     if(parts[0] === 'invite'){ setActive('invite'); }
