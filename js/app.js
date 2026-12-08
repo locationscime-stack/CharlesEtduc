@@ -285,7 +285,7 @@ function home(){
   var g = noteGlobale();
   var pct = Math.round(g.pts / g.total * 100);
   var p = getActiveProfile();
-  var h = '<section class="hero"><h1>Bienvenue sur Révi5</h1>' +
+  var h = '<section class="hero"><span class="hero-tag">SAISON RÉVI5 — NOUVELLES QUÊTES</span><h1>Bienvenue sur Révi5</h1>' +
     '<p>' + (p ? 'Profil : <b>' + esc(p.name) + '</b> (code ' + esc(p.code) + ') — ' : '') +
     'chaque bonne réponse rapporte 1 point, et 1 point = 5 minutes de jeu Fortnite gagnées.</p></section>';
   h += '<section class="exo"><h2>Ma progression</h2>' +
@@ -305,7 +305,7 @@ function home(){
   if(window.DATA.daily){
     var dIt = window.DATA.daily.items[window.dailyIndex()];
     var dAlready = !!loadScore()['bonus' + getLevel() + '.' + todayStr()];
-    h += '<section class="exo"><h2>Exercice du jour — ' + dIt.mod + '</h2>' +
+    h += '<section class="exo quest"><h2><span class="qnew">NOUVELLE QUÊTE !</span>Exercice du jour — ' + dIt.mod + '</h2>' +
       '<p class="q">' + dIt.q + '</p><div class="choice" id="daily-choice">';
     for(var dq=0; dq<dIt.opts.length; dq++){
       h += '<button' + (dAlready ? ' disabled' : '') + ' onclick="dailyPick(' + dq + ')">' + dIt.opts[dq] + '</button>';
@@ -329,7 +329,7 @@ function subject(id){
   var S = window.DATA.subjects, subj = null;
   for(var i=0;i<S.length;i++){ if(S[i].id===id) subj=S[i]; }
   if(!subj){ home(); return; }
-  var h = '<a class="back" href="#/">← Accueil</a><h1>' + subj.name + '</h1>';
+  var h = '<a class="back" href="#/">← Accueil</a><h1 class="banner" style="--bc:' + subj.color + '">' + subj.name.toUpperCase() + '</h1>';
   if(subj.ready && window.DATA.modules[id]){
     var M = window.DATA.modules[id];
     for(var j=0;j<M.length;j++){
@@ -356,7 +356,7 @@ function modulePage(subj, modId){
     else pts += countPoints('fr.conj.') + countPoints('fr.trainer.');
   }
   var h = '<a class="back" href="#/' + subj + '">← ' + m.title + '</a>' +
-    '<h1>' + m.title + '</h1>' +
+    '<h1 class="banner" style="--bc:' + m.color + '">' + m.title.toUpperCase() + '</h1>' +
     '<p class="score">' + pts + ' / ' + max + ' points gagnés dans ce module</p>' +
     '<div class="tabs"><button id="tab-cours" class="act" onclick="showTab(\'cours\')">Cours</button>' +
     '<button id="tab-exos" onclick="showTab(\'exos\')">Exercices</button></div>' +
