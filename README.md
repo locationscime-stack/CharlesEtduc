@@ -10,29 +10,26 @@ Application de révision niveau 5e (collège, France) : **maths, français, angl
 
 Les autres matières sont des pages d'accueil prêtes à recevoir leurs modules.
 
-## Utilisation sur téléphone (réseau wifi commun)
+## Utilisation avec npm (serveur local)
 
-Le site est 100% statique : aucun serveur spécial requis.
+Le dépôt inclut un mini serveur Node **sans aucune dépendance** (aucun package à installer, mais la commande npm install reste valable pour initialiser).
 
-### Option A : GitHub Pages (recommandé)
-Le dépôt étant privé, GitHub Pages nécessite un plan payant. Pour un accès libre en wifi :
-1. Passer le dépôt en **Public** (Settings > General > Danger Zone > Change visibility).
-2. Activer **Settings > Pages > Branch: main / root**.
-3. Ouvrir https://locationscime-stack.github.io/CharlesEtduc/ sur le téléphone (wifi ou 4G).
+\`\`\`bash
+npm install
+npm start
+\`\`\`
 
-### Option B : serveur local sur le wifi de la maison
-Sur un ordinateur connecté au même wifi :
-```bash
-cd CharlesEtduc
-python3 -m http.server 8080
-```
-Puis sur le téléphone : http://ADRESSE_IP_DE_L_ORDINATEUR:8080 (adresse IP visible avec ifconfig ou ipconfig).
+Le serveur affiche dans le terminal toutes les adresses accessibles :
+- local : http://localhost:8080
+- wifi : http://IP_DE_L_ORDINATEUR:8080
 
-### Option C : fichier seul
-Ouvrir directement index.html dans le navigateur du téléphone (le fichier peut être envoyé par messagerie ou clé USB).
+Sur le téléphone connecté au **même réseau wifi**, ouvrir l'adresse wifi affichée. C'est tout.
+
+Autres options : ouvrir directement index.html dans un navigateur, ou passer le dépôt public et activer GitHub Pages.
 
 ## Structure
 
+- server.js + package.json : serveur statique Node (npm install puis npm start)
 - index.html : page d'accueil et navigation
 - css/style.css : style mobile-first
 - js/data.js : contenus (cours, exercices, conjugaisons)
