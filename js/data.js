@@ -478,7 +478,7 @@ generic: {
       {q:'les Pèlerins', a:'the pilgrims', alts:['the Pilgrims','pilgrims','Pilgrims']},
       {q:'être reconnaissant', a:'to be thankful', alts:['be thankful']},
       {q:'se réunir', a:'to gather', alts:['to gather together']},
-      {q:'célébrer', a:'to celebrate'}
+      {q:'célébrer', a:'to celebrate', alts:['celebrate']}
     ]},
     {type:'choice', title:'Question de cours', items:[
       {q:'Thanksgiving est célébré aux États-Unis :', opts:['le 4 juillet','le quatrième jeudi de novembre','le premier lundi de septembre'], a:1, e:'Toujours le quatrième jeudi de novembre.'},
