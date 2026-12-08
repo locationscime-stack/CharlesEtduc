@@ -20,7 +20,7 @@ Maths financières (intérêts simples/composés, règle de 72, emprunts, TAEG, 
 ## Fonctionnalités
 
 - **Profils** : plusieurs profils sur le même appareil, code d'accès par profil, code parental requis pour créer/supprimer un profil (R5-6667 ou l'ancien R5-8742).
-- **Points** : chaque bonne réponse rapporte 1 point (le bonus du jour en vaut 2), 1 point = 5 minutes de jeu gagnées. Note globale sur 20 plafonnée. Progression par matière.
+- **Points** : chaque bonne réponse rapporte 1 Révi point (le bonus du jour en vaut 2), 1 Révi point = 1 minute de jeu gagnée, plafond 120 min. Note globale sur 20 plafonnée. Progression par matière.
 - **Exercice du jour** : un QCM par matin (rotation automatique), +2 points bonus une fois par jour, pool distinct par niveau.
 - **Fiches-résumés** : chaque module a sa fiche (2-3 phrases) et son cours détaillé repliable.
 - **Skin battle pass** : bannière SAISON 1, badges NOUVELLE QUÊTE, cartes 3D, barre de progression type XP, fond d'écran illustré pour les modes 5e/4e.
