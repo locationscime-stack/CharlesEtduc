@@ -137,7 +137,7 @@ var RANKS = [
   {n:10, t:'Maître de la Ligue',   e:'🏆'},
   {n:11, t:'Légende Pokémon',      e:'🐉'}
 ];
-function xpForLevel(n){ return Math.round(Math.pow(Math.max(0, n - 1), 3) / 3); }
+function xpForLevel(n){ return Math.ceil(Math.pow(Math.max(0, n - 1), 3) / 3); }
 function levelInfo(pts){
   var lvl = 1;
   while (lvl < 12 && pts >= xpForLevel(lvl + 1)) lvl++;
