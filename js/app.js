@@ -3,6 +3,14 @@ var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
 var ACTIVE_KEY = 'revi5-active-v1';
 var MAXES = { 'fr.discours.ddi':10, 'fr.discours.idd':6, 'fr.conj.choix':6, 'fr.conj.fill':8, 'fr.trainer':22 };
+var LEVEL_KEY = 'revi5-level-v1';
+window.getLevel = function(){ try { return localStorage.getItem(LEVEL_KEY) || '5'; } catch(e){ return '5'; } };
+window.setLevel = function(l){
+  l = (l === '4') ? '4' : '5';
+  try { localStorage.setItem(LEVEL_KEY, l); } catch(e){}
+  location.hash = '#/'; location.reload();
+};
+if(window.getLevel() === '4' && window.DATA4){ window.DATA5 = window.DATA; window.DATA = window.DATA4; }
 function $(id){ return document.getElementById(id); }
 function app(){ return $('app'); }
 function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -265,7 +273,7 @@ window.dailyPick = function(o){
   var fb = $('daily-fb');
   fb.className = 'fb ' + (good ? 'ok' : 'bad');
   if(good){
-    var isNew = addPoint('bonus.' + todayStr(), window.DATA.daily.bonus);
+    var isNew = addPoint('bonus' + getLevel() + '.' + todayStr(), window.DATA.daily.bonus);
     fb.innerHTML = isNew ? 'Bravo, +2 points bonus ! Reviens demain pour un nouvel exercice.' : 'Bonus déjà gagné aujourd’hui.';
   } else {
     fb.innerHTML = 'Pas ça. ' + it.e;
@@ -294,7 +302,7 @@ function home(){
   })() + '</p></section>';
   if(window.DATA.daily){
     var dIt = window.DATA.daily.items[window.dailyIndex()];
-    var dAlready = !!loadScore()['bonus.' + todayStr()];
+    var dAlready = !!loadScore()['bonus' + getLevel() + '.' + todayStr()];
     h += '<section class="exo"><h2>Exercice du jour — ' + dIt.mod + '</h2>' +
       '<p class="q">' + dIt.q + '</p><div class="choice" id="daily-choice">';
     for(var dq=0; dq<dIt.opts.length; dq++){
@@ -706,4 +714,15 @@ function route(){
 window.inviteMode = function(){ setActive('invite'); location.hash = '#/'; route(); };
 window.addEventListener('hashchange', route);
 route();
+try {
+  var _lvl = getLevel();
+  var _ls = document.getElementById('lvl-switch');
+  if(_ls){
+    var _bs = _ls.querySelectorAll('button');
+    for(var _i=0; _i<_bs.length; _i++){ _bs[_i].className = (_bs[_i].getAttribute('data-lvl') === _lvl) ? 'on' : ''; }
+  }
+  var _sub = document.querySelector('.brand-sub');
+  if(_sub){ _sub.textContent = (_lvl === '4') ? 'Révisions 4e' : 'Révisions 5e'; }
+  document.title = (_lvl === '4') ? 'Révi5 — Révisions 4e' : 'Révi5 — Révisions 5e';
+} catch(e){}
 })();
