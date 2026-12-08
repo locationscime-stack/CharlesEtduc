@@ -38,6 +38,24 @@ function genCode(){
   for(var i=0;i<4;i++) c += chars.charAt(Math.floor(Math.random()*chars.length));
   return 'R5-' + c;
 }
+function getPin(){ try { return localStorage.getItem('revi5-pin') || ''; } catch(e){ return ''; } }
+function setPin(p){ try { localStorage.setItem('revi5-pin', p); } catch(e){} }
+window.askPin = function(onDone, creating){
+  var pin = getPin();
+  if(!pin){
+    var p1 = prompt('Aucun code parental n\u2019est défini. Choisis un code à 4 chiffres (il protégera la création et la suppression des profils) :');
+    if(!p1 || p1.length < 4){ onDone(false, 'Code trop court : 4 chiffres minimum.'); return; }
+    var p2 = prompt('Confirme le code parental :');
+    if(p1 !== p2){ onDone(false, 'Les deux codes ne correspondent pas.'); return; }
+    setPin(p1);
+    onDone(true, '');
+    return;
+  }
+  var tried = prompt('Entre le code parental :');
+  if(tried === null){ onDone(false, 'Annulé.'); return; }
+  if(tried === pin){ onDone(true, ''); }
+  else { onDone(false, 'Code parental incorrect.'); }
+};
 function pkey(){ return 'revi5-progress-' + (getActiveId() || 'invite'); }
 function avatarHtml(p, size){
   if(p && p.photo) return '<img class="avatar" src="' + p.photo + '" alt="" style="width:' + size + 'px;height:' + size + 'px">';
@@ -88,7 +106,7 @@ function noteGlobale(){
 }
 /* ---------- vues ---------- */
 function renderProfiles(){
-  var h = '<a class="back" href="#/">← Accueil</a><h1>Profils</h1>';
+  var h = '<a class="back" href="#/">← Accueil</a><h1>Connexion</h1>';
   var act = getActiveProfile();
   var list = loadProfiles();
   if(act){
@@ -163,6 +181,13 @@ window.createProfile = function(){
   var name = ($('pf-name').value || '').trim();
   var msg = $('pf-msg');
   if(!name){ msg.className = 'fb bad show'; msg.innerHTML = 'Choisis un nom.'; return; }
+  askPin(function(ok, err){
+    if(!ok){ msg.className = 'fb bad show'; msg.innerHTML = err; return; }
+    reallyCreateProfile();
+  });
+};
+function reallyCreateProfile(){
+  var msg = $('pf-msg');
   var cap = parseInt($('pf-cap-in').value, 10);
   if(cap !== capA + capB){
     msg.className = 'fb bad show';
@@ -200,6 +225,12 @@ window.enterCode = function(){
   fb.style.borderColor = 'var(--bad)';
 };
 window.deleteProfile = function(id){
+  askPin(function(ok, err){
+    if(!ok){ alert(err || 'Annulé.'); return; }
+    reallyDeleteProfile(id);
+  });
+};
+function reallyDeleteProfile(id){
   var l = loadProfiles();
   var out = [];
   for(var i=0;i<l.length;i++){ if(String(l[i].id) !== String(id)) out.push(l[i]); }
