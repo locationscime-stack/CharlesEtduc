@@ -74,3 +74,8 @@ details.big{margin:.9rem 0 0; border:1.5px solid #e2e8f0; border-radius:12px; ov
 details.big summary{padding:.8rem 1rem; font-weight:800; background:#f8fafc; cursor:pointer; list-style-position:inside}
 details.big[open] summary{border-bottom:1.5px solid #e2e8f0}
 details.big>div{padding:0 .8rem}
+.prof-chip{margin-left:auto; display:flex; align-items:center; gap:.45rem; background:rgba(255,255,255,.18); border-radius:999px; padding:.25rem .7rem .25rem .25rem; text-decoration:none; color:#fff; font-weight:700; font-size:.85rem}
+.avatar{border-radius:50%; object-fit:cover; border:2px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.av-txt{display:inline-block; background:#e2e8f0; color:var(--primary-dark); text-align:center; font-weight:800}
+.prof-line{display:flex; align-items:center; gap:.7rem; margin:.5rem 0}
+.fb.show{display:block}

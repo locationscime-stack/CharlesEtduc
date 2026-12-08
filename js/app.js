@@ -1,9 +1,11 @@
 (function(){
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
-var SKEY = 'revi5-progress-v1';
+var PROFILES_KEY = 'revi5-profiles-v1';
+var ACTIVE_KEY = 'revi5-active-v1';
 var MAXES = { 'fr.discours.ddi':10, 'fr.discours.idd':6, 'fr.conj.choix':6, 'fr.conj.fill':8, 'fr.trainer':22 };
 function $(id){ return document.getElementById(id); }
 function app(){ return $('app'); }
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function norm(s){
   return (s||'').toLowerCase()
     .replace(/[\u2019\u2018]/g, "'")
@@ -19,9 +21,40 @@ function match(v, item){
   for(i=0;i<alts.length;i++){ if(n === norm(alts[i])) return true; }
   return false;
 }
-/* ---------- suivi des points (persistant sur l'appareil) ---------- */
-function loadScore(){ try { return JSON.parse(localStorage.getItem(SKEY)) || {}; } catch(e){ return {}; } }
-function saveScore(s){ try { localStorage.setItem(SKEY, JSON.stringify(s)); } catch(e){} }
+/* ---------- profils ---------- */
+function loadProfiles(){ try { return JSON.parse(localStorage.getItem(PROFILES_KEY)) || []; } catch(e){ return []; } }
+function saveProfiles(l){ try { localStorage.setItem(PROFILES_KEY, JSON.stringify(l)); } catch(e){} }
+function getActiveId(){ try { return localStorage.getItem(ACTIVE_KEY) || ''; } catch(e){ return ''; } }
+function setActive(id){ try { localStorage.setItem(ACTIVE_KEY, id); } catch(e){} }
+function getActiveProfile(){
+  var id = getActiveId();
+  if(!id || id === 'invite') return null;
+  var l = loadProfiles();
+  for(var i=0;i<l.length;i++){ if(String(l[i].id) === id) return l[i]; }
+  return null;
+}
+function genCode(){
+  var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', c = '';
+  for(var i=0;i<4;i++) c += chars.charAt(Math.floor(Math.random()*chars.length));
+  return 'R5-' + c;
+}
+function pkey(){ return 'revi5-progress-' + (getActiveId() || 'invite'); }
+function avatarHtml(p, size){
+  if(p && p.photo) return '<img class="avatar" src="' + p.photo + '" alt="" style="width:' + size + 'px;height:' + size + 'px">';
+  var n = p ? esc(p.name.charAt(0).toUpperCase()) : '?';
+  return '<span class="avatar av-txt" style="width:' + size + 'px;height:' + size + 'px;font-size:' + Math.round(size*0.45) + 'px;line-height:' + size + 'px">' + n + '</span>';
+}
+function refreshChip(){
+  var chip = document.getElementById('prof-chip');
+  if(!chip) return;
+  var p = getActiveProfile();
+  if(p){ chip.innerHTML = avatarHtml(p, 26) + '<span>' + esc(p.name) + '</span>'; }
+  else if(getActiveId() === 'invite'){ chip.innerHTML = '<span class="avatar av-txt" style="width:26px;height:26px;line-height:26px;font-size:12px">G</span><span>Invité</span>'; }
+  else { chip.innerHTML = '<span class="avatar av-txt" style="width:26px;height:26px;line-height:26px;font-size:16px">+</span><span>Profil</span>'; }
+}
+/* ---------- points (par profil) ---------- */
+function loadScore(){ try { return JSON.parse(localStorage.getItem(pkey())) || {}; } catch(e){ return {}; } }
+function saveScore(s){ try { localStorage.setItem(pkey(), JSON.stringify(s)); } catch(e){} }
 function addPoint(id){
   var s = loadScore();
   if(!s[id]){ s[id] = 1; saveScore(s); return true; }
@@ -40,10 +73,138 @@ function noteGlobale(){
   return { pts: pts, total: total, note: note, minutes: pts * 5 };
 }
 /* ---------- vues ---------- */
+function renderProfiles(){
+  var h = '<a class="back" href="#/">← Accueil</a><h1>Profils</h1>';
+  var act = getActiveProfile();
+  var list = loadProfiles();
+  if(act){
+    var g = { pts: countPoints('fr.'), total: totalMax() };
+    h += '<section class="exo prof-card"><h2>Profil actif</h2>' +
+      '<div class="prof-line">' + avatarHtml(act, 56) +
+      '<div><b>' + esc(act.name) + '</b><br><span class="s">Code attribué : <b>' + esc(act.code) + '</b></span><br>' +
+      '<span class="s">' + g.pts + ' / ' + g.total + ' points</span></div></div>' +
+      '<div class="row"><a class="btn" style="text-decoration:none" href="#/">Continuer</a>' +
+      '<button class="btn sec" onclick="deleteProfile(\'' + act.id + '\')">Supprimer ce profil</button></div></section>';
+  } else if(getActiveId() === 'invite'){
+    h += '<section class="exo"><p>Mode invité actif. <a href="#" onclick="logoutProfile();return false">Créer un profil</a></p></section>';
+  }
+  h += '<section class="exo"><h2>Changer de profil</h2>';
+  if(list.length === 0 && !act) h += '<p class="s">Aucun profil pour le moment.</p>';
+  for(var i=0;i<list.length;i++){
+    var p = list[i];
+    var isActive = act && String(p.id) === String(act.id);
+    h += '<div class="prof-line">' + avatarHtml(p, 40) +
+      '<div style="flex:1"><b>' + esc(p.name) + '</b> <span class="s">(' + esc(p.code) + ')</span></div>' +
+      (isActive ? '<span class="badge on">Actif</span>' : '<button class="btn sec" onclick="switchProfile(\'' + p.id + '\')">Utiliser</button>') +
+      '</div>';
+  }
+  h += '<div class="row" style="margin-top:.6rem"><input type="text" id="code-in" placeholder="Entrer un code (R5-XXXX)">' +
+    '<button class="btn" onclick="enterCode()">Aller</button></div></section>';
+  h += '<section class="exo"><h2>Créer un profil</h2>' +
+    '<div class="prof-line" style="align-items:flex-start"><div id="pf-preview">' +
+    '<span class="avatar av-txt" style="width:56px;height:56px;line-height:56px;font-size:24px">?</span></div>' +
+    '<div style="flex:1">' +
+    '<p><input type="text" id="pf-name" placeholder="Nom du profil" style="width:100%"></p>' +
+    '<p><label class="btn sec" style="display:inline-block">Choisir une photo<input type="file" id="pf-file" accept="image/*" style="display:none" onchange="previewPhoto(this)"></label></p>' +
+    '<p class="s" id="pf-cap-q"></p>' +
+    '<p><input type="text" id="pf-cap-in" inputmode="numeric" placeholder="Ta réponse" style="width:100%"></p>' +
+    '<p><button class="btn" onclick="createProfile()">Je suis un humain — créer le profil</button></p>' +
+    '<p id="pf-msg" class="fb"></p>' +
+    '</div></div></section>';
+  app().innerHTML = h;
+  newCaptcha();
+}
+var capA = 0, capB = 0;
+window.newCaptcha = function(){
+  capA = 2 + Math.floor(Math.random()*8);
+  capB = 2 + Math.floor(Math.random()*8);
+  var q = $('pf-cap-q');
+  if(q) q.innerHTML = 'Vérification « je suis un humain » : combien font <b>' + capA + ' + ' + capB + '</b> ?';
+};
+window.previewPhoto = function(input){
+  if(!input.files || !input.files[0]) return;
+  resizeImage(input.files[0], function(dataUrl){
+    window._pfPhoto = dataUrl;
+    $('pf-preview').innerHTML = '<img class="avatar" src="' + dataUrl + '" alt="" style="width:56px;height:56px">';
+  });
+};
+function resizeImage(file, cb){
+  var fr = new FileReader();
+  fr.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      var c = document.createElement('canvas');
+      c.width = 160; c.height = 160;
+      var ctx = c.getContext('2d');
+      var s = Math.min(img.width, img.height);
+      ctx.drawImage(img, (img.width - s)/2, (img.height - s)/2, s, s, 0, 0, 160, 160);
+      cb(c.toDataURL('image/jpeg', 0.8));
+    };
+    img.src = fr.result;
+  };
+  fr.readAsDataURL(file);
+}
+window.createProfile = function(){
+  var name = ($('pf-name').value || '').trim();
+  var msg = $('pf-msg');
+  if(!name){ msg.className = 'fb bad show'; msg.innerHTML = 'Choisis un nom.'; return; }
+  var cap = parseInt($('pf-cap-in').value, 10);
+  if(cap !== capA + capB){
+    msg.className = 'fb bad show';
+    msg.innerHTML = 'Vérification humaine ratée. Nouvelle question.';
+    $('pf-cap-in').value = '';
+    newCaptcha();
+    return;
+  }
+  var l = loadProfiles();
+  for(var i=0;i<l.length;i++){
+    if(l[i].name.toLowerCase() === name.toLowerCase()){
+      msg.className = 'fb bad show'; msg.innerHTML = 'Ce nom existe déjà.'; return;
+    }
+  }
+  var p = { id: String(Date.now()) + Math.floor(Math.random()*999), name: name, photo: window._pfPhoto || '', code: genCode(), created: Date.now() };
+  l.push(p);
+  saveProfiles(l);
+  setActive(p.id);
+  window._pfPhoto = '';
+  location.hash = '#/';
+  route();
+};
+window.switchProfile = function(id){
+  setActive(id);
+  refreshChip();
+  route();
+};
+window.enterCode = function(){
+  var code = ($('code-in').value || '').trim().toUpperCase();
+  var l = loadProfiles();
+  for(var i=0;i<l.length;i++){
+    if(l[i].code === code){ switchProfile(l[i].id); return; }
+  }
+  var fb = $('code-in');
+  fb.style.borderColor = 'var(--bad)';
+};
+window.deleteProfile = function(id){
+  var l = loadProfiles();
+  var out = [];
+  for(var i=0;i<l.length;i++){ if(String(l[i].id) !== String(id)) out.push(l[i]); }
+  saveProfiles(out);
+  if(getActiveId() === id) setActive('');
+  refreshChip();
+  route();
+};
+window.logoutProfile = function(){
+  setActive('');
+  refreshChip();
+  route();
+};
 function home(){
   var g = noteGlobale();
   var pct = Math.round(g.pts / g.total * 100);
-  var h = '<section class="hero"><h1>Bienvenue sur Révi5</h1><p>Choisis une matière pour réviser. Chaque bonne réponse rapporte 1 point, et 1 point = 5 minutes de jeu Fortnite gagnées.</p></section>';
+  var p = getActiveProfile();
+  var h = '<section class="hero"><h1>Bienvenue sur Révi5</h1>' +
+    '<p>' + (p ? 'Profil : <b>' + esc(p.name) + '</b> (code ' + esc(p.code) + ') — ' : '') +
+    'chaque bonne réponse rapporte 1 point, et 1 point = 5 minutes de jeu Fortnite gagnées.</p></section>';
   h += '<section class="exo"><h2>Ma progression</h2>' +
     '<div class="pbar"><span style="width:' + pct + '%"></span></div>' +
     '<p class="score">' + g.pts + ' / ' + g.total + ' points' +
@@ -72,7 +233,6 @@ function subject(id){
     var M = window.DATA.modules[id];
     for(var j=0;j<M.length;j++){
       var m = M[j];
-      var pts = countPoints('fr.' + m.id + '.') + (m.id==='conjugaison' ? countPoints('fr.trainer') + countPoints('fr.conj.') : 0);
       h += '<a class="mod" href="#/' + id + '/' + m.id + '">' +
         '<span class="ic" style="background:' + m.color + '">' + m.ic + '</span>' +
         '<span><span class="mt">' + m.title + '</span><br><span class="md">' + m.desc + '</span></span></a>';
@@ -89,7 +249,6 @@ function modulePage(subj, modId){
   if(!m){ home(); return; }
   currentModule = m;
   var max = modId === 'discours' ? (MAXES['fr.discours.ddi'] + MAXES['fr.discours.idd']) : (MAXES['fr.conj.choix'] + MAXES['fr.conj.fill'] + MAXES['fr.trainer']);
-  var pfx = modId === 'discours' ? 'fr.discours.' : 'fr.';
   var pts = modId === 'discours' ? countPoints('fr.discours.') : countPoints('fr.conj.') + countPoints('fr.trainer');
   var h = '<a class="back" href="#/' + subj + '">← ' + m.title + '</a>' +
     '<h1>' + m.title + '</h1>' +
@@ -136,7 +295,7 @@ window.checkTransform = function(key, i){
   fb.className = 'fb ' + (ok ? 'ok' : 'bad');
   if(ok){
     var isNew = addPoint('fr.discours.' + key + '.' + i);
-    fb.innerHTML = 'Bravo, c\u2019est exactement ça !' + (isNew ? ' +1 point (+' + 5 + ' min de jeu Fortnite)' : '');
+    fb.innerHTML = 'Bravo, c\u2019est exactement ça !' + (isNew ? ' +1 point (+5 min de jeu Fortnite)' : '');
   } else {
     fb.innerHTML = 'Pas encore. Vérifie : mots de liaison, pronoms, temps, indicateurs de temps et de lieu.';
   }
@@ -317,10 +476,18 @@ function route(){
   window.scrollTo(0,0);
   var h = location.hash.replace(/^#\/?/, '');
   var parts = h.split('/');
+  refreshChip();
+  if(parts[0] === 'profil'){ renderProfiles(); return; }
+  if(!getActiveId()){
+    if(parts[0] === 'invite'){ return; }
+    renderProfiles();
+    return;
+  }
   if(!parts[0]) { home(); return; }
   if(parts.length === 1){ subject(parts[0]); return; }
   modulePage(parts[0], parts[1]);
 }
+window.inviteMode = function(){ setActive('invite'); location.hash = '#/'; route(); };
 window.addEventListener('hashchange', route);
 route();
 })();
