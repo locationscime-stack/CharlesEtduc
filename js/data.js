@@ -471,12 +471,12 @@ generic: {
   ]},
   thanksgiving: { lists: [
     {type:'transform', title:'Traduis en anglais', items:[
-      {q:'une dinde', a:'a turkey'},
-      {q:'une tarte à la citrouille', a:'a pumpkin pie'},
-      {q:'des canneberges', a:'cranberries'},
-      {q:'le maïs', a:'corn'},
-      {q:'les Pèlerins', a:'the pilgrims', alts:['the Pilgrims']},
-      {q:'être reconnaissant', a:'to be thankful'},
+      {q:'une dinde', a:'a turkey', alts:['turkey']},
+      {q:'une tarte à la citrouille', a:'a pumpkin pie', alts:['pumpkin pie']},
+      {q:'des canneberges', a:'cranberries', alts:['des canneberges']},
+      {q:'le maïs', a:'corn', alts:['maïs']},
+      {q:'les Pèlerins', a:'the pilgrims', alts:['the Pilgrims','pilgrims','Pilgrims']},
+      {q:'être reconnaissant', a:'to be thankful', alts:['be thankful']},
       {q:'se réunir', a:'to gather', alts:['to gather together']},
       {q:'célébrer', a:'to celebrate'}
     ]},
