@@ -183,10 +183,10 @@ window.createProfile = function(){
   if(!name){ msg.className = 'fb bad show'; msg.innerHTML = 'Choisis un nom.'; return; }
   askPin(function(ok, err){
     if(!ok){ msg.className = 'fb bad show'; msg.innerHTML = err; return; }
-    reallyCreateProfile();
+    reallyCreateProfile(name);
   });
 };
-function reallyCreateProfile(){
+function reallyCreateProfile(name){
   var msg = $('pf-msg');
   var cap = parseInt($('pf-cap-in').value, 10);
   if(cap !== capA + capB){
