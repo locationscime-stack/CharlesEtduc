@@ -125,17 +125,16 @@ function noteGlobale(){
 }
 /* ---------- niveaux d’expérience (style Pokémon) ---------- */
 var RANKS = [
-  {n:1,  t:'Œuf',                  e:'🥚'},
-  {n:2,  t:'Poké Débutant',        e:'🌱'},
-  {n:3,  t:'Jeune Dresseur',       e:'🐛'},
-  {n:4,  t:'Dresseur de Bronze',   e:'🥉'},
-  {n:5,  t:'Dresseur d’Argent',    e:'🥈'},
-  {n:6,  t:'Dresseur d’Or',        e:'🥇'},
-  {n:7,  t:'Dresseur Cristal',     e:'💎'},
-  {n:8,  t:'Dresseur Élite',       e:'⭐'},
-  {n:9,  t:'Champion d’Arène',     e:'🏟️'},
-  {n:10, t:'Maître de la Ligue',   e:'🏆'},
-  {n:11, t:'Légende Pokémon',      e:'🐉'}
+  {n:1,  t:'Œuf',        e:'🥚'},
+  {n:3,  t:'Jeune',      e:'🌱'},
+  {n:4,  t:'Bronze',     e:'🥉'},
+  {n:5,  t:'Argent',     e:'🥈'},
+  {n:6,  t:'Or',         e:'🥇'},
+  {n:7,  t:'Cristal',    e:'💎'},
+  {n:8,  t:'Élite',      e:'⭐'},
+  {n:9,  t:'Champion',   e:'🏟️'},
+  {n:10, t:'Maître',     e:'🏆'},
+  {n:11, t:'Légende',    e:'🐉'}
 ];
 function xpForLevel(n){ return Math.ceil(Math.pow(Math.max(0, n - 1), 3) / 3); }
 function levelInfo(pts){
