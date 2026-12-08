@@ -847,7 +847,14 @@ window.checkGenFill = function(subj, modId, li, i){
     window.genLock(subj, modId, li, i);
     fb.innerHTML = 'Parfait ! ' + it.e + (isNew ? ' +1 Révi point (+1 min de jeu)' : '');
   } else {
-    fb.innerHTML = 'À revoir.' + details + '<br><i>' + it.e + '</i>';
+    var anyVal = false;
+    for(var z=0;z<inputs.length;z++){ if(norm(inputs[z].value)) anyVal = true; }
+    if(anyVal){
+      window.genFail(subj, modId, li, i);
+      fb.innerHTML = 'Raté, réponse figée.' + details + '<br><i>' + it.e + '</i>';
+    } else {
+      fb.innerHTML = 'Remplis les champs puis valide.';
+    }
   }
   genUpdateScore(modId, li);
 };
