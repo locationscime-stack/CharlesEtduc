@@ -91,7 +91,7 @@ window.checkTransform = function(key, i){
   var v = $(key + '-in-' + i).value;
   var fb = $(key + '-fb-' + i);
   fb.className = 'fb ' + (match(v, it) ? 'ok' : 'bad');
-  fb.innerHTML = match(v, it) ? 'Bravo, c est exactement ça !' : 'Pas encore. Vérifie : mots de liaison, pronoms, temps, indicateurs de temps et de lieu.';
+  fb.innerHTML = match(v, it) ? "Bravo, c'est exactement ça !" : 'Pas encore. Vérifie : mots de liaison, pronoms, temps, indicateurs de temps et de lieu.';
   updateScore(key);
 };
 window.revealTransform = function(key, i){

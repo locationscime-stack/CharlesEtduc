@@ -97,16 +97,16 @@ lessons: {
 exos: {
   discours: {
     ddi: [
-      {q:'Paul affirma : « Je suis fatigué. »', a:"Paul affirma qu' il était fatigué.", alts:["Paul affirma qu'il était fatigué."], hint:'présent à imparfait, je à il'},
-      {q:"Marie annonça : « J'ai perdu mes clés. »", a:"Marie annonça qu' elle avait perdu ses clés.", hint:'passé composé à plus-que-parfait'},
-      {q:'Le narrateur précisa : « Il pleuvra demain. »', a:'Le narrateur précisa qu' il pleuvrait le lendemain.', hint:'futur à conditionnel, demain à le lendemain'},
-      {q:"Le guide expliqua : « Nous avons visité ce château hier. »", a:'Le guide expliqua qu' ils avaient visité ce château la veille.', hint:'nous à ils, hier à la veille'},
-      {q:"Luc s'écria : « Je viendrai ici demain ! »", a:"Luc s'écria qu' il viendrait là le lendemain.", hint:'ici à là'},
-      {q:"La voisine murmura : « Je t'apporte le livre aujourd'hui. »", a:"La voisine murmura qu' elle lui apportait le livre ce jour-là.", hint:"t' à lui, aujourd'hui à ce jour-là"},
-      {q:'Le coach lança : « Vous jouerez mieux au prochain match. »', a:'Le coach lança qu' ils joueraient mieux au match suivant.', hint:'vous à ils, prochain à suivant'},
-      {q:'Anna confia : « Je fais mes devoirs maintenant. »', a:'Anna confia qu' elle faisait ses devoirs alors.', hint:'maintenant à alors'},
+      {q:'Paul affirma : « Je suis fatigué. »', a:"Paul affirma qu’ il était fatigué.", alts:["Paul affirma qu’il était fatigué."], hint:'présent à imparfait, je à il'},
+      {q:"Marie annonça : « J’ai perdu mes clés. »", a:"Marie annonça qu’ elle avait perdu ses clés.", hint:'passé composé à plus-que-parfait'},
+      {q:'Le narrateur précisa : « Il pleuvra demain. »', a:'Le narrateur précisa qu’ il pleuvrait le lendemain.', hint:'futur à conditionnel, demain à le lendemain'},
+      {q:"Le guide expliqua : « Nous avons visité ce château hier. »", a:'Le guide expliqua qu’ ils avaient visité ce château la veille.', hint:'nous à ils, hier à la veille'},
+      {q:"Luc s’écria : « Je viendrai ici demain ! »", a:"Luc s’écria qu’ il viendrait là le lendemain.", hint:'ici à là'},
+      {q:"La voisine murmura : « Je t’apporte le livre aujourd’hui. »", a:"La voisine murmura qu’ elle lui apportait le livre ce jour-là.", hint:"t’ à lui, aujourd’hui à ce jour-là"},
+      {q:'Le coach lança : « Vous jouerez mieux au prochain match. »', a:'Le coach lança qu’ ils joueraient mieux au match suivant.', hint:'vous à ils, prochain à suivant'},
+      {q:'Anna confia : « Je fais mes devoirs maintenant. »', a:'Anna confia qu’ elle faisait ses devoirs alors.', hint:'maintenant à alors'},
       {q:"Le médecin répondit : « Ton frère va mieux. »", a:'Le médecin répondit que son frère allait mieux.', hint:'ton à son'},
-      {q:'Elle demanda : « Es-tu prêt pour l examen ? »', a:'Elle demanda si j' étais prêt pour l examen.', alts:["Elle demanda si tu étais prêt pour l examen."], hint:'question avec si, présent à imparfait'}
+      {q:'Elle demanda : « Es-tu prêt pour l examen ? »', a:'Elle demanda si j’ étais prêt pour l examen.', alts:["Elle demanda si tu étais prêt pour l examen."], hint:'question avec si, présent à imparfait'}
     ],
     idd: [
       {q:'Lucas affirma qu il était malade.', a:'Lucas affirma : « Je suis malade. »', hint:'imparfait à présent, il à je'},
