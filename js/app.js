@@ -731,5 +731,21 @@ try {
   if(_sub){ _sub.textContent = (_lvl === '4') ? 'Révisions 4e' : (_lvl === 'daron' ? 'Mode Daron' : 'Révisions 5e'); }
   document.title = (_lvl === '4') ? 'Révi5 — Révisions 4e' : (_lvl === 'daron' ? 'Révi5 — Mode Daron' : 'Révi5 — Révisions 5e');
   document.body.className = (document.body.className || '').replace(' daron', '') + (_lvl === 'daron' ? ' daron' : '');
+  if(_lvl !== 'daron'){
+    var _brand = document.querySelector('.brand');
+    if(_brand){
+      var _taps = 0, _tt = null;
+      _brand.addEventListener('click', function(){
+        _taps++;
+        clearTimeout(_tt);
+        _tt = setTimeout(function(){ _taps = 0; }, 1200);
+        if(_taps >= 5){
+          _taps = 0;
+          var _c = prompt('Code parental requis pour ouvrir le Mode Daron :');
+          if(_c && normPin(_c) === 'R56677'){ setLevel('daron'); }
+        }
+      });
+    }
+  }
 } catch(e){}
 })();
