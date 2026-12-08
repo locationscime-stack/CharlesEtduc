@@ -258,7 +258,7 @@ generic: {
       {q:'Qui n’a rien écrit ?', opts:['Platon','Aristote','Socrate'], a:2, e:'On ne le connaît que par les dialogues de Platon.'}
     ]},
     {type:'fill', title:'Complète', items:[
-      {s:'La devise socratique « Connais-___ toi-même »', a:['toi','toi-meme','toi-même'], e:'Gnôthi seauton, inscrit au temple de Delphes.'},
+      {s:'La devise socratique « Connais-{pronom} toi-même » :', a:['toi','toi-meme','toi-même'], e:'Gnôthi seauton, inscrit au temple de Delphes.'},
       {s:'L’auteur de l’allégorie de la caverne : {nom}', a:['platon'], e:'Platon, dans La République.'},
       {s:'Le poison bu par Socrate : la {mot}', a:['cigue','ciguë'], e:'La ciguë, en 399 av. J.-C.'},
       {s:'Pour Aristote, la vertu est un juste {mot} entre deux excès', a:['milieu','moyen'], e:'Juste milieu, médiété.'},

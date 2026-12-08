@@ -298,7 +298,7 @@ generic: {
     {type:'fill', title:'Traduis', items:[
       {s:'frère = {mot espagnol}', a:['el hermano','hermano'], e:'el hermano.'},
       {s:'grand-mère = {mot espagnol}', a:['la abuela','abuela'], e:'la abuela.'},
-      {s:'« ___ hermanos » (mes frères). Écris le possessif :', a:['mis'], e:'Pluriel : mis hermanos.'},
+      {s:'« {possessif} hermanos » (mes frères) :', a:['mis'], e:'Pluriel : mis hermanos.'},
       {s:'tante = {mot espagnol}', a:['la tia','la tía','tia','tía'], e:'la tía.'},
       {s:'famille = {mot espagnol}', a:['la familia','familia'], e:'la familia.'}
     ]}
@@ -316,7 +316,7 @@ generic: {
       {s:'il y a = {mot espagnol}', a:['hay'], e:'« En la plaza hay una fuente ».'},
       {s:'la gare = {mots espagnols}', a:['la estacion','la estación','estacion','estación'], e:'la estación.'},
       {s:'la rue = {mots espagnols}', a:['la calle','calle'], e:'la calle.'},
-      {s:'« ¿Dónde ___ el museo ? » (hay / está). Écris le verbe :', a:['está','esta'], e:'On localise : está.'},
+      {s:'« ¿Dónde {verbe} el museo ? » (hay / está) :', a:['está','esta'], e:'On localise : está.'},
       {s:'à droite = {mots espagnols}', a:['a la derecha'], e:'a la derecha.'}
     ]}
   ]},
