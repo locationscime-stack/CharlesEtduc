@@ -147,7 +147,7 @@ function renderProfiles(){
     '</div></div></section>';
   h += '<p style="text-align:center; margin:.8rem 0 0"><a href="#" onclick="inviteMode();return false">Continuer sans profil (mode invité)</a></p>';
   app().innerHTML = h;
-  newCaptcha();
+  window.newCaptcha();
 }
 var capA = 0, capB = 0;
 window.newCaptcha = function(){
@@ -195,7 +195,7 @@ function reallyCreateProfile(name){
     msg.className = 'fb bad show';
     msg.innerHTML = 'Vérification humaine ratée. Nouvelle question.';
     $('pf-cap-in').value = '';
-    newCaptcha();
+    window.newCaptcha();
     return;
   }
   var l = loadProfiles();
