@@ -14,10 +14,10 @@ Les autres matières sont des pages d'accueil prêtes à recevoir leurs modules.
 
 Le dépôt inclut un mini serveur Node **sans aucune dépendance** (aucun package à installer, mais la commande npm install reste valable pour initialiser).
 
-\`\`\`bash
+```bash
 npm install
 npm start
-\`\`\`
+```
 
 Le serveur affiche dans le terminal toutes les adresses accessibles :
 - local : http://localhost:8080
