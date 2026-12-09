@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-09.9';
+var R5_VERSION = '2026-12-09.10';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -273,6 +273,44 @@ function renderCertificate(){
   document.getElementById('app').innerHTML = h;
 }
 /* ---------- Révi Créatif : photo du cours -> page personnelle ---------- */
+function creaNormalize(lists){
+  var out = [];
+  for(var li=0; li<lists.length; li++){
+    var L = lists[li];
+    if(!L || !L.items || !L.items.length) continue;
+    var items = [];
+    if(L.type === 'fill'){
+      for(var k=0; k<L.items.length; k++){
+        var it = L.items[k];
+        var src = it.s || it.q || '';
+        var marks = String(src).match(/\{[^}]+\}/g) || [];
+        if(!marks.length) continue;
+        var ans = it.a;
+        if(typeof ans === 'string') ans = [ans];
+        if(!Array.isArray(ans) || !ans.length) continue;
+        while(ans.length < marks.length) ans.push(ans[ans.length - 1]);
+        items.push({ s: src, a: ans, e: it.e || '' });
+      }
+    } else if(L.type === 'choice'){
+      for(var c=0; c<L.items.length; c++){
+        var ct = L.items[c];
+        if(!ct.q || !ct.opts || !ct.opts.length) continue;
+        var ai = ct.a;
+        if(typeof ai === 'string') ai = parseInt(ai, 10);
+        if(typeof ai !== 'number' || ai < 0 || ai >= ct.opts.length) ai = 0;
+        items.push({ q: ct.q, opts: ct.opts, a: ai, e: ct.e || '' });
+      }
+    } else if(L.type === 'transform'){
+      for(var t=0; t<L.items.length; t++){
+        var tt = L.items[t];
+        if(!tt.q || (!tt.a && !tt.alts)) continue;
+        items.push({ q: tt.q, a: tt.a || '', alts: tt.alts || [], hint: tt.hint || '' });
+      }
+    }
+    if(items.length) out.push({ type: L.type, title: L.title || 'Exercice', items: items });
+  }
+  return out;
+}
 function creativData(){ try { return JSON.parse(localStorage.getItem(creaModsKey()) || '[]'); } catch(e){ return []; } }
 function creativSave(list){ try { localStorage.setItem(creaModsKey(), JSON.stringify(list)); } catch(e){ alert('Stockage plein : supprime une ancienne révi.'); } }
 window.creaKey = function(){
@@ -354,7 +392,8 @@ window.analyzeCreatif = function(){
     var txt = j.choices[0].message.content;
     var a = txt.indexOf('{'), b = txt.lastIndexOf('}');
     var data = JSON.parse(txt.slice(a, b + 1));
-    if(!data.lists || !data.lists.length) throw new Error('JSON incomplet');
+    data.lists = creaNormalize(data.lists || []);
+    if(!data.lists.length) throw new Error('pas d’exercices générés');
     var list = creativData();
     list.push({ id: 'crea' + Date.now(), title: data.titre || 'Mon cours', desc: data.desc || 'Fiche et exercices créés depuis une photo', ic: '📸', fiche: data.fiche || [], lists: data.lists });
     creativSave(list);
