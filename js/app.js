@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-09.11';
+var R5_VERSION = '2026-12-09.12';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -284,8 +284,8 @@ function creaNormalize(lists){
     if(L.type === 'fill'){
       for(var k=0; k<L.items.length; k++){
         var it = L.items[k];
-        var src = it.s || it.q || '';
-        var marks = String(src).match(/\{[^}]+\}/g) || [];
+        var src = String(it.s || it.q || '').replace(/\{\s*\}/g, '{...}');
+        var marks = src.match(/\{[^}]*\}/g) || [];
         if(!marks.length) continue;
         var ans = it.a;
         if(typeof ans === 'string') ans = [ans];
