@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-09.28';
+var R5_VERSION = '2026-12-09.29';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -251,7 +251,7 @@ window.bumpAction = function(){
   try { n = parseInt(localStorage.getItem(actionsKey()) || '0', 10) + 1; localStorage.setItem(actionsKey(), String(n)); } catch(e){ return; }
   if (eggOpen || n < 60) return;
   var p = Math.max(0.02, 0.5 * Math.pow(60 / n, 1.2));
-  if (Math.random() < p) window.showEgg();
+  if (Math.random() < p) { if (eggFrWindow() && eggFrLeft() > 0) window.showEggFr(); else window.showEgg(); }
 };
 window.showEgg = function(){
   var pool = window.DATA.eggs || [];
@@ -285,10 +285,70 @@ window.eggPick = function(i, o){
     setTimeout(function(){ if (ov.parentNode) ov.parentNode.removeChild(ov); eggOpen = false; }, 2500);
   } else { eggOpen = false; }
 };
+/* ---------- easter egg special francais : 5 questions, 7h00-19h30 ---------- */
+var eggFrStep = 0;
+function eggFrWindow(){
+  var t = new Date();
+  var m = t.getHours() * 60 + t.getMinutes();
+  return m >= 420 && m < 1170;
+}
+function eggFrLeft(){
+  var s = loadScore(), n = 0;
+  for(var k in s){ if(k.indexOf('eggfr.') === 0) n += 1; }
+  var pool = window.DATA.eggsFr || [];
+  return Math.max(0, pool.length - n);
+}
+window.showEggFr = function(){
+  var pool = window.DATA.eggsFr || [];
+  if (!pool.length) return;
+  eggOpen = true; eggFrStep = 0;
+  var d = document.createElement('div');
+  d.className = 'lvlup egg';
+  d.id = 'egg-overlay';
+  d.innerHTML = '<div>🥚</div><b>EASTER EGG SPÉCIAL FRANÇAIS !</b><br>5 questions très difficiles — points comptés <u>double</u> !<br><span class="s" id="egg-fr-hdr"></span><br><span class="rankt eggq" id="egg-fr-q"></span><br><div class="eggopts" id="egg-fr-opts"></div><span class="s eggfb" id="egg-fb"></span>';
+  document.body.appendChild(d);
+  window.eggFrShow(0);
+};
+window.eggFrShow = function(i){
+  var pool = window.DATA.eggsFr || [];
+  var ov = $('egg-overlay');
+  if (i >= pool.length){
+    if (ov) setTimeout(function(){ if (ov.parentNode) ov.parentNode.removeChild(ov); eggOpen = false; }, 2500);
+    else eggOpen = false;
+    return;
+  }
+  eggFrStep = i;
+  var it = pool[i];
+  var hdr = $('egg-fr-hdr'), q = $('egg-fr-q'), optsEl = $('egg-fr-opts'), fb = $('egg-fb');
+  if (!hdr || !q || !optsEl) { if (ov && ov.parentNode) ov.parentNode.removeChild(ov); eggOpen = false; return; }
+  hdr.innerHTML = 'Question ' + (i + 1) + ' / ' + pool.length;
+  q.innerHTML = it.q;
+  var oh = '';
+  for (var o = 0; o < it.opts.length; o++) oh += '<button onclick="eggFrPick(' + i + ',' + o + ')">' + it.opts[o] + '</button>';
+  optsEl.innerHTML = oh;
+  if (fb) fb.innerHTML = '';
+};
+window.eggFrPick = function(i, o){
+  var it = window.DATA.eggsFr[i];
+  var fb = $('egg-fb');
+  var good = it.a === o;
+  if (good) {
+    addPoint('eggfr.' + i, 2);
+    if (fb) fb.innerHTML = 'Bravo ! +2 Révi points (+2 min de jeu)';
+  } else {
+    if (fb) fb.innerHTML = 'Raté ! ' + it.e;
+  }
+  var ov = $('egg-overlay');
+  if (ov){
+    var bs = ov.querySelectorAll('button');
+    for (var b = 0; b < bs.length; b++) bs[b].disabled = true;
+  }
+  setTimeout(function(){ window.eggFrShow(i + 1); }, 1600);
+};
 /* ---------- certificat d'etudes ---------- */
 function countEggs(){
   var s = loadScore(), n = 0;
-  for(var k in s){ if(k.indexOf('egg.') === 0) n += 1; }
+  for(var k in s){ if(k.indexOf('egg.') === 0 || k.indexOf('eggfr.') === 0) n += 1; }
   return n;
 }
 /* ---------- Temps de jeu : minutes utilisables, points conserves ---------- */

@@ -435,6 +435,13 @@ eggs: [
   {q:'Avec quelle unité mesure-t-on un angle ?', opts:['Le degré','Le cm²','Le litre'], a:0, e:'Les angles se mesurent en degrés (°).'},
   {q:'5³ = ?', opts:['125','15','53'], a:0, e:'5 × 5 × 5 = 125.'}
 ],
+eggsFr: [
+  {q:'« Je t’avais prévenu hier », affirma-t-il. Au discours indirect (verbe introducteur au passé) :', opts:['Il affirma qu’il m’avait prévenu la veille.','Il affirma qu’il m’avait prévenu hier.','Il affirma qu’il me prévenait la veille.'], a:0, e:'Passé composé → plus-que-parfait, t’ → m’, hier → la veille.'},
+  {q:'« Me connaîtras-tu encore demain ? » demanda-t-elle. Au discours indirect :', opts:['Elle demanda si je la connaîtrais encore le lendemain.','Elle demanda si je la connaîtrai encore demain.','Elle demanda que je la connaissais encore le lendemain.'], a:0, e:'Futur → conditionnel, question avec si, demain → le lendemain.'},
+  {q:'« Nous eûmes gagné » est une forme de :', opts:['passé antérieur','plus-que-parfait','passé surcomposé'], a:0, e:'Passé antérieur = passé simple de l’auxiliaire (eûmes) + participe passé : action juste antérieure à un passé simple.'},
+  {q:'Dans « Ils y purent enfin parvenir », « purent » est :', opts:['un passé simple','un imparfait','un subjonctif imparfait'], a:0, e:'Passé simple de pouvoir (il put, ils purent) ; l’imparfait serait « pouvaient ».'},
+  {q:'« Il faudra que tu viennes demain » devient au discours indirect au passé :', opts:['Elle dit qu’il faudrait que je vienne le lendemain.','Elle dit qu’il faudra que je vienne demain.','Elle dit qu’il faudrait que je viendrai le lendemain.'], a:0, e:'Futur → conditionnel, le subjonctif se conserve (que je vienne), demain → le lendemain.'}
+],
 daily: { bonus: 2, items: [
     {q:'Que vaut la somme des angles d’un triangle ?', opts:['90°','180°','360°'], a:1, e:'Toujours 180°.', mod:'Maths'},
     {q:'« Le maître dit : « Vous êtes en retard. » » est du discours :', opts:['direct','indirect'], a:0, e:'Guillemets et paroles exactes : discours direct.', mod:'Français'},
