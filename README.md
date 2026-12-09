@@ -32,6 +32,8 @@ Maths financières (intérêts simples/composés, règle de 72, emprunts, TAEG, 
 - **Confidentialité (RGPD)** : page « Confidentialité » (lien discret en pied de page), aucune donnée collectée (tout en localStorage de l'appareil), bouton « Tout effacer », code parental haché (empreinte, jamais en clair).
 - **Bouton Accueil** : pastille pour revenir à l'accueil en un tap (barre de navigation basse : Profil — 5e/4e — Accueil).
 - **Easter Egg** : question bonus maths en plein écran (même style que le passage de niveau), points comptés double (+2 Révi points). Déclenchement aléatoire après 60 questions validées, puis de plus en plus rare (50 % à 60 actions, plancher 2 %). Une seule tentative.
+- **Suivi par module** : chaque module affiche une pastille « x/y » sur la page matière — grise (rien fait), violette (entamé), verte « tout est fait ! » (complet).
+- **Réponses tolérantes** : la normalisation ignore les différences d'article (le/la/l'/un...), la casse, la ponctuation et les accents ; « clés » = « clefs », « cm » = « centimètres ».
 - **Tâches planifiées** : pool quotidien vérifié chaque matin à 7h (Europe/Paris) ; 2-4 exercices ajoutés chaque lundi à 7h.
 
 ## Utilisation
@@ -113,6 +115,10 @@ Sur le téléphone connecté au même réseau wifi, ouvrir l'adresse wifi affich
 - Barre de navigation fixe en bas d'écran : Profil — 5e/4e — Accueil.
 - Exercice 3 « Direct ou indirect ? » (variantes de réponse acceptées), clés/clefs équivalents, questions figées sur tous les types d'exercices.
 - Easter Egg : question bonus maths doublement payée, aléatoire après 60 actions puis de plus en plus rare.
+
+### v3.4 — Corrections Volcans et suivi par module
+- « le foyer » et « cm » acceptés (articles ignorés, variantes d'unité ajoutées).
+- Pastille de progression x/y sur chaque module des pages matières.
 
 ## Ajouter un module
 
