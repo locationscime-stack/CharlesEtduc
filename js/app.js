@@ -1,4 +1,6 @@
 (function(){
+var R5_VERSION = '2026-12-09.1';
+window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
 var ACTIVE_KEY = 'revi5-active-v1';
@@ -953,6 +955,31 @@ try {
         }
       });
     }
+  }
+} catch(e){}
+
+/* ---------- auto-refresh : toujours la derniere version ---------- */
+try {
+  if (window.fetch && sessionStorage.getItem('revi5-checked') !== R5_VERSION){
+    window.fetch('js/app.js?_v=' + Date.now(), { cache: 'no-store' })
+      .then(function(r){ return r.text(); })
+      .then(function(txt){
+        var m = txt.match(/var R5_VERSION = '([^']+)'/);
+        var dist = m && m[1];
+        if (dist && dist !== R5_VERSION){
+          sessionStorage.setItem('revi5-checked', dist);
+          if (window.caches && caches.keys){
+            caches.keys().then(function(ks){
+              var ps = [];
+              for (var ci = 0; ci < ks.length; ci++){ ps.push(caches.delete(ks[ci])); }
+              return Promise.all(ps);
+            }).then(function(){ location.reload(); }, function(){ location.reload(); });
+          } else { location.reload(); }
+        } else {
+          sessionStorage.setItem('revi5-checked', R5_VERSION);
+        }
+      })
+      .catch(function(){});
   }
 } catch(e){}
 })();
