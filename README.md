@@ -36,8 +36,9 @@ Maths financières (intérêts simples/composés, règle de 72, emprunts, TAEG, 
 - **Variantes acceptées** : champs à trous tolérants (« 0.01 » = « 0,01 », « esta » = « está », articles anglais optionnels : « turkey » accepté pour « a turkey »).
 - **Auto-refresh** : à chaque ouverture, l'app vérifie en arrière-plan si une nouvelle version est déployée et se recharge automatiquement (un contrôle par session, garde-fou anti-boucle).
 - **Confidentialité (RGPD)** : page « Confidentialité » (lien discret en pied de page), aucune donnée collectée (tout en localStorage de l'appareil), bouton « Tout effacer », code parental haché (empreinte, jamais en clair).
-- **Barre de navigation basse** : Profil — Certificat 🎓 — Accueil ; sélecteur de niveaux (6e/5e/4e/3e) sous le logo.
+- **Barre de navigation basse** : Profil — Révi Créatif 📸 — Certificat 🎓 — Accueil ; sélecteur de niveaux (6e/5e/4e/3e) sous le logo.
 - **Certificat d'Études** : diplôme de l'Académie Révi5 affichant le nom du profil, la date, les Révi points, le rang et niveau atteints, le temps de jeu gagné et le nombre d'Easter Eggs trouvés.
+- **Révi Créatif (📸)** : photographie une page de cours, l'API vision Mistral (Pixtral) génère une fiche de révision + QCM + champs à trous dans la matière « Mes Révis ». Clé API saisie une fois par un parent, stockée uniquement sur l'appareil ; révis cloisonnées par profil ; suppression d'un profil purge ses données (RGPD).
 - **Easter Egg** : question bonus maths en plein écran (même style que le passage de niveau), points comptés double (+2 Révi points). Déclenchement aléatoire après 60 questions validées, puis de plus en plus rare (50 % à 60 actions, plancher 2 %). Une seule tentative.
 - **Suivi par module** : chaque module affiche une pastille « x/y » sur la page matière — grise (rien fait), violette (entamé), verte « tout est fait ! » (complet).
 - **Réponses tolérantes** : la normalisation ignore les différences d'article (le/la/l'/un...), la casse, la ponctuation et les accents ; « clés » = « clefs », « cm » = « centimètres ».
@@ -133,6 +134,12 @@ Sur le téléphone connecté au même réseau wifi, ouvrir l'adresse wifi affich
 - Deux nouveaux niveaux complets (5 matières chacun), sélecteur remonté sous le logo.
 - Certificat d'Études de l'Académie Révi5 : points, rang, temps de jeu, Easter Eggs, nom du profil.
 - Barre basse compacte (Profil — Certificat — Accueil), photo du diplôme retirée.
+
+### v3.6 — Révi Créatif et cloisonnement par profil
+- Révi Créatif : photo du cours → fiche + exercices générés par l'API vision, matière « Mes Révis » (intègre points, XP, questions figées, suivi).
+- « Mes Révis », actions et photos indexées par profil ; suppression d'un profil purge toutes ses données.
+- Section « Changer de profil » retirée (bascule non authentifiée, faille entre profils).
+- Logo descendu sous la barre de statut, barre de niveaux compacte.
 
 ## Ajouter un module
 
