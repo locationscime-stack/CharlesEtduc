@@ -80,7 +80,7 @@ details.big>div{padding:0 .8rem}
 .prof-line{display:flex; align-items:center; gap:.7rem; margin:.5rem 0}
 .fb.show{display:block}
 .lvl-switch{display:flex; gap:4px; margin-left:8px; align-items:center}
-.lvl-home{display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-left:8px; border:1px solid #cbd5e1; border-radius:999px; background:transparent; font-size:.9rem; text-decoration:none; line-height:1}
+.lvl-home{display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-left:4px; border:1px solid #cbd5e1; border-radius:999px; background:transparent; font-size:.9rem; text-decoration:none; line-height:1; flex:none}
 .lvl-switch button{padding:4px 10px; border:1px solid #cbd5e1; border-radius:999px; background:transparent; font-weight:700; font-size:.75rem; cursor:pointer; color:var(--ink)}
 .lvl-switch button.on{background:var(--primary); border-color:var(--primary); color:#fff}
 /* ===== Skin quêtes (style battle pass) ===== */
