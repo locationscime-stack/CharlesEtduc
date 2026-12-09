@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-09.13';
+var R5_VERSION = '2026-12-09.14';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -424,7 +424,10 @@ window.analyzeCreatif = function(){
       data.lists = creaNormalize(JSON.parse(t2.slice(a2, b2 + 1)).lists || []);
       if(!data.lists.length) throw new Error('pas d’exercices générés');
       saveMod(data);
-    }).catch(function(e2){ throw e2; });
+    }).catch(function(e2){
+      $('crea-status').className = 'fb bad show';
+      $('crea-status').innerHTML = 'Échec de la génération des exercices : ' + String(e2.message || e2) + '. Réessaie.';
+    });
   }).catch(function(e){
     $('crea-status').className = 'fb bad show';
     $('crea-status').innerHTML = 'Échec de l’analyse : ' + String(e.message || e) + '. Vérifie la clé API et ta connexion.';
