@@ -111,7 +111,7 @@ lessons: {
     '<h2>3. Sans alcool : les mocktails</h2>',
     '<p>Même logique d’équilibre, sans spiritueux : <b>Virgin Mojito</b>, <b>Virgin Piña Colada</b> (ananas + lait de coco), <b>Shirley Temple</b> (ginger ale + grenadine), jus pressés + eau pétillante + sirop maison. Les enfants et les Darons qui conduisent trinquent aussi.</p>',
     '<h2>4. Le savoir-vivre</h2>',
-    '<p>De l’eau entre chaque verre, jamais au volateur après un verre d’alcool, et la qualité des ingrédients prime sur la quantité : un cocktail réussi se déguste lentement.</p>'
+    '<p>De l’eau entre chaque verre, jamais au volant après un verre d’alcool, et la qualité des ingrédients prime sur la quantité : un cocktail réussi se déguste lentement.</p>'
   ],
   plagesmonde: [
     '<h2>1. Lire les saisons : l’hémisphère décide</h2>',
@@ -121,7 +121,7 @@ lessons: {
     '<h2>3. Asie et Pacifique</h2>',
     '<p><b>White Beach, Boracay</b> (Philippines) : sable poudré, décembre à avril. <b>Railay, Thaïlande</b> : falaises et eau émeraude, novembre à avril (côte Andaman) — de mai à octobre, la mousson s’en charge. <b>Whitehaven, Whitsundays</b> (Australie) : sable de silice ultra pur, austral summer décembre à mars. <b>Matira, Bora Bora</b> (Polynésie) : saison sèche et agréable de mai à octobre.</p>',
     '<h2>4. Amériques et Caraïbes</h2>',
-    '<p><b>Copacabana et Ipanema</b> (Rio) : été austral, décembre à mars. <b>Tayrona</b> (Colombie) : décembre à mars aussi (saison sèche). <b>Tulum, Cancún</b> (Mexique) et les Caraïbes : décembre à avril ; de juin à novembre, risque de <b>cyclones</b> (pic août-octobre). <b>Lanikai, Oahu</b> (Hawaï) : toute l’année, чуть plus douce d’avril à octobre.</p>',
+    '<p><b>Copacabana et Ipanema</b> (Rio) : été austral, décembre à mars. <b>Tayrona</b> (Colombie) : décembre à mars aussi (saison sèche). <b>Tulum, Cancún</b> (Mexique) et les Caraïbes : décembre à avril ; de juin à novembre, risque de <b>cyclones</b> (pic août-octobre). <b>Lanikai, Oahu</b> (Hawaï) : toute l’année, légèrement plus douce d’avril à octobre.</p>',
     '<h2>5. La check-list météo Daron</h2>',
     '<p>Avant de réserver : vérifier la saison des pluies, la température de l’eau (courants froids comme au Pérou ou en Californie du Nord), les marées et courants (baïnes atlantiques), et le fuseau horaire pour arriver en pleine forme.</p>'
   ],
@@ -244,7 +244,7 @@ generic: {
       {q:'La better saison à Bora Bora (saison sèche) :', opts:['mai à octobre','novembre à avril','juin à novembre'], a:0, e:'Polynésie : hiver austral sec et agréable.'}
     ]},
     {type:'fill', title:'Complète', items:[
-      {s:'La plage de sable noir volcanique se trouve plutôt en Islande ou à Hawaï : les plages blanches sont faites de {} corallien ou de silice', a:['sable','sable corallien'], e:'Le corail et la silice donnent les sables blancs.'},
+      {s:'La plage de sable noir volcanique se trouve plutôt en Islande ou à Hawaï : les plages blanches sont faites de {} corallien ou de silice', a:['sable','coralien'], e:'Le corail et la silice donnent les sables blancs.'},
       {s:'En Asie du Sud-Est, la saison très pluvieuse s’appelle la {}', a:['mousson','mousson'], e:'La mousson alterne saison sèche et saison humide.'},
       {s:'La plage emblématique de Rio de Janeiro bordée de sable et de volley : la {}', a:['copacabana'], e:'Copacabana, avec sa voisine Ipanema.'},
       {s:'L’hémisphère {} a son été plage de juin à septembre', a:['nord','nord'], e:'Nord : Europe, Mexique, Thaïlande du Nord…'},
