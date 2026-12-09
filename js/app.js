@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-09.4';
+var R5_VERSION = '2026-12-09.5';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -18,9 +18,10 @@ else if(_lvl0 === '6' && window.DATA6){ window.DATA5 = window.DATA; window.DATA 
 else if(_lvl0 === '3' && window.DATA3){ window.DATA5 = window.DATA; window.DATA = window.DATA3; }
 else if(_lvl0 === 'daron' && window.DATAD){ window.DATA5 = window.DATA; window.DATA = window.DATAD; }
 /* ---- Révi Créatif : modules personnels (photo du cours -> fiche + exercices) ---- */
+function creaModsKey(){ return 'revi5-custom-mods-v1-' + (getActiveId() || 'invite'); }
 window.loadCustomMods = function(){
   try {
-    var raw = localStorage.getItem('revi5-custom-mods-v1');
+    var raw = localStorage.getItem(creaModsKey());
     if(!raw) return;
     var mods = JSON.parse(raw);
     if(!mods || !mods.length) return;
@@ -271,8 +272,8 @@ function renderCertificate(){
   document.getElementById('app').innerHTML = h;
 }
 /* ---------- Révi Créatif : photo du cours -> page personnelle ---------- */
-function creativData(){ try { return JSON.parse(localStorage.getItem('revi5-custom-mods-v1') || '[]'); } catch(e){ return []; } }
-function creativSave(list){ try { localStorage.setItem('revi5-custom-mods-v1', JSON.stringify(list)); } catch(e){ alert('Stockage plein : supprime une ancienne révi.'); } }
+function creativData(){ try { return JSON.parse(localStorage.getItem(creaModsKey()) || '[]'); } catch(e){ return []; } }
+function creativSave(list){ try { localStorage.setItem(creaModsKey(), JSON.stringify(list)); } catch(e){ alert('Stockage plein : supprime une ancienne révi.'); } }
 window.creaKey = function(){
   var v = $('crea-key').value.trim();
   if(!v) return;
@@ -523,6 +524,12 @@ function reallyDeleteProfile(id){
   var out = [];
   for(var i=0;i<l.length;i++){ if(String(l[i].id) !== String(id)) out.push(l[i]); }
   saveProfiles(out);
+  try {
+    localStorage.removeItem('revi5-progress-' + id);
+    localStorage.removeItem('revi5-actions-' + id);
+    localStorage.removeItem('revi5-custom-mods-v1-' + id);
+    localStorage.removeItem('revi5-photo-' + id);
+  } catch(e){}
   if(getActiveId() === id) setActive('');
   refreshChip();
   route();
