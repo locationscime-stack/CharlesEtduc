@@ -966,7 +966,7 @@ try {
       .then(function(txt){
         var m = txt.match(/var R5_VERSION = '([^']+)'/);
         var dist = m && m[1];
-        if (dist && dist !== R5_VERSION){
+        if (dist && dist !== R5_VERSION && sessionStorage.getItem('revi5-checked') !== dist){
           sessionStorage.setItem('revi5-checked', dist);
           if (window.caches && caches.keys){
             caches.keys().then(function(ks){
