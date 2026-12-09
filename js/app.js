@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-09.16';
+var R5_VERSION = '2026-12-09.17';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -23,7 +23,7 @@ window.setBg = function(){
   if(!pool.length) return;
   var bg = pool[Math.floor(Math.random() * pool.length)];
   try {
-    document.body.style.backgroundImage = 'linear-gradient(rgba(244,245,251,.82),rgba(244,245,251,.90)),url("' + bg + '")';
+    document.body.style.backgroundImage = 'linear-gradient(rgba(244,245,251,.20),rgba(244,245,251,.30)),url("' + bg + '")';
     document.body.style.backgroundSize = 'cover';
     document.body.style.backgroundPosition = 'center center';
     document.body.style.backgroundAttachment = 'fixed';
