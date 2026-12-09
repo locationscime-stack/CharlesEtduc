@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="logo-robot.svg">
 <meta name="description" content="Application de révision niveau 5e : français, maths, anglais, espagnol, SVT, histoire-géo.">
 <link rel="icon" type="image/svg+xml" href="logo-robot.svg">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=22">
 </head>
 <body>
 <header class="topbar">
@@ -21,6 +21,7 @@
     <img src="logo-robot.svg" alt="Révi5" class="brand-logo">
     <span class="brand-name">Révi5<span class="brand-sub">Révisions 5e</span></span>
   </a>
+  <button id="saison2-btn" class="s2" onclick="saison2()">Saison 2</button>
 </header>
 <div class="top-lvl lvl-switch" id="lvl-switch">
   <button data-lvl="cm2" onclick="setLevel('cm2')">CM2</button>
@@ -29,7 +30,6 @@
   <button data-lvl="4" onclick="setLevel('4')">4e</button>
   <button data-lvl="3" onclick="setLevel('3')">3e</button>
   <button data-lvl="daron" onclick="setLevel('daron')">Daron</button>
-  <button id="saison2-btn" class="s2" onclick="saison2()">Saison 2</button>
 </div>
 <nav class="bottombar">
   <a href="#/profil" id="prof-chip" class="prof-chip" aria-label="Profil"></a>

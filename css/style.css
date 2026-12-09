@@ -186,7 +186,7 @@ body{padding-bottom:64px}
 .crea-guest{display:none !important}
 
 /* ---- Onglet Saison 2 ---- */
-#lvl-switch .s2{background:linear-gradient(135deg,#facc15,#f59e0b 50%,#fb923c);color:#1e293b;font-weight:900;border:2px solid #fff;box-shadow:0 0 10px rgba(250,204,21,.9),0 2px 8px rgba(0,0,0,.15);animation:s2pulse 1.6s ease-in-out infinite;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+#saison2-btn{background:linear-gradient(135deg,#facc15,#f59e0b 50%,#fb923c);color:#1e293b;font-weight:900;border:2px solid #fff;box-shadow:0 0 10px rgba(250,204,21,.9),0 2px 8px rgba(0,0,0,.15);animation:s2pulse 1.6s ease-in-out infinite;text-shadow:0 1px 0 rgba(255,255,255,.4)}
 @keyframes s2pulse{0%,100%{box-shadow:0 0 8px rgba(250,204,21,.75),0 2px 8px rgba(0,0,0,.15);transform:scale(1)}50%{box-shadow:0 0 18px rgba(250,204,21,1),0 2px 12px rgba(0,0,0,.2);transform:scale(1.06)}}
-#lvl-switch .s2.s2-lock{filter:saturate(.85) brightness(.95);opacity:.9;animation:none}
-#lvl-switch .s2:active{transform:scale(.97)}
+#saison2-btn.s2-lock{filter:saturate(.85) brightness(.95);opacity:.9;animation:none}
+#saison2-btn:active{transform:scale(.97)}
