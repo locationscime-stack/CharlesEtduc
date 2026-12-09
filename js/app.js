@@ -23,7 +23,7 @@ function norm(s){
     .replace(/clés\b/g, 'clefs')
     .replace(/^(le |la |les |l |un |une |des |du |d )/, '')
     .replace(/[\u2019\u2018]/g, "'")
-    .replace(/^l /, 'l ')
+    .replace(/^l'/, '')
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/[\u00AB\u00BB\u201C\u201D\"'?!.,;:\u2013\u2014-]/g, ' ')
     .replace(/\s+/g, ' ').trim();
