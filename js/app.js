@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-09.22';
+var R5_VERSION = '2026-12-09.23';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -291,6 +291,18 @@ function countEggs(){
   for(var k in s){ if(k.indexOf('egg.') === 0) n += 1; }
   return n;
 }
+/* ---------- Temps de jeu : minutes utilisables, points conserves ---------- */
+function usedTimeKey(){ return 'revi5-time-used-' + (getActiveId() || 'invite'); }
+function loadUsedMinutes(){ try { return parseInt(localStorage.getItem(usedTimeKey()) || '0', 10) || 0; } catch(e){ return 0; } }
+function minutesLeft(){ return Math.max(0, Math.min(countPoints(''), 120) - loadUsedMinutes()); }
+window.useMyTime = function(){
+  var m = minutesLeft();
+  if (m <= 0){ alert('Aucune minute à utiliser pour l\'instant : révise d\'abord pour gagner du temps de jeu !'); return; }
+  if (!confirm('Utiliser tes ' + m + ' minutes de jeu ? Les minutes disparaissent, tes Révi points restent pour le niveau.')) return;
+  try { localStorage.setItem(usedTimeKey(), String(loadUsedMinutes() + m)); } catch(e){}
+  alert('🎉 ' + m + ' minutes de jeu utilisées ! Amuse-toi bien.');
+  renderCertificate();
+};
 function renderCertificate(){
   var p = getActiveProfile();
   var g = noteGlobale();
@@ -306,9 +318,10 @@ function renderCertificate(){
       '<div class="cert-stats">' +
         '<div class="cstat"><b>' + g.pts + '</b><span>Révi points</span></div>' +
         '<div class="cstat"><b>' + L.rank.e + ' ' + L.rank.t + '</b><span>Niveau ' + L.level + '</span></div>' +
-        '<div class="cstat"><b>' + g.minutes + ' min</b><span>Temps de jeu gagné</span></div>' +
+        '<div class="cstat"><b>' + minutesLeft() + ' min</b><span>Temps de jeu dispo</span></div>' +
         '<div class="cstat"><b>' + eg + ' 🥚</b><span>Easter Eggs trouvés</span></div>' +
       '</div>' +
+      '<div class="cert-actions" style="text-align:center; margin:.8rem 0"><button class="btn" onclick="useMyTime()">🎮 Utiliser mon temps (' + minutesLeft() + ' min)</button></div>' +
       '<p class="cert-sign">Signature de l’Académie — <i>Révi5</i></p>' +
     '</section>';
   document.getElementById('app').innerHTML = h;
@@ -730,7 +743,7 @@ function home(){
   h += '<section class="exo"><h2>Ma progression</h2>' +
     '<div class="pbar"><span style="width:' + pct + '%"></span></div>' +
     '<p class="score">' + g.pts + ' / ' + g.total + ' Révi points' +
-    (g.pts ? ' — note globale : <b>' + g.note + ' / 20</b> — <b>' + g.minutes + ' min</b> de jeu Fortnite gagnées' + (g.minutes >= 120 ? ' (maximum atteint !)' : '') : ' — commence à réviser pour gagner du temps de jeu !') +
+    (g.pts ? ' — note globale : <b>' + g.note + ' / 20</b> — <b>' + minutesLeft() + ' min</b> de jeu utilisables' : ' — commence à réviser pour gagner du temps de jeu !') +
     '</p>' +
     '<div class="medals">' + badgesHtml(g.pts) + '</div>' + xpBarHtml(g.pts) +
     '<p style="font-size:.8rem; color:var(--muted); margin:.2rem 0 0">' + (function(){
