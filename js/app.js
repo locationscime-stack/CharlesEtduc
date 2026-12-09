@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-09.5';
+var R5_VERSION = '2026-12-09.6';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -409,18 +409,6 @@ function renderProfiles(){
   } else if(getActiveId() === 'invite'){
     h += '<section class="exo"><p>Mode invité actif. <a href="#" onclick="logoutProfile();return false">Créer un profil</a></p></section>';
   }
-  h += '<section class="exo"><h2>Changer de profil</h2>';
-  if(list.length === 0 && !act) h += '<p class="s">Aucun profil pour le moment.</p>';
-  for(var i=0;i<list.length;i++){
-    var p = list[i];
-    var isActive = act && String(p.id) === String(act.id);
-    h += '<div class="prof-line">' + avatarHtml(p, 40) +
-      '<div style="flex:1"><b>' + esc(p.name) + '</b> <span class="s">(' + esc(p.code) + ')</span></div>' +
-      (isActive ? '<span class="badge on">Actif</span>' : '<button class="btn sec" onclick="switchProfile(\'' + p.id + '\')">Utiliser</button>') +
-      '</div>';
-  }
-  h += '<div class="row" style="margin-top:.6rem"><input type="text" id="code-in" placeholder="Entrer un code (R5-XXXX)">' +
-    '<button class="btn" onclick="enterCode()">Aller</button></div></section>';
   h += '<section class="exo"><h2>Créer un profil</h2>' +
     '<div class="prof-line" style="align-items:flex-start"><div id="pf-preview">' +
     '<span class="avatar av-txt" style="width:56px;height:56px;line-height:56px;font-size:24px">?</span></div>' +
@@ -498,20 +486,6 @@ function reallyCreateProfile(name){
   window._pfPhoto = '';
   location.hash = '#/';
   route();
-};
-window.switchProfile = function(id){
-  setActive(id);
-  refreshChip();
-  route();
-};
-window.enterCode = function(){
-  var code = ($('code-in').value || '').trim().toUpperCase();
-  var l = loadProfiles();
-  for(var i=0;i<l.length;i++){
-    if(l[i].code === code){ switchProfile(l[i].id); return; }
-  }
-  var fb = $('code-in');
-  fb.style.borderColor = 'var(--bad)';
 };
 window.deleteProfile = function(id){
   askPin(function(ok, err){
