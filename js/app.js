@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-09.3';
+var R5_VERSION = '2026-12-09.4';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -17,6 +17,27 @@ if(_lvl0 === '4' && window.DATA4){ window.DATA5 = window.DATA; window.DATA = win
 else if(_lvl0 === '6' && window.DATA6){ window.DATA5 = window.DATA; window.DATA = window.DATA6; }
 else if(_lvl0 === '3' && window.DATA3){ window.DATA5 = window.DATA; window.DATA = window.DATA3; }
 else if(_lvl0 === 'daron' && window.DATAD){ window.DATA5 = window.DATA; window.DATA = window.DATAD; }
+/* ---- Révi Créatif : modules personnels (photo du cours -> fiche + exercices) ---- */
+window.loadCustomMods = function(){
+  try {
+    var raw = localStorage.getItem('revi5-custom-mods-v1');
+    if(!raw) return;
+    var mods = JSON.parse(raw);
+    if(!mods || !mods.length) return;
+    var S = window.DATA.subjects, has = false;
+    for(var q=0;q<S.length;q++){ if(S[q].id === 'mesrevis') has = true; }
+    if(!has) S.push({id:'mesrevis', name:'Mes Révis 📸', color:'#ec4899', ready:true});
+    if(!window.DATA.modules.mesrevis) window.DATA.modules.mesrevis = [];
+    for(var i=0;i<mods.length;i++){
+      var m = mods[i];
+      window.DATA.modules.mesrevis.push({id:m.id, title:m.title, desc:m.desc, ic:m.ic || '📸', color:'#ec4899'});
+      window.DATA.fiches[m.id] = m.fiche;
+      window.DATA.lessons[m.id] = m.fiche;
+      window.DATA.generic[m.id] = { lists: m.lists };
+    }
+  } catch(e){}
+};
+window.loadCustomMods();
 function $(id){ return document.getElementById(id); }
 function app(){ return $('app'); }
 function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -247,6 +268,104 @@ function renderCertificate(){
       '</div>' +
       '<p class="cert-sign">Signature de l’Académie — <i>Révi5</i></p>' +
     '</section>';
+  document.getElementById('app').innerHTML = h;
+}
+/* ---------- Révi Créatif : photo du cours -> page personnelle ---------- */
+function creativData(){ try { return JSON.parse(localStorage.getItem('revi5-custom-mods-v1') || '[]'); } catch(e){ return []; } }
+function creativSave(list){ try { localStorage.setItem('revi5-custom-mods-v1', JSON.stringify(list)); } catch(e){ alert('Stockage plein : supprime une ancienne révi.'); } }
+window.creaKey = function(){
+  var v = $('crea-key').value.trim();
+  if(!v) return;
+  try { localStorage.setItem('revi5-api-key', v); } catch(e){}
+  renderCreatif();
+};
+window.creaPhotoChange = function(input){
+  var f = input.files && input.files[0];
+  if(!f) return;
+  var rd = new FileReader();
+  rd.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      var max = 1100, sc = Math.min(1, max / Math.max(img.width, img.height));
+      var cv = document.createElement('canvas');
+      cv.width = Math.round(img.width * sc); cv.height = Math.round(img.height * sc);
+      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      window.__creaImg = cv.toDataURL('image/jpeg', 0.8);
+      $('crea-preview').src = window.__creaImg;
+      $('crea-preview').style.display = 'block';
+    };
+    img.src = String(rd.result);
+  };
+  rd.readAsDataURL(f);
+};
+window.analyzeCreatif = function(){
+  var key = null;
+  try { key = localStorage.getItem('revi5-api-key'); } catch(e){}
+  if(!key){ $('crea-status').className = 'fb bad show'; $('crea-status').innerHTML = 'Configure d’abord la clé API (demande à un parent).'; return; }
+  if(!window.__creaImg){ $('crea-status').className = 'fb bad show'; $('crea-status').innerHTML = 'Prends d’abord une photo de ton cours.'; return; }
+  $('crea-status').className = 'fb info show'; $('crea-status').innerHTML = '⏳ Analyse de la photo en cours…';
+  var prompt = 'Tu es un professeur. À partir de cette photo de cours ou d’exercice, crée une fiche de révision et des exercices. Réponds UNIQUEMENT avec un JSON valide, sans texte autour, au format exact : ' +
+    '{"titre":"...","desc":"...","fiche":["<p>...</p>","<p>...</p>"],"lists":[' +
+    '{"type":"choice","title":"Question de cours","items":[{"q":"...","opts":["...","...","..."],"a":0,"e":"explication"}]},' +
+    '{"type":"fill","title":"À retenir","items":[{"q":"phrase avec un {} à compléter","a":["mot attendu"],"e":"explication"}]}]} ' +
+    'Règles : 4 à 6 QCM (a = index de la bonne réponse) ; 4 à 6 champs à trous (un seul {} par question, a = tableau des variantes acceptées) ; la fiche en HTML avec uniquement des <p>, <b>, <i>, <h2> ; en français.';
+  fetch('https://api.mistral.ai/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+    body: JSON.stringify({
+      model: 'pixtral-12b-2409',
+      messages: [{ role: 'user', content: [
+        { type: 'text', text: prompt },
+        { type: 'image_url', image_url: window.__creaImg }
+      ]}],
+      temperature: 0.3,
+      max_tokens: 2500
+    })
+  }).then(function(r){
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function(j){
+    var txt = j.choices[0].message.content;
+    var a = txt.indexOf('{'), b = txt.lastIndexOf('}');
+    var data = JSON.parse(txt.slice(a, b + 1));
+    if(!data.lists || !data.lists.length) throw new Error('JSON incomplet');
+    var list = creativData();
+    list.push({ id: 'crea' + Date.now(), title: data.titre || 'Mon cours', desc: data.desc || 'Fiche et exercices créés depuis une photo', ic: '📸', fiche: data.fiche || [], lists: data.lists });
+    creativSave(list);
+    location.hash = '#/mesrevis';
+    location.reload();
+  }).catch(function(e){
+    $('crea-status').className = 'fb bad show';
+    $('crea-status').innerHTML = 'Échec de l’analyse : ' + String(e.message || e) + '. Vérifie la clé API et ta connexion.';
+  });
+};
+window.deleteCreativ = function(id){
+  if(!confirm('Supprimer cette révi personnelle ?')) return;
+  var list = creativData().filter(function(m){ return m.id !== id; });
+  creativSave(list);
+  renderCreatif();
+};
+function renderCreatif(){
+  var key = null;
+  try { key = localStorage.getItem('revi5-api-key'); } catch(e){}
+  var mods = creativData();
+  var h = '<a class="back" href="#/">← Accueil</a><h1>📸 Révi Créatif</h1>' +
+    '<section class="exo"><h2>Photographie ton cours</h2>' +
+    '<p class="s">Prends en photo une page de cours ou d’exercice : une fiche de révision et des exercices sur mesure sont créés automatiquement, dans la matière « Mes Révis ».</p>' +
+    (key ? '' : '<p class="fb bad show">Première utilisation : un parent entre une clé API Mistral (elle reste uniquement sur cet appareil).</p><div class="row"><input type="password" id="crea-key" placeholder="Clé API Mistral" style="flex:1"><button class="btn" onclick="creaKey()">Enregistrer</button></div>') +
+    '<label class="btn">📷 Prendre une photo<input type="file" accept="image/*" capture="environment" style="display:none" onchange="creaPhotoChange(this)"></label>' +
+    '<img id="crea-preview" class="crea-preview" alt="Photo du cours" style="display:none">' +
+    '<div class="row" style="margin-top:.6rem"><button class="btn" onclick="analyzeCreatif()">✨ Créer mes révisions</button></div>' +
+    '<div class="fb" id="crea-status"></div></section>';
+  if(mods.length){
+    h += '<section class="exo"><h2>Mes révis créées</h2>';
+    for(var i=0;i<mods.length;i++){
+      h += '<div class="prof-line"><span class="avatar av-txt" style="background:#ec4899;color:#fff">📸</span><div style="flex:1"><b>' + esc(mods[i].title) + '</b><br><span class="s">' + esc(mods[i].desc || '') + '</span></div>' +
+        '<a class="btn sec" style="text-decoration:none" href="#/mesrevis/' + mods[i].id + '">Ouvrir</a> ' +
+        '<button class="btn sec" onclick="deleteCreativ(\'' + mods[i].id + '\')">🗑</button></div>';
+    }
+    h += '</section>';
+  }
   document.getElementById('app').innerHTML = h;
 }
 /* ---------- confidentialite ---------- */
@@ -1055,6 +1174,7 @@ function route(){
   refreshChip();
   if(parts[0] === 'confidentialite'){ renderPrivacy(); return; }
   if(parts[0] === 'certificat'){ renderCertificate(); return; }
+  if(parts[0] === 'creatif'){ renderCreatif(); return; }
   if(parts[0] === 'profil'){ renderProfiles(); return; }
   if(!getActiveId()){
     if(parts[0] === 'invite'){ setActive('invite'); }
