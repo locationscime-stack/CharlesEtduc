@@ -281,6 +281,14 @@ exos: {
       {q:"Le médecin répondit : « Ton frère va mieux. »", a:'Le médecin répondit que son frère allait mieux.', hint:'ton à son'},
       {q:'Elle demanda : « Es-tu prêt’pour l’examen ? »', a:'Elle demanda si j’étais prêt’pour l’examen.', alts:["Elle demanda si tu étais prêt’pour l’examen."], hint:'question avec si, présent à imparfait'}
     ],
+    type: [
+      {s:'Le maître dit : « Vous êtes en retard. »', a:'direct', alts:['discours direct','le discours direct','discours directe','le discours directe'], e:'Guillemets, deux points, paroles exactes : discours direct.'},
+      {s:'Paul affirma qu’il était fatigué.', a:'indirect', alts:['discours indirect','le discours indirect','discours indirecte','le discours indirecte'], e:'Introduit par que, sans guillemets, paroles transformées : discours indirect.'},
+      {s:'Anna confia : « Je fais mes devoirs maintenant. »', a:'direct', alts:['discours direct','le discours direct','discours directe','le discours directe'], e:'Guillemets et verbe introducteur suivi de deux points : discours direct.'},
+      {s:'Le guide expliqua qu’ils avaient visité ce château la veille.', a:'indirect', alts:['discours indirect','le discours indirect','discours indirecte','le discours indirecte'], e:'Paroles rapportées avec que et la veille : discours indirect.'},
+      {s:'Elle demanda : « Es-tu prêt pour l’examen ? »', a:'direct', alts:['discours direct','le discours direct','discours directe','le discours directe'], e:'Question exacte entre guillemets : discours direct.'},
+      {s:'Le médecin répondit que son frère allait mieux.', a:'indirect', alts:['discours indirect','le discours indirect','discours indirecte','le discours indirecte'], e:'que + paroles transformées, plus de guillemets : discours indirect.'}
+    ],
     idd: [
       {q:'Lucas affirma qu’il était malade.', a:'Lucas affirma : « Je suis malade. »', hint:'imparfait à présent, il à je'},
       {q:'Julie annonça qu’elle avait gagné le concours.', a:'Julie annonça : « J’ai gagné le concours. »', hint:'plus-que-parfait à passé composé'},

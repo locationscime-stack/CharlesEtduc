@@ -4,7 +4,7 @@ window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
 var ACTIVE_KEY = 'revi5-active-v1';
-var MAXES = { 'fr.discours.ddi':10, 'fr.discours.idd':6, 'fr.conj.choix':6, 'fr.conj.fill':8, 'fr.trainer':22 };
+var MAXES = { 'fr.discours.ddi':10, 'fr.discours.idd':6, 'fr.discours.type':6, 'fr.conj.choix':6, 'fr.conj.fill':8, 'fr.trainer':22 };
 var LEVEL_KEY = 'revi5-level-v1';
 window.getLevel = function(){ try { return localStorage.getItem(LEVEL_KEY) || '5'; } catch(e){ return '5'; } };
 window.setLevel = function(l){
@@ -118,7 +118,7 @@ function moduleMax(subj, modId){
     for(var i=0;i<L.length;i++) t += L[i].items.length;
     return t;
   }
-  if(modId === 'discours') return 16;
+  if(modId === 'discours') return 22;
   if(modId === 'conjugaison') return 36;
   return 0;
 }
@@ -521,7 +521,7 @@ function transformExo(key, title){
     h += '<div class="exo" style="box-shadow:none; border:1.5px solid #e2e8f0; margin:.5rem 0">' +
       '<p class="q">' + (i+1) + '. ' + it.q + '</p>' +
       '<div class="row"><input type="text" id="' + key + '-in-' + i + '" placeholder="Écris la phrase transformée">' +
-      '<button class="btn" onclick="checkTransform(\'' + key + '\',' + i + ')">Vérifier</button></div>' +
+      '<button class="btn" id="' + key + '-btn-' + i + '" onclick="checkTransform(\'' + key + '\',' + i + ')">Vérifier</button></div>' +
       '<div class="fb" id="' + key + '-fb-' + i + '"></div>' +
       '<p style="margin:.4rem 0 0"><button class="btn sec" onclick="revealTransform(\'' + key + '\',' + i + ')">Indice + correction</button></p></div>';
   }
@@ -535,10 +535,16 @@ window.checkTransform = function(key, i){
   fb.className = 'fb ' + (ok ? 'ok' : 'bad');
   if(ok){
     var isNew = addPoint('fr.discours.' + key + '.' + i);
-    fb.innerHTML = 'Bravo, c\u2019est exactement ça !' + (isNew ? ' +1 Révi point (+1 min de jeu)' : '');
+    fb.innerHTML = 'Bravo, c’est exactement ça !' + (isNew ? ' +1 Révi point (+1 min de jeu)' : '');
+  } else if(norm(v)){
+    fb.innerHTML = 'Raté, réponse figée. Vérifie : mots de liaison, pronoms, temps, indicateurs de temps et de lieu.';
   } else {
-    fb.innerHTML = 'Pas encore. Vérifie : mots de liaison, pronoms, temps, indicateurs de temps et de lieu.';
+    fb.innerHTML = 'Écris la phrase transformée puis valide.';
+    updateScore(key); return;
   }
+  var inpT = $(key + '-in-' + i), btnT = $(key + '-btn-' + i);
+  if(inpT) inpT.readOnly = true;
+  if(btnT) btnT.disabled = true;
   updateScore(key);
 };
 window.revealTransform = function(key, i){
@@ -547,6 +553,40 @@ window.revealTransform = function(key, i){
   fb.className = 'fb info';
   fb.innerHTML = '<b>Indice :</b> ' + it.hint + '<br><b>Correction :</b> ' + it.a;
   updateScore(key);
+};
+function typeExo(){
+  var list = window.DATA.exos.discours.type;
+  var h = '<p class="score" id="sc-type">0 / ' + list.length + ' réussies</p>' +
+    '<p style="font-size:.85rem; color:var(--muted)">Direct, discours direct, le discours direct… toutes les façons de le dire sont acceptées.</p>';
+  for(var i=0;i<list.length;i++){
+    var it = list[i];
+    h += '<div class="exo" style="box-shadow:none; border:1.5px solid #e2e8f0; margin:.5rem 0">' +
+      '<p class="q">' + (i+1) + '. ' + it.s + '</p>' +
+      '<div class="row"><input type="text" id="type-in-' + i + '" placeholder="direct ou indirect ?">' +
+      '<button class="btn" id="type-btn-' + i + '" onclick="checkType(' + i + ')">Vérifier</button></div>' +
+      '<div class="fb" id="type-fb-' + i + '"></div></div>';
+  }
+  return exoCard('Exercice 3 : direct ou indirect ?', h);
+}
+window.checkType = function(i){
+  var it = window.DATA.exos.discours.type[i];
+  var v = $('type-in-' + i).value;
+  var fb = $('type-fb-' + i);
+  var ok = match(v, it);
+  fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+  if(ok){
+    var isNew = addPoint('fr.discours.type.' + i);
+    fb.innerHTML = 'Parfait ! ' + it.e + (isNew ? ' +1 Révi point (+1 min de jeu)' : '');
+  } else if(norm(v)){
+    fb.innerHTML = 'Raté, réponse figée. Réponse : <b>' + it.a + '</b><br><i>' + it.e + '</i>';
+  } else {
+    fb.innerHTML = 'Écris « direct » ou « indirect » puis valide.';
+    updateScore('type'); return;
+  }
+  var inpC = $('type-in-' + i), btnC = $('type-btn-' + i);
+  if(inpC) inpC.readOnly = true;
+  if(btnC) btnC.disabled = true;
+  updateScore('type');
 };
 function updateScore(key){
   var list = window.DATA.exos.discours[key], done = 0;
@@ -562,6 +602,7 @@ function renderExos(subj, modId){
   if(modId === 'discours'){
     h += transformExo('ddi', 'Exercice 1 : du discours direct au discours indirect');
     h += transformExo('idd', 'Exercice 2 : du discours indirect au discours direct');
+    h += typeExo();
   }
   if(modId === 'conjugaison'){
     h += choiceExo();
@@ -630,7 +671,7 @@ function fillExo(){
     h += '<div class="exo" style="box-shadow:none; border:1.5px solid #e2e8f0; margin:.5rem 0">' +
       '<p class="q">' + (i+1) + '. ' + it.s.replace(/\{([^}]+)\}/g, '… (<i>$1</i>)') + '</p>' +
       '<div id="fill-inputs-' + i + '"></div>' +
-      '<div class="row" style="margin-top:.5rem"><button class="btn" onclick="checkFill(' + i + ')">Vérifier</button></div>' +
+      '<div class="row" style="margin-top:.5rem"><button class="btn" id="fill-btn-' + i + '" onclick="checkFill(' + i + ')">Vérifier</button></div>' +
       '<div class="fb" id="fill-fb-' + i + '"></div></div>';
   }
   return exoCard('Exercice 2 : conjugue au bon temps', h);
@@ -649,12 +690,17 @@ window.checkFill = function(i){
   fb.className = 'fb ' + (allOk ? 'ok' : 'bad');
   if(allOk){
     var isNew = addPoint('fr.conj.fill.' + i);
+    var btnOk = $('fill-btn-' + i);
+    if(btnOk) btnOk.disabled = true;
+    for(var q2=0;q2<inputs.length;q2++){ inputs[q2].readOnly = true; }
     fb.innerHTML = 'Parfait ! ' + it.e + (isNew ? ' +1 Révi point (+1 min de jeu)' : '');
   } else {
     var anyVal = false;
     for(var z=0;z<inputs.length;z++){ if(norm(inputs[z].value)) anyVal = true; }
     if(anyVal){
-      window.genFail(subj, modId, li, i);
+      var btnF = $('fill-btn-' + i);
+      if(btnF) btnF.disabled = true;
+      for(var y=0;y<inputs.length;y++){ inputs[y].readOnly = true; }
       fb.innerHTML = 'Raté, réponse figée.' + details + '<br><i>' + it.e + '</i>';
     } else {
       fb.innerHTML = 'Remplis les champs puis valide.';
