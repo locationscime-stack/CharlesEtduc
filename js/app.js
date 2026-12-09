@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-09.20';
+var R5_VERSION = '2026-12-09.21';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -12,6 +12,29 @@ window.setLevel = function(l){
   try { localStorage.setItem(LEVEL_KEY, l); } catch(e){}
   location.hash = '#/'; location.reload();
 };
+/* ---- Saison 2 : onglet teaser, sortie le 31-12-2026 ---- */
+var S2_RELEASE = '2026-12-31T00:00:00';
+window.saison2 = function(){
+  if (Date.now() < new Date(S2_RELEASE).getTime()) {
+    alert('Saison 2 arrive le 31 décembre 2026 ! Encore un peu de révisions avant le grand saut.');
+    return;
+  }
+  alert('Saison 2 est lancée ! Ouvre l\'app pour découvrir la suite.');
+};
+(function(){
+  try {
+    var b = document.getElementById('saison2-btn');
+    if (!b) return;
+    var rel = new Date(S2_RELEASE).getTime();
+    var update = function(){
+      var d = Math.ceil((rel - Date.now()) / 86400000);
+      if (d > 0) { b.textContent = 'Saison 2 · J-' + d; b.classList.add('s2-lock'); }
+      else { b.textContent = 'Saison 2'; b.classList.remove('s2-lock'); }
+    };
+    update();
+    setInterval(update, 3600000);
+  } catch(e){}
+})();
 var _lvl0 = window.getLevel();
 if(_lvl0 === '4' && window.DATA4){ window.DATA5 = window.DATA; window.DATA = window.DATA4; }
 else if(_lvl0 === '6' && window.DATA6){ window.DATA5 = window.DATA; window.DATA = window.DATA6; }
