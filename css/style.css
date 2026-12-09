@@ -186,7 +186,13 @@ body{padding-bottom:64px}
 .crea-guest{display:none !important}
 
 /* ---- Onglet Saison 2 ---- */
-#saison2-btn{background:linear-gradient(135deg,#facc15,#f59e0b 50%,#fb923c);color:#1e293b;font-weight:900;border:2px solid #fff;box-shadow:0 0 10px rgba(250,204,21,.9),0 2px 8px rgba(0,0,0,.15);animation:s2pulse 1.6s ease-in-out infinite;text-shadow:0 1px 0 rgba(255,255,255,.4)}
-@keyframes s2pulse{0%,100%{box-shadow:0 0 8px rgba(250,204,21,.75),0 2px 8px rgba(0,0,0,.15);transform:scale(1)}50%{box-shadow:0 0 18px rgba(250,204,21,1),0 2px 12px rgba(0,0,0,.2);transform:scale(1.06)}}
-#saison2-btn.s2-lock{filter:saturate(.85) brightness(.95);opacity:.9;animation:none}
-#saison2-btn:active{transform:scale(.97)}
+
+
+
+
+
+/* ---- Onglet Saison 2 : ultra flashy ---- */
+#lvl-switch #saison2-btn{background:linear-gradient(135deg,#ff00de,#8b00ff 55%,#ff0066);color:#ffe600;font-weight:900;border:2px solid #00ff88;box-shadow:0 0 14px #ff00de,0 0 30px rgba(139,0,255,.8);animation:s2flash 1s ease-in-out infinite;text-shadow:0 0 6px #ff00de;letter-spacing:.02em}
+@keyframes s2flash{0%,100%{box-shadow:0 0 12px #ff00de,0 0 26px rgba(139,0,255,.8);transform:scale(1)}50%{box-shadow:0 0 22px #00ff88,0 0 44px #ff00de;transform:scale(1.08)}}
+#lvl-switch #saison2-btn.s2-lock{filter:none;animation-duration:1.6s}
+#lvl-switch #saison2-btn:active{transform:scale(.96)}
