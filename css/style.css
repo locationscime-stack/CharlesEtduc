@@ -151,3 +151,11 @@ body.daron .card,body.daron .exo,body.daron .lesson,body.daron .mod,body.daron .
 .bottombar .lvl-switch button{padding:8px 16px; font-size:.85rem}
 .bottombar .lvl-home{border-color:rgba(255,255,255,.6); font-size:1.2rem; background:rgba(255,255,255,.14)}
 body{padding-bottom:84px}
+
+/* easter egg */
+.lvlup.egg{cursor:default}
+.lvlup.egg .eggq{display:block;margin:.8rem 0;font-size:1.05rem;color:#e2e8f0}
+.eggopts{display:flex;flex-direction:column;gap:.5rem;margin:.6rem 0}
+.eggopts button{background:#fff;color:#1e293b;border:none;border-radius:12px;padding:.6rem 1.2rem;font-size:1rem;font-weight:700;cursor:pointer}
+.eggopts button:disabled{opacity:.6;cursor:default}
+.lvlup.egg .eggfb{display:block;margin-top:.6rem;font-size:.95rem;color:#fde047}

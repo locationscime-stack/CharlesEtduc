@@ -175,6 +175,48 @@ window.levelUpToast = function(oldPts){
   document.body.appendChild(d);
   setTimeout(function(){ if (d.parentNode) d.parentNode.removeChild(d); }, 4000);
 };
+/* ---------- easter egg : question bonus doublement comptee ---------- */
+var eggOpen = false;
+function actionsKey(){ return 'revi5-actions-' + (getActiveId() || 'invite'); }
+window.bumpAction = function(){
+  var n = 0;
+  try { n = parseInt(localStorage.getItem(actionsKey()) || '0', 10) + 1; localStorage.setItem(actionsKey(), String(n)); } catch(e){ return; }
+  if (eggOpen || n < 120) return;
+  var p = Math.max(0.02, 0.5 * Math.pow(120 / n, 1.2));
+  if (Math.random() < p) window.showEgg();
+};
+window.showEgg = function(){
+  var pool = window.DATA.eggs || [];
+  if (!pool.length) return;
+  eggOpen = true;
+  var i = Math.floor(Math.random() * pool.length);
+  var it = pool[i];
+  var d = document.createElement('div');
+  d.className = 'lvlup egg';
+  d.id = 'egg-overlay';
+  var h = '<div>🥚</div><b>EASTER EGG !</b><br>Question bonus maths — points comptés <u>double</u> !<br><span class="rankt eggq">' + it.q + '</span><br><div class="eggopts">';
+  for (var o = 0; o < it.opts.length; o++) h += '<button onclick="eggPick(' + i + ',' + o + ')">' + it.opts[o] + '</button>';
+  h += '</div><span class="s eggfb" id="egg-fb"></span>';
+  d.innerHTML = h;
+  document.body.appendChild(d);
+};
+window.eggPick = function(i, o){
+  var it = window.DATA.eggs[i];
+  var fb = $('egg-fb');
+  var good = it.a === o;
+  if (good) {
+    addPoint('egg.' + i, 2);
+    fb.innerHTML = 'Bravo ! +2 Révi points (+2 min de jeu)';
+  } else {
+    fb.innerHTML = 'Raté ! ' + it.e;
+  }
+  var ov = $('egg-overlay');
+  if (ov) {
+    var bs = ov.querySelectorAll('button');
+    for (var b = 0; b < bs.length; b++) bs[b].disabled = true;
+    setTimeout(function(){ if (ov.parentNode) ov.parentNode.removeChild(ov); eggOpen = false; }, 2500);
+  } else { eggOpen = false; }
+};
 /* ---------- confidentialite ---------- */
 function renderPrivacy(){
   var h = '<a class="back" href="#/">← Accueil</a><h1>Confidentialité</h1>' +
@@ -394,6 +436,7 @@ function badgesHtml(pts){
   return h;
 }
 window.dailyPick = function(o){
+  window.bumpAction();
   var it = window.DATA.daily.items[window.dailyIndex()];
   var wrap = $('daily-choice');
   var buttons = wrap.querySelectorAll('button');
@@ -529,6 +572,7 @@ function transformExo(key, title){
   return exoCard(title, h);
 }
 window.checkTransform = function(key, i){
+  window.bumpAction();
   var it = window.DATA.exos.discours[key][i];
   var v = $(key + '-in-' + i).value;
   var fb = $(key + '-fb-' + i);
@@ -570,6 +614,7 @@ function typeExo(){
   return exoCard('Exercice 3 : direct ou indirect ?', h);
 }
 window.checkType = function(i){
+  window.bumpAction();
   var it = window.DATA.exos.discours.type[i];
   var v = $('type-in-' + i).value;
   var fb = $('type-fb-' + i);
@@ -678,6 +723,7 @@ function fillExo(){
   return exoCard('Exercice 2 : conjugue au bon temps', h);
 }
 window.checkFill = function(i){
+  window.bumpAction();
   var it = window.DATA.exos.conjugaison.fill[i];
   var holder = $('fill-inputs-' + i);
   var inputs = holder.querySelectorAll('.f-in');
@@ -851,6 +897,7 @@ window.genLock = function(subj, modId, li, i){
   genUpdateScore(modId, li);
 };
 window.checkGenTransform = function(subj, modId, li, i){
+  window.bumpAction();
   var it = window.DATA.generic[modId].lists[li].items[i];
   var v = $('gin-' + li + '-' + i).value;
   var fb = $('gfb-' + li + '-' + i);
@@ -869,6 +916,7 @@ window.checkGenTransform = function(subj, modId, li, i){
   genUpdateScore(modId, li);
 };
 window.checkGenChoice = function(subj, modId, li, i, o){
+  window.bumpAction();
   var it = window.DATA.generic[modId].lists[li].items[i];
   var ex = $('gex-' + li + '-' + i);
   var buttons = ex.parentNode.querySelectorAll('.choice button');
@@ -911,6 +959,7 @@ window.genFail = function(subj, modId, li, i){
   if(ex && ex.innerHTML.indexOf('Correct') < 0){ ex.innerHTML = '<b>Raté, réponse figée.</b> ' + it.e; }
 };
 window.checkGenFill = function(subj, modId, li, i){
+  window.bumpAction();
   var it = window.DATA.generic[modId].lists[li].items[i];
   var holder = $('gin-' + li + '-' + i);
   var inputs = holder.querySelectorAll('.gf-in');
