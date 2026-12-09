@@ -9,13 +9,13 @@ Application web de révision **100 % statique** (HTML/CSS/JS vanilla, zéro dép
 L'application contient trois programmes, sélectionnables depuis la barre supérieure :
 
 ### Niveau 5e
-Maths (triangles, unités, angles), français (discours direct/indirect, passé simple/imparfait), anglais (Thanksgiving), espagnol (couleurs, présent), SVT (volcans).
+Maths (triangles, unités, angles), français (discours direct/indirect, passé simple/imparfait), anglais (Thanksgiving), espagnol (couleurs, présent), SVT (volcans, séismes, tectonique des plaques).
 
 ### Niveau 4e
 Maths (théorème de Pythagore, puissances, fractions), français (propositions subordonnées, figures de style), anglais (London, comparatifs/superlatifs), espagnol (familia, ciudad), SVT (système digestif), histoire-géo (Révolution française).
 
 ### Mode Daron (masqué)
-Maths financières (intérêts simples/composés, règle de 72, emprunts, TAEG, budget, TVA, inflation), histoire de l'économie (révolutions industrielles, crises de 1929 à 2008, histoire de la monnaie), philosophie (Socrate, Platon, Aristote, stoïciens, Kant, Spinoza, Sartre). Le bouton n'apparaît que si le mode est actif.
+Maths financières (intérêts simples/composés, règle de 72, emprunts, TAEG, budget, TVA, inflation), histoire de l'économie (révolutions industrielles, crises de 1929 à 2008, histoire de la monnaie, RGPD et données perso), philosophie (Socrate, Platon, Aristote, stoïciens, Kant, Spinoza, Sartre). Le bouton n'apparaît que si le mode est actif.
 
 ## Fonctionnalités
 
@@ -24,6 +24,13 @@ Maths financières (intérêts simples/composés, règle de 72, emprunts, TAEG, 
 - **Exercice du jour** : un QCM par matin (rotation automatique), +2 points bonus une fois par jour, pool distinct par niveau.
 - **Fiches-résumés** : chaque module a sa fiche (2-3 phrases) et son cours détaillé repliable.
 - **Skin battle pass** : bannière SAISON 1, badges NOUVELLE QUÊTE, cartes 3D, barre de progression type XP, fond d'écran illustré pour les modes 5e/4e.
+- **Niveaux d'expérience** (style Pokémon) : 1 Révi point = 1 XP, courbe cubique, 12 niveaux et 10 rangs (Œuf, Jeune, Bronze, Argent, Or, Cristal, Élite, Champion, Maître, Légende), barre d'XP sur l'accueil et écran de level-up animé. Les médailles suivent les mêmes seuils.
+- **Calendrier de l'Avent** (décembre) : une fenêtre par jour (bascule 7h, heure de Paris), question du jour thématisée, +2 points bonus, compteur de quêtes réussies.
+- **Questions figées** : une seule tentative par question — réussie ou ratée, elle se verrouille (réponse correcte affichée en vert, explication révélée) ; les points ne sont pas récupérables en réessayant. S'applique aux QCM, champs à trous, traductions et à la question du jour.
+- **Variantes acceptées** : champs à trous tolérants (« 0.01 » = « 0,01 », « esta » = « está », articles anglais optionnels : « turkey » accepté pour « a turkey »).
+- **Auto-refresh** : à chaque ouverture, l'app vérifie en arrière-plan si une nouvelle version est déployée et se recharge automatiquement (un contrôle par session, garde-fou anti-boucle).
+- **Confidentialité (RGPD)** : page « Confidentialité » (lien discret en pied de page), aucune donnée collectée (tout en localStorage de l'appareil), bouton « Tout effacer », code parental haché (empreinte, jamais en clair).
+- **Bouton Accueil** : pastille à gauche du sélecteur de niveaux pour revenir à l'accueil en un tap.
 - **Tâches planifiées** : pool quotidien vérifié chaque matin à 7h (Europe/Paris) ; 2-4 exercices ajoutés chaque lundi à 7h.
 
 ## Utilisation
@@ -91,6 +98,15 @@ Sur le téléphone connecté au même réseau wifi, ouvrir l'adresse wifi affich
 ### v3.0 — Skin SAISON 1
 - Refonte visuelle inspirée des menus de jeu : bannière SAISON 1, badge NOUVELLE QUÊTE, cartes à relief, boutons 3D, onglets pills, barre de progression XP.
 - Fond d'écran illustré pour les modes 5e et 4e (voile clair, cartes translucides), mode Daron inchangé.
+
+### v3.1 — Champs à trous et questions figées
+- Réparation des 3 items sans marqueur `{...}` (familia, ciudad, antiquité), champs pleine largeur, variantes de réponse acceptées.
+- Verrouillage des questions dès la première réponse (réussite ou erreur), points non récupérables.
+
+### v3.2 — Niveaux d'expérience et RGPD
+- Système XP style Pokémon : courbe cubique, 12 niveaux, 10 rangs, barre d'XP, écran de level-up ; médailles alignées sur les seuils XP.
+- Module RGPD (Mode Daron) : fiche, 6 QCM, 5 champs à trous.
+- Page Confidentialité, réinitialisation des données, PIN haché, auto-refresh sur déploiement, bouton Accueil.
 
 ## Ajouter un module
 
