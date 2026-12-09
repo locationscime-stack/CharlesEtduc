@@ -21,7 +21,9 @@ function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')
 function norm(s){
   return (s||'').toLowerCase()
     .replace(/clés\b/g, 'clefs')
+    .replace(/^(le |la |les |l |un |une |des |du |d )/, '')
     .replace(/[\u2019\u2018]/g, "'")
+    .replace(/^l /, 'l ')
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/[\u00AB\u00BB\u201C\u201D\"'?!.,;:\u2013\u2014-]/g, ' ')
     .replace(/\s+/g, ' ').trim();
@@ -513,9 +515,24 @@ function subject(id){
     var M = window.DATA.modules[id];
     for(var j=0;j<M.length;j++){
       var m = M[j];
+      var mx = moduleMax(id, m.id), got = 0;
+      if(window.DATA.generic && window.DATA.generic[m.id]){
+        var L = window.DATA.generic[m.id].lists;
+        for(var li=0; li<L.length; li++){ for(var ii=0; ii<L[li].items.length; ii++){ if(loadScore()[genKey(id, m.id, li, ii)]) got++; } }
+      }
+      var frPts = 0;
+      if(id === 'francais'){
+        if(m.id === 'discours') frPts = countPoints('fr.discours.');
+        else if(m.id === 'conjugaison') frPts = countPoints('fr.conj.') + countPoints('fr.trainer.');
+      }
+      if(!got && frPts) got = frPts;
+      else if(frPts && got) got = got + frPts;
+      var tot = mx || 1;
+      var lab = got + '/' + tot + (got >= tot && tot > 1 ? ' — tout est fait !' : (got > 0 && got < tot ? '' : ''));
       h += '<a class="mod" href="#/' + id + '/' + m.id + '">' +
         '<span class="ic" style="background:' + m.color + '">' + m.ic + '</span>' +
-        '<span><span class="mt">' + m.title + '</span><br><span class="md">' + m.desc + '</span></span></a>';
+        '<span><span class="mt">' + m.title + '</span><br><span class="md">' + m.desc + '</span></span>' +
+        '<span class="mod-prog' + (got >= tot && mx > 1 ? ' done' : (got > 0 ? ' half' : '')) + '">' + lab + '</span></a>';
     }
   } else {
     h += '<div class="soon"><p><b>' + subj.name + '</b></p><p>Les modules de cette matière arrivent bientôt.</p></div>';

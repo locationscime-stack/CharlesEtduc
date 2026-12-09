@@ -159,3 +159,9 @@ body{padding-bottom:84px}
 .eggopts button{background:#fff;color:#1e293b;border:none;border-radius:12px;padding:.6rem 1.2rem;font-size:1rem;font-weight:700;cursor:pointer}
 .eggopts button:disabled{opacity:.6;cursor:default}
 .lvlup.egg .eggfb{display:block;margin-top:.6rem;font-size:.95rem;color:#fde047}
+
+/* suivi par module sur la page matiere */
+.mod{position:relative; display:flex; align-items:center; gap:.7rem}
+.mod-prog{margin-left:auto; flex:none; font-size:.72rem; font-weight:800; border-radius:999px; padding:.25rem .6rem; background:#e2e8f0; color:#475569; white-space:nowrap}
+.mod-prog.half{background:rgba(124,58,237,.15); color:#6d28d9}
+.mod-prog.done{background:rgba(22,163,74,.18); color:#15803d}

@@ -474,7 +474,7 @@ generic: {
       {s:'L’appareil qui enregistre les ondes sismiques s’appelle le {mot attendu}.', a:['sismographe','sismometre','sismomètre','seismographe','séismographe'], e:'Le sismographe enregistre les ondes sismiques.'},
       {s:'La lithosphère est découpée en {mot attendu}.', a:['plaques'], e:'Une quinzaine de grandes plaques lithosphériques.'},
       {s:'Les continents dérivent selon la théorie d’Alfred {nom}.', a:['wegener'], e:'Alfred Wegener, et le supercontinent s’appelle la Pangée.'},
-      {s:'Les plaques se déplacent de quelques {mot attendu} par an.', a:['centimetres','centimètres'], e:'Quelques centimètres par an, portées par la convection du manteau.'}
+      {s:'Les plaques se déplacent de quelques {mot attendu} par an.', a:['centimetres','centimètres','cm','cms'], e:'Quelques centimètres par an, portées par la convection du manteau.'}
     ]},
     {type:'choice', title:'Séismes et tectonique', items:[
       {q:'Le point de départ d’un séisme, en profondeur, s’appelle :', opts:['l’épicentre','le foyer (hypocentre)','le cratère'], a:1, e:'Le foyer est en profondeur ; l’épicentre est à la surface au-dessus.'},
