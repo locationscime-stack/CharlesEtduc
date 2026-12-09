@@ -11,7 +11,8 @@ modules: {
   maths: [
     {id:'triangles', title:'Les triangles', desc:'Somme des angles, types de triangles, inégalité triangulaire', ic:'T', color:'#f59e0b'},
     {id:'unites', title:'Unités et conversions', desc:'Longueurs, masses, capacités, aires, durées', ic:'U', color:'#f59e0b'},
-    {id:'angles', title:'Les angles', desc:'Aigus, obtus, complémentaires, supplémentaires, bissectrice', ic:'A', color:'#f59e0b'}
+    {id:'angles', title:'Les angles', desc:'Aigus, obtus, complémentaires, supplémentaires, bissectrice', ic:'A', color:'#f59e0b'},
+    {id:'geometrie', title:'Géométrie : droites, angles, triangles', desc:'Notations, constructions, inégalité triangulaire, calculs d’angles', ic:'G', color:'#f59e0b'}
   ],
   espagnol: [
     {id:'colores', title:'Los colores', desc:'Vocabulaire des couleurs et accord avec le nom', ic:'C', color:'#ef4444'},
@@ -54,6 +55,13 @@ fiches: {
     '<h2>Fiche — les angles</h2>',
     '<p>Aigu : moins de 90° · droit : 90° · obtus : entre 90° et 180° · plat : 180°.</p>',
     '<p>Complémentaires : somme 90° · supplémentaires : somme 180° · bissectrice : coupe l’angle en deux parties égales.</p>'
+  ],
+  geometrie: [
+    '<h2>Fiche — géométrie 5e</h2>',
+    '<p><b>Notations</b> : droite (AB) · segment [AB] · demi-droite [Ax) · longueur AB. Milieu M de [AB] : MA = MB et AB = 2 × MA.</p>',
+    '<p><b>Droites</b> : sécantes (un point commun), perpendiculaires ⊥ (angle droit), parallèles ∥ (jamais sécantes). Parallèle par un point : perpendiculaire à la perpendiculaire.</p>',
+    '<p><b>Angles</b> : aigu < 90° · droit 90° · obtus 90-180° · plat 180°. Complémentaires = 90° · supplémentaires = 180° · opposés par le sommet = égaux · bissectrice = partage en deux angles égaux.</p>',
+    '<p><b>Triangles</b> : somme des angles = <b>180°</b>. Inégalité triangulaire : chaque côté < somme des deux autres (sinon impossible). Équilatéral 3×60° · isocèle : 2 angles de base égaux · rectangle : 2 aigus complémentaires · rectangle-isocèle : 45° chacun.</p>'
   ],
   colores: [
     '<h2>Fiche — los colores</h2>',
@@ -117,6 +125,44 @@ lessons: {
     '<h2>3. La bissectrice</h2>',
     '<p>La <b>bissectrice</b> d’un angle est la demi-droite qui le partage en deux angles de même mesure. Exemple : la bissectrice d’un angle de 80° forme deux angles de 40°.</p>',
     '<div class="tip"><b>Astuce</b> : complémentaires = 90° (un angle droit) ; supplémentaires = 180° (un angle plat).</div>'
+  ],
+  geometrie: [
+    '<h2>1. Figures de base : droites, segments, points</h2>',
+    '<p><b>Point</b> : noté par une lettre majuscule (A, B, C...), sans dimension. <b>Droite</b> : ligne illimitée des deux côtés, notée (AB) ou (d). <b>Demi-droite</b> : limitée d’un seul côté, notée [Ax) (origine A). <b>Segment</b> : limité par deux extrémités, noté [AB] ; sa longueur se note AB sans crochet ni parenthèse.</p>',
+    '<p><b>Milieu</b> d’un segment : point à égale distance des extrémités. Si M est le milieu de [AB], alors MA = MB et AB = 2 × MA.</p>',
+    '<h2>2. Positions de deux droites et constructions</h2>',
+    '<ul>',
+    '<li><b>Sécantes</b> : elles se coupent en un point (point d’intersection).</li>',
+    '<li><b>Perpendiculaires</b> (⊥) : sécantes sous un angle droit (90°).</li>',
+    '<li><b>Parallèles</b> (∥) : elles ne se coupent jamais.</li>',
+    '</ul>',
+    '<p><b>Constructions</b> : perpendiculaire à une droite passant par un point (équerre glissée sur la droite). Parallèle à une droite passant par un point : tracer la perpendiculaire à la droite par le point, puis la perpendiculaire à cette perpendiculaire. Reporter une longueur au compas : pointe sur A, crayon sur B, on garde l’écartement.</p>',
+    '<h2>3. Angles : définition, mesure, types</h2>',
+    '<p>Un angle est formé de <b>deux demi-droites de même origine</b> (le sommet). L’angle de sommet O formé par [Ox) et [Oy) se note xÔy. Il se mesure en <b>degrés (°)</b> au <b>rapporteur</b> : centre sur le sommet, graduation 0 alignée sur un côté, on lit sur la bonne graduation.</p>',
+    '<table><tr><th>Type</th><th>Mesure</th></tr>',
+    '<tr><td>Nul</td><td>0°</td></tr>',
+    '<tr><td>Aigu</td><td>entre 0° et 90°</td></tr>',
+    '<tr><td>Droit</td><td>90°</td></tr>',
+    '<tr><td>Obtus</td><td>entre 90° et 180°</td></tr>',
+    '<tr><td>Plat</td><td>180°</td></tr></table>',
+    '<p><b>Propriétés</b> : angles <b>complémentaires</b> = somme 90° ; <b>supplémentaires</b> = somme 180° ; deux angles <b>opposés par le sommet</b> (même sommet, côtés dans le prolongement l’un de l’autre) sont <b>égaux</b> ; la <b>bissectrice</b> partage un angle en deux angles égaux (construction au compas : arcs qui se croisent).</p>',
+    '<h2>4. Triangles : définition, inégalité triangulaire</h2>',
+    '<p>Un triangle est un polygone à trois côtés. La <b>somme des angles d’un triangle vaut toujours 180°</b>.</p>',
+    '<p><b>Inégalité triangulaire</b> : dans un triangle, chaque côté est <b>inférieur</b> à la somme des deux autres. On ne peut construire un triangle que si la somme des deux plus petites longueurs est <b>strictement supérieure</b> à la plus grande. Exemple : US = 4,7 ; SB = 9,5 ; UB = 3,6 : or 4,7 + 3,6 = 8,3 < 9,5, le triangle USB n’existe pas. Si les points sont alignés, on a l’égalité AB = AC + CB.</p>',
+    '<h2>5. Constructions de triangles</h2>',
+    '<ul>',
+    '<li><b>Trois longueurs</b> (règle + compas) : tracer le plus grand côté [JR] (5 cm), arc de cercle de centre R écarté à 6 cm, arc de centre J écarté à 7,5 cm ; les arcs se coupent en A.</li>',
+    '<li><b>Deux longueurs et un angle</b> (PIS : PI = 4,5 cm, PS = 6 cm, IPS = 50°) : tracer [PI], l’angle au rapporteur, marquer S à 6 cm sur la demi-droite.</li>',
+    '<li><b>Un côté et deux angles</b> (SUV : US = 5,5 cm, SUV = 45°, SVU = 65°) : tracer [US], les deux angles aux extrémités ; les demi-droites se coupent en V.</li>',
+    '</ul>',
+    '<h2>6. Triangles particuliers et calculs d’angles</h2>',
+    '<table><tr><th>Triangle</th><th>Caractéristique</th><th>Angles</th></tr>',
+    '<tr><td>Isocèle</td><td>2 côtés de même longueur</td><td>2 angles de la base égaux</td></tr>',
+    '<tr><td>Équilatéral</td><td>3 côtés de même longueur</td><td>60° chacun</td></tr>',
+    '<tr><td>Rectangle</td><td>1 angle droit</td><td>2 aigus complémentaires (somme 90°)</td></tr>',
+    '<tr><td>Rectangle et isocèle</td><td>1 angle droit + 2 côtés égaux</td><td>45° chacun</td></tr></table>',
+    '<p><b>Méthode</b> : angle manquant = 180° − (somme des deux autres). Exemple : BOC avec OBC = 37° et OCB = 55° : BOC = 180 − 92 = 88°. Exemple : MSN avec SNM = 35° et NSM = 55° : 35 + 55 = 90 donc SMN = 90°, rectangle en M. Exemple : ABC avec BAC = 32° et ABC = 73° : BCA = 75° ; si A, C, D alignés, BCD = 180 − 75 = 105° (supplémentaires).</p>',
+    '<div class="tip"><b>Astuce</b> : je cherche un angle d’un triangle → 180° ; deux angles supplémentaires (points alignés) → 180° ; deux complémentaires (angle droit) → 90° ; triangle isocèle → les deux angles de la base sont égaux.</div>'
   ],
   colores: [
     '<h2>1. La position de l’adjectif</h2>',
@@ -447,6 +493,58 @@ generic: {
     {type:'fill', title:'Calcule', items:[
       {s:'Le complémentaire d’un angle de 35° mesure {réponse en °}°.', a:['55'], e:'90 − 35 = 55°.'},
       {s:'Le supplémentaire d’un angle de 75° mesure {réponse en °}°.', a:['105'], e:'180 − 75 = 105°.'}
+    ]}
+  ]},
+  geometrie: { lists: [
+    {type:'choice', title:'QCM — figures, angles et triangles', items:[
+      {q:'Une droite est :', opts:['illimitée des deux côtés','limitée par deux extrémités','limitée d’un seul côté'], a:0, e:'Une droite (AB) est infinie des deux côtés ; un segment [AB] est limité, une demi-droite [Ax) est limitée d’un seul côté.'},
+      {q:'La notation [AB] désigne :', opts:['un segment','une droite','une demi-droite'], a:0, e:'Les crochets délimitent les extrémités du segment.'},
+      {q:'La notation (AB) désigne :', opts:['la droite passant par A et B','le segment d’extrémités A et B','la demi-droite d’origine A'], a:0, e:'Les parenthèses désignent une droite, illimitée des deux côtés.'},
+      {q:'La notation [Ax) désigne :', opts:['une demi-droite d’origine A','un segment','une droite'], a:0, e:'Crochet côté origine A (limité), parenthèse de l’autre côté (illimité).'},
+      {q:'La longueur du segment [AB] se note :', opts:['AB, sans crochet ni parenthèse','[AB]','(AB)'], a:0, e:'La longueur AB est un nombre ; [AB] est le segment, (AB) la droite.'},
+      {q:'Si M est le milieu de [AB], alors :', opts:['MA = MB et AB = 2 × MA','MA = 2 × MB','M est hors du segment'], a:0, e:'Le milieu est à égale distance des extrémités : MA = MB = AB ÷ 2.'},
+      {q:'Deux droites parallèles :', opts:['ne se coupent jamais','se coupent en un angle droit','se coupent toujours'], a:0, e:'Parallèles = jamais sécantes, noté (AB) ∥ (CD).'},
+      {q:'Deux droites perpendiculaires forment :', opts:['un angle droit (90°)','un angle aigu','aucun angle'], a:0, e:'Perpendiculaires = sécantes sous un angle droit, noté (AB) ⊥ (CD).'},
+      {q:'Pour tracer la parallèle à une droite (d) passant par un point M, on trace :', opts:['une perpendiculaire à (d) par M, puis la perpendiculaire à cette perpendiculaire','directement avec le rapporteur','deux cercles'], a:0, e:'Deux droites perpendiculaires à une même droite sont parallèles.'},
+      {q:'Un angle est formé :', opts:['de deux demi-droites de même origine','de deux segments parallèles','d’une seule droite'], a:0, e:'L’origine commune est le sommet ; l’angle xÔy a pour sommet O.'},
+      {q:'Un angle aigu mesure :', opts:['entre 0° et 90°','entre 90° et 180°','exactement 180°'], a:0, e:'Aigu < 90° ; droit = 90° ; obtus entre 90° et 180° ; plat = 180°.'},
+      {q:'Un angle plat mesure :', opts:['180°','90°','0°'], a:0, e:'Angle plat : les deux demi-droites sont dans le prolongement l’une de l’autre.'},
+      {q:'Deux angles complémentaires ont une somme de :', opts:['90°','180°','360°'], a:0, e:'Complémentaires = 90° (ils forment un angle droit).'},
+      {q:'Deux angles supplémentaires ont une somme de :', opts:['180°','90°','45°'], a:0, e:'Supplémentaires = 180° (ils forment un angle plat).'},
+      {q:'Deux angles opposés par le sommet sont :', opts:['égaux','supplémentaires','toujours droits'], a:0, e:'Même sommet, côtés dans le prolongement l’un de l’autre : mêmes mesures.'},
+      {q:'La bissectrice d’un angle :', opts:['le partage en deux angles égaux','double sa mesure','le trace à 90°'], a:0, e:'Bissectrice de 110° : deux angles de 55° ; construction au compas par arcs qui se croisent.'},
+      {q:'La somme des angles d’un triangle vaut :', opts:['180°','90°','360°'], a:0, e:'Toujours 180° : c’est la base de tous les calculs d’angles.'},
+      {q:'L’inégalité triangulaire dit que chaque côté est :', opts:['inférieur à la somme des deux autres','supérieur à la somme des deux autres','égal aux deux autres'], a:0, e:'Sinon le triangle n’existe pas (ou les points sont alignés).'},
+      {q:'Peut-on construire un triangle de 4,7 cm ; 9,5 cm ; 3,6 cm ?', opts:['Non : 4,7 + 3,6 = 8,3 < 9,5','Oui, les trois longueurs suffisent','Non : 9,5 est trop grand pour la règle'], a:0, e:'La somme des deux plus petites (8,3) doit être strictement supérieure à la plus grande (9,5).'},
+      {q:'Peut-on construire un triangle de 8 cm ; 3 cm ; 5 cm ?', opts:['Non : 3 + 5 = 8, les points seraient alignés','Oui','On ne peut pas savoir'], a:0, e:'Il faut une somme strictement supérieure : ici égalité, donc triangle aplati.'},
+      {q:'Un triangle a deux côtés de 4 cm et 9 cm. Le troisième côté peut varier entre :', opts:['5 cm et 13 cm','1 cm et 13 cm','4 cm et 9 cm'], a:0, e:'x doit vérifier x < 4 + 9 = 13 et x > 9 − 4 = 5 (strictement).'},
+      {q:'Dans un triangle équilatéral, chaque angle mesure :', opts:['60°','90°','45°'], a:0, e:'180 ÷ 3 = 60°.'},
+      {q:'Dans un triangle isocèle :', opts:['les deux angles de la base sont égaux','les trois angles diffèrent','il y a un angle droit'], a:0, e:'Isocèle : 2 côtés égaux, donc 2 angles de la base égaux.'},
+      {q:'Dans un triangle rectangle, les deux angles aigus sont :', opts:['complémentaires (somme 90°)','supplémentaires (somme 180°)','égaux'], a:0, e:'180 − 90 = 90° pour les deux aigus restants.'},
+      {q:'Dans un triangle rectangle et isocèle, les deux angles aigus mesurent :', opts:['45° chacun','60° chacun','30° chacun'], a:0, e:'90° restants partagés en deux angles égaux : 45°.'},
+      {q:'Triangle isocèle de sommet principal A avec Â = 40° : les angles de la base mesurent :', opts:['70° chacun','40° chacun','100° chacun'], a:0, e:'(180 − 40) ÷ 2 = 70° : la base est isocèle, ses deux angles sont égaux.'},
+      {q:'Triangle ABC : Â = 32° et B̂ = 73°. Ĉ vaut :', opts:['75°','65°','105°'], a:0, e:'180 − (32 + 73) = 75°.'},
+      {q:'Si A, C, D sont alignés avec BCA = 75°, alors BCD vaut :', opts:['105°','75°','85°'], a:0, e:'BCA et BCD sont supplémentaires : 180 − 75 = 105°.'}
+    ]},
+    {type:'fill', title:'Calcule (rédige le raisonnement : 180°, 90°, isocèle...)', items:[
+      {s:'R, S, T alignés dans cet ordre, RS = 4 cm et ST = 6 cm. RT = {réponse en cm} cm.', a:['10'], e:'RT = RS + ST = 4 + 6 = 10 cm.'},
+      {s:'R, T, S alignés dans cet ordre, RS = 4 cm et ST = 6 cm. RT = {réponse en cm} cm.', a:['2'], e:'T est entre R et S : RT = RS − TS = 6 − 4 = 2 cm (ST = TS).'},
+      {s:'C est un point de [AB] avec AC = 5 cm et CB = 3 cm. AB = {réponse en cm} cm.', a:['8'], e:'AB = AC + CB = 5 + 3 = 8 cm. C n’est pas le milieu car AC ≠ CB.'},
+      {s:'AÔB = 47° et AÔC = 90° (angles adjacents). BÔC = {réponse en °}°.', a:['43'], e:'BÔC = 90 − 47 = 43°.'},
+      {s:'Deux angles supplémentaires : l’un mesure 74°. L’autre mesure {réponse en °}°.', a:['106'], e:'180 − 74 = 106°.'},
+      {s:'xÔy et yÔz sont opposés par le sommet avec xÔy = 63°. yÔz = {réponse en °}°.', a:['63'], e:'Des angles opposés par le sommet sont égaux.'},
+      {s:'Triangle BOC : OBC = 37° et OCB = 55°. BÔC = {réponse en °}°.', a:['88'], e:'180 − (37 + 55) = 180 − 92 = 88°.'},
+      {s:'Triangle rectangle en R : l’angle K mesure 28°. L’angle P mesure {réponse en °}°.', a:['62'], e:'Les deux aigus sont complémentaires : 90 − 28 = 62°.'},
+      {s:'Triangle MSN : SNM = 35° et NSM = 55°. SMN = {réponse en °}°.', a:['90'], e:'180 − (35 + 55) = 90° : le triangle est rectangle en M.'},
+      {s:'Triangle ABF avec AB = AF et BAF = 40°. ABF = {réponse en °}°.', a:['70'], e:'Isocèle en A : les deux angles de la base sont égaux : (180 − 40) ÷ 2 = 70°.'},
+      {s:'Triangle équilatéral : chaque angle mesure {réponse en °}°.', a:['60'], e:'180 ÷ 3 = 60°.'},
+      {s:'Triangle rectangle et isocèle : chaque angle aigu mesure {réponse en °}°.', a:['45'], e:'(180 − 90) ÷ 2 = 45°.'},
+      {s:'Triangle ABC : BAC = 32° et ABC = 73°. BCA = {réponse en °}°.', a:['75'], e:'180 − (32 + 73) = 75°.'},
+      {s:'D est sur la demi-droite [CA) (C entre A et D), avec BCA = 75°. BCD = {réponse en °}°.', a:['105'], e:'BCA et BCD sont supplémentaires : 180 − 75 = 105°.'},
+      {s:'La droite (BE) est perpendiculaire à (CD) avec BCD = 105°. CBE = {réponse en °}°.', a:['15'], e:'Dans le triangle BCE rectangle en E : CBE = 180 − 90 − 75 = 15°.'},
+      {s:'Un triangle a les angles Â et B̂ égaux et Ĉ = 56°. Â = {réponse en °}° (triangle isocèle en C).', a:['62'], e:'(180 − 56) ÷ 2 = 62° : deux angles égaux = triangle isocèle (en C).'},
+      {s:'Triangle RST isocèle en R avec RS = RT et SRT = 70°. RST = {réponse en °}°.', a:['55'], e:'(180 − 70) ÷ 2 = 55° ; RST = STR = 55°.'},
+      {s:'Triangle EFG : EF = 3 cm, FG = 4 cm, EG = 8 cm. 3 + 4 = 7 : ce triangle {existe-t-il ? oui / non}…', a:['non'], e:'7 < 8 : l’inégalité triangulaire n’est pas respectée, le triangle n’existe pas.'}
     ]}
   ]},
   colores: { lists: [
