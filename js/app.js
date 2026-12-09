@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-09.19';
+var R5_VERSION = '2026-12-09.20';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -8,7 +8,7 @@ var MAXES = { 'fr.discours.ddi':10, 'fr.discours.idd':6, 'fr.discours.type':6, '
 var LEVEL_KEY = 'revi5-level-v1';
 window.getLevel = function(){ try { return localStorage.getItem(LEVEL_KEY) || '5'; } catch(e){ return '5'; } };
 window.setLevel = function(l){
-  l = (l === '6' || l === '4' || l === '3' || l === 'daron') ? l : '5';
+  l = (l === '6' || l === '4' || l === '3' || l === 'cm2' || l === 'daron') ? l : '5';
   try { localStorage.setItem(LEVEL_KEY, l); } catch(e){}
   location.hash = '#/'; location.reload();
 };
@@ -17,6 +17,7 @@ if(_lvl0 === '4' && window.DATA4){ window.DATA5 = window.DATA; window.DATA = win
 else if(_lvl0 === '6' && window.DATA6){ window.DATA5 = window.DATA; window.DATA = window.DATA6; }
 else if(_lvl0 === '3' && window.DATA3){ window.DATA5 = window.DATA; window.DATA = window.DATA3; }
 else if(_lvl0 === 'daron' && window.DATAD){ window.DATA5 = window.DATA; window.DATA = window.DATAD; }
+else if(_lvl0 === 'cm2' && window.DATACM2){ window.DATA5 = window.DATA; window.DATA = window.DATACM2; }
 /* ---- Fond d'ecran aleatoire : change a chaque chargement de page / changement de niveau ---- */
 window.setBg = function(){
   var pool = window.BG_ALL ? window.BG_ALL() : [];
@@ -1295,7 +1296,7 @@ try {
     }
   }
   var _sub = document.querySelector('.brand-sub');
-  if(_sub){ _sub.textContent = (_lvl === '4') ? 'Révisions 4e' : (_lvl === '6') ? 'Révisions 6e' : (_lvl === '3') ? 'Révisions 3e' : (_lvl === 'daron' ? 'Mode Daron' : 'Révisions 5e'); }
+  if(_sub){ _sub.textContent = (_lvl === '4') ? 'Révisions 4e' : (_lvl === '6') ? 'Révisions 6e' : (_lvl === '3') ? 'Révisions 3e' : (_lvl === 'daron' ? 'Mode Daron' : (_lvl === 'cm2' ? 'CM2' : 'Révisions 5e')); }
   document.title = (_lvl === 'daron') ? 'Révi5 — Mode Daron' : 'Saison 1 — Révi5';
   document.body.className = (document.body.className || '').replace(' daron', '') + (_lvl === 'daron' ? ' daron' : '');
   var _creaBtn = document.getElementById('bar-crea');
