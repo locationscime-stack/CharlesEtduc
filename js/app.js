@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-09.12';
+var R5_VERSION = '2026-12-09.13';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -374,7 +374,7 @@ window.analyzeCreatif = function(){
     '{"titre":"...","desc":"...","fiche":["<p>...</p>","<p>...</p>"],"lists":[' +
     '{"type":"choice","title":"Question de cours","items":[{"q":"...","opts":["...","...","..."],"a":0,"e":"explication"}]},' +
     '{"type":"fill","title":"À retenir","items":[{"q":"phrase avec un {} à compléter","a":["mot attendu"],"e":"explication"}]}]} ' +
-    'Règles : 4 à 6 QCM (a = index de la bonne réponse) ; 4 à 6 champs à trous (un seul {} par question, a = tableau des variantes acceptées) ; la fiche en HTML avec uniquement des <p>, <b>, <i>, <h2> ; en français.';
+    'Règles IMPÉRATIVES : fiche COURTE (3 à 5 lignes max, HTML <p>/<b>/<i> uniquement) ; ENSUITE obligatoirement une liste "choice" avec exactement 5 QCM (a = index 0/1/2 de la bonne réponse, 3 options) et une liste "fill" avec exactement 5 champs à trous (un seul {} par question, a = tableau de variantes acceptées) ; en français. La clé "lists" du JSON doit contenir les DEUX listes remplies. Ne réponds RIEN d’autre que le JSON.';
   fetch('https://api.mistral.ai/v1/chat/completions', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
@@ -385,7 +385,7 @@ window.analyzeCreatif = function(){
         { type: 'image_url', image_url: window.__creaImg }
       ]}],
       temperature: 0.3,
-      max_tokens: 2500
+      max_tokens: 4000
     })
   }).then(function(r){
     if(!r.ok) throw new Error('HTTP ' + r.status);
@@ -395,12 +395,36 @@ window.analyzeCreatif = function(){
     var a = txt.indexOf('{'), b = txt.lastIndexOf('}');
     var data = JSON.parse(txt.slice(a, b + 1));
     data.lists = creaNormalize(data.lists || []);
-    if(!data.lists.length) throw new Error('pas d’exercices générés');
-    var list = creativData();
-    list.push({ id: 'crea' + Date.now(), title: data.titre || 'Mon cours', desc: data.desc || 'Fiche et exercices créés depuis une photo', ic: '📸', fiche: data.fiche || [], lists: data.lists });
-    creativSave(list);
-    location.hash = '#/mesrevis';
-    location.reload();
+    var saveMod = function(d){
+      var list = creativData();
+      list.push({ id: 'crea' + Date.now(), title: d.titre || 'Mon cours', desc: d.desc || 'Fiche et exercices créés depuis une photo', ic: '📸', fiche: d.fiche || [], lists: d.lists });
+      creativSave(list);
+      location.hash = '#/mesrevis';
+      location.reload();
+    };
+    if(data.lists.length){ saveMod(data); return; }
+    $('crea-status').innerHTML = '⏳ Cours lu. Génération des exercices…';
+    var ficheTxt = (data.fiche || [txt.slice(0, 800)]).join('\n').replace(/<[^>]+>/g, ' ');
+    fetch('https://api.mistral.ai/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+      body: JSON.stringify({
+        model: 'mistral-medium-latest',
+        messages: [{ role: 'user', content: 'Voici une fiche de cours. Crée des exercices de révision. Réponds UNIQUEMENT avec un JSON valide, sans texte autour, au format exact : ' +
+          '{"lists":[{"type":"choice","title":"Question de cours","items":[{"q":"...","opts":["...","...","..."],"a":0,"e":"explication"}]},' +
+          '{"type":"fill","title":"À retenir","items":[{"q":"phrase avec un {} à compléter","a":["mot attendu"],"e":"explication"}]}]} ' +
+          'Règles IMPÉRATIVES : exactement 5 QCM (a = index de la bonne réponse, 3 options) et 5 champs à trous (un seul {} par question, a = tableau de variantes) ; en français ; basés sur ce cours.\n\nCours : ' + ficheTxt }],
+        temperature: 0.4,
+        max_tokens: 2500
+      })
+    }).then(function(r2){ if(!r2.ok) throw new Error('HTTP ' + r2.status); return r2.json(); })
+    .then(function(j2){
+      var t2 = j2.choices[0].message.content;
+      var a2 = t2.indexOf('{'), b2 = t2.lastIndexOf('}');
+      data.lists = creaNormalize(JSON.parse(t2.slice(a2, b2 + 1)).lists || []);
+      if(!data.lists.length) throw new Error('pas d’exercices générés');
+      saveMod(data);
+    }).catch(function(e2){ throw e2; });
   }).catch(function(e){
     $('crea-status').className = 'fb bad show';
     $('crea-status').innerHTML = 'Échec de l’analyse : ' + String(e.message || e) + '. Vérifie la clé API et ta connexion.';
@@ -684,7 +708,7 @@ function home(){
     var aw = window.adventWindow();
     var dLog = window.adventDone();
     var dDone = 0; for(var dkk in dLog){ if(dLog[dkk].ok) dDone++; }
-    h += '<section class="exo quest"><h2><span class="qnew">' + (aw ? 'AVENT !' : 'NOUVELLE QUÊTE !') + '</span>' + (aw ? 'Calendrier de l’Avent — fenêtre n°' + aw : 'Exercice du jour') + ' — ' + frenchDate(todayStr()) + ' — ' + dIt.mod + '</h2>' +
+    if(!dAlready) h += '<section class="exo quest"><h2><span class="qnew">' + (aw ? 'AVENT !' : 'NOUVELLE QUÊTE !') + '</span>' + (aw ? 'Calendrier de l’Avent — fenêtre n°' + aw : 'Exercice du jour') + ' — ' + frenchDate(todayStr()) + ' — ' + dIt.mod + '</h2>' +
       '<p class="q">' + dIt.q + '</p><div class="choice" id="daily-choice">';
     for(var dq=0; dq<dIt.opts.length; dq++){
       h += '<button' + (dAlready ? ' disabled' : '') + ' onclick="dailyPick(' + dq + ')">' + dIt.opts[dq] + '</button>';
