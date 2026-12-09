@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-09.23';
+var R5_VERSION = '2026-12-09.24';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -119,8 +119,8 @@ function genCode(){
   for(var i=0;i<4;i++) c += chars.charAt(Math.floor(Math.random()*chars.length));
   return 'R5-' + c;
 }
-var DEFAULT_PIN = 'R56667';
-var ALT_PINS = ['R58742']; // anciens codes acceptés
+var DEFAULT_PIN = 'R57811';
+var ALT_PINS = ['R58742', 'R56667', 'R56677']; // anciens codes acceptés
 function normPin(p){ return String(p||'').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
 function hashPin(p){ p = String(p||''); var h = 5381; for(var i=0;i<p.length;i++){ h = ((h << 5) + h + p.charCodeAt(i)) >>> 0; } return h.toString(16); }
 function getPin(){
@@ -296,11 +296,24 @@ function usedTimeKey(){ return 'revi5-time-used-' + (getActiveId() || 'invite');
 function loadUsedMinutes(){ try { return parseInt(localStorage.getItem(usedTimeKey()) || '0', 10) || 0; } catch(e){ return 0; } }
 function minutesLeft(){ return Math.max(0, Math.min(countPoints(''), 120) - loadUsedMinutes()); }
 window.useMyTime = function(){
-  var m = minutesLeft();
-  if (m <= 0){ alert('Aucune minute à utiliser pour l\'instant : révise d\'abord pour gagner du temps de jeu !'); return; }
-  if (!confirm('Utiliser tes ' + m + ' minutes de jeu ? Les minutes disparaissent, tes Révi points restent pour le niveau.')) return;
+  var avail = minutesLeft();
+  if (avail <= 0){ alert('Aucune minute à utiliser pour l\'instant : révise d\'abord pour gagner du temps de jeu !'); return; }
+  var m;
+  if (loadUsedMinutes() <= 0){
+    m = Math.min(20, avail);
+    if (!confirm('Première utilisation : valider ' + m + ' minutes de jeu ?')) return;
+  } else {
+    var t = prompt('Temps supplémentaire : combien de minutes utiliser ? (par tranches de 10, il te reste ' + avail + ' min)', '10');
+    if (t === null) return;
+    m = parseInt(t, 10);
+    if (isNaN(m) || m <= 0 || m % 10 !== 0){ alert('Choisis un multiple de 10 minutes.'); return; }
+    if (m > avail){ alert('Il ne te reste que ' + avail + ' min.'); return; }
+  }
+  var code = prompt('Entre le code parent pour valider les ' + m + ' minutes :');
+  if (code === null) return;
+  if (normPin(code) !== 'R57811'){ alert('Code parent incorrect : temps non validé.'); return; }
   try { localStorage.setItem(usedTimeKey(), String(loadUsedMinutes() + m)); } catch(e){}
-  alert('🎉 ' + m + ' minutes de jeu utilisées ! Amuse-toi bien.');
+  alert('🎉 ' + m + ' minutes de jeu validées ! Amuse-toi bien.');
   renderCertificate();
 };
 function renderCertificate(){
@@ -1348,7 +1361,7 @@ try {
         if(_taps >= 5){
           _taps = 0;
           var _c = prompt('Code parental requis pour ouvrir le Mode Daron :');
-          if(_c && normPin(_c) === 'R56677'){ setLevel('daron'); }
+          if(_c && normPin(_c) === 'R57811'){ setLevel('daron'); }
         }
       });
     }
