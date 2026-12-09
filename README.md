@@ -25,13 +25,12 @@ Maths financières (intérêts simples/composés, règle de 72, emprunts, TAEG, 
 
 ## Codes
 
-- **R5-6667** : code parental (validation du temps de jeu, ancien code toujours valable).
-- **R5-7811** : code parental pour créer/supprimer un profil (et valider le temps de jeu).
+- **R5-6667** : code parental unique (créer/supprimer un profil, valider le temps de jeu).
 - **R5-6677** : code unique pour accéder au Mode Daron (5 taps sur le logo) ; il ne sert à rien d'autre.
 
 ## Fonctionnalités
 
-- **Profils** : plusieurs profils sur le même appareil, code d'accès par profil, code parental requis pour créer/supprimer un profil (R5-7811 ; R5-6667 et l'ancien R5-8742 acceptés).
+- **Profils** : plusieurs profils sur le même appareil, code d'accès par profil, code parental requis pour créer/supprimer un profil (R5-6667).
 - **Points** : chaque bonne réponse rapporte 1 Révi point (le bonus du jour en vaut 2), 1 Révi point = 1 minute de jeu gagnée, plafond 120 min. Note globale sur 20 plafonnée. Progression par matière.
 - **Exercice du jour** : un QCM par matin (rotation automatique), +2 points bonus une fois par jour, pool distinct par niveau.
 - **Fiches-résumés** : chaque module a sa fiche (2-3 phrases) et son cours détaillé repliable.
@@ -43,7 +42,7 @@ Maths financières (intérêts simples/composés, règle de 72, emprunts, TAEG, 
 - **Auto-refresh** : à chaque ouverture, l'app vérifie en arrière-plan si une nouvelle version est déployée et se recharge automatiquement (un contrôle par session, garde-fou anti-boucle).
 - **Confidentialité (RGPD)** : page « Confidentialité » (lien discret en pied de page), aucune donnée collectée (tout en localStorage de l'appareil), bouton « Tout effacer », code parental haché (empreinte, jamais en clair).
 - **Barre de navigation basse** : Profil — Révi Créatif 📸 — Certificat 🎓 — Accueil ; sélecteur de niveaux (6e/5e/4e/3e) sous le logo.
-- **Utiliser mon temps** : depuis le Certificat d'Études, conversion des Révi points en minutes de jeu — première utilisation : 20 min, ensuite par tranches de 10 min ; chaque validation demande le code parent (R5-7811 ou R5-6667). Les Révi points restent acquis pour le niveau, seules les minutes utilisées disparaissent.
+- **Utiliser mon temps** : depuis le Certificat d'Études, conversion des Révi points en minutes de jeu — première utilisation : 20 min, ensuite par tranches de 10 min ; chaque validation demande le code parent (R5-6667). Les Révi points restent acquis pour le niveau, seules les minutes utilisées disparaissent.
 - **Certificat d'Études** : diplôme de l'Académie Révi5 affichant le nom du profil, la date, les Révi points, le rang et niveau atteints, le temps de jeu gagné et le nombre d'Easter Eggs trouvés.
 - **Révi Créatif (📸)** : photographie une page de cours, l'API vision Mistral génère une fiche de révision + 5 QCM + 5 champs à trous dans la matière « Mes Révis » ; si l'IA renvoie le cours sans exercices, une seconde passe les génère automatiquement à partir de la fiche. Clé API saisie une fois par un parent (vérifiée en direct), stockée uniquement sur l'appareil ; visible uniquement avec un profil connecté ; révis cloisonnées par profil ; suppression d'un profil purge ses données (RGPD).
 - **Easter Egg** : question bonus maths en plein écran (même style que le passage de niveau), points comptés double (+2 Révi points). Déclenchement aléatoire après 60 questions validées, puis de plus en plus rare (50 % à 60 actions, plancher 2 %). Une seule tentative.
@@ -104,7 +103,7 @@ Sur le téléphone connecté au même réseau wifi, ouvrir l'adresse wifi affich
 - Fiches-résumés raccourcies (2-3 phrases par leçon), cours détaillé toujours accessible.
 
 ### v1.4 — Codes compatibles
-- L'ancien code parental R5-8742 accepté à côté de R5-6667 (testé sur les deux variantes avec et sans tiret).
+- L'ancien code parental R5-8742 accepté à côté de R5-6667 (code retiré depuis, voir v3.11).
 
 ### v1.5 — Identité visuelle
 - Illustration robot intégrée comme logo circulaire (barre supérieure + favicon).
@@ -154,9 +153,12 @@ Sur le téléphone connecté au même réseau wifi, ouvrir l'adresse wifi affich
 - Correction du bug « seul le cours s'affiche » : les exercices générés par l'IA sont convertis au format interne (champs `s`/`q`, réponses en tableau, index numériques, accolades vides `{}` acceptées) à la création ET au chargement — QCM et champs à trous s'affichent, se valident et rapportent des points, y compris pour les modules déjà créés avant le correctif.
 - Items invalides filtrés, modèle vision `mistral-medium-latest` vérifié par test réel, clé API validée en direct à l'enregistrement, accès limité aux profils connectés.
 
+### v3.11 — Simplification des codes
+- Seuls deux codes restent valables : R5-6667 (code parental : créer un profil, utiliser le temps de jeu) et R5-6677 (Mode Daron). R5-7811 et R5-8742 supprimés.
+
 ### v3.8 — Utiliser mon temps et clarification des codes
-- Bouton « Utiliser mon temps » sur le Certificat d'Études : première validation de 20 minutes, puis tranches de 10 minutes, code parent demandé à chaque validation (R5-7811 ou R5-6667).
-- Rôle de chaque code clarifié : R5-6667 (code parental, toujours valable), R5-7811 (création/suppression de profil et validation du temps), R5-6677 (accès au Mode Daron uniquement, via 5 taps sur le logo).
+- Bouton « Utiliser mon temps » sur le Certificat d'Études : première validation de 20 minutes, puis tranches de 10 minutes, code parent demandé à chaque validation (R5-6667).
+- Rôle de chaque code clarifié : R5-6667 (code parental unique : profils et temps de jeu), R5-6677 (accès au Mode Daron uniquement, via 5 taps sur le logo).
 - Les Révi points restent pour le niveau ; seules les minutes de jeu consommées disparaissent.
 
 ### v3.9 — Module 5e « Phénomènes géologiques »

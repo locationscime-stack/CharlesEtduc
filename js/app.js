@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-09.27';
+var R5_VERSION = '2026-12-09.28';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -119,8 +119,8 @@ function genCode(){
   for(var i=0;i<4;i++) c += chars.charAt(Math.floor(Math.random()*chars.length));
   return 'R5-' + c;
 }
-var DEFAULT_PIN = 'R57811';
-var ALT_PINS = ['R58742', 'R56667']; // anciens codes acceptés (R5-6677 : Mode Daron uniquement)
+var DEFAULT_PIN = 'R56667';
+var ALT_PINS = []; // R5-6677 : code Mode Daron uniquement, jamais accepté comme code parental
 function normPin(p){ return String(p||'').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
 function hashPin(p){ p = String(p||''); var h = 5381; for(var i=0;i<p.length;i++){ h = ((h << 5) + h + p.charCodeAt(i)) >>> 0; } return h.toString(16); }
 function getPin(){
@@ -311,7 +311,7 @@ window.useMyTime = function(){
   }
   var code = prompt('Entre le code parent pour valider les ' + m + ' minutes :');
   if (code === null) return;
-  var nc = normPin(code); if (nc !== 'R57811' && nc !== 'R56667'){ alert('Code parent incorrect : temps non validé.'); return; }
+  var nc = normPin(code); if (nc !== 'R56667'){ alert('Code parent incorrect : temps non validé.'); return; }
   try { localStorage.setItem(usedTimeKey(), String(loadUsedMinutes() + m)); } catch(e){}
   alert('🎉 ' + m + ' minutes de jeu validées ! Amuse-toi bien.');
   renderCertificate();
