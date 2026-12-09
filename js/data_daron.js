@@ -3,9 +3,17 @@ subjects: [
   {id:'mathfi', name:'Maths financières', color:'#f59e0b', ready:true},
   {id:'histecco', name:'Histoire de l’économie', color:'#0ea5e9', ready:true},
   {id:'philo', name:'Philosophie', color:'#8b5cf6', ready:true},
-  {id:'sport', name:'Entraînement sportif', color:'#10b981', ready:true}
+  {id:'sport', name:'Entraînement sportif', color:'#10b981', ready:true},
+  {id:'apero', name:'Cocktails & Dardons', color:'#ec4899', ready:true},
+  {id:'plages', name:'Plages & météo', color:'#06b6d4', ready:true}
 ],
 modules: {
+  apero: [
+    {id:'cocktails', title:'Cocktails, avec ou sans', desc:'Grands classiques, dosage, dilution, mocktails', ic:'C', color:'#ec4899'}
+  ],
+  plages: [
+    {id:'plagesmonde', title:'Les plus belles plages', desc:'Asie, Pacifique, Europe, Amériques : quand y aller', ic:'P', color:'#06b6d4'}
+  ],
   sport: [
     {id:'entrainement', title:'S’entraîner malin', desc:'Course à pied, marche, triathlon : zones FC, allures, enchaînements', ic:'S', color:'#10b981'}
   ],
@@ -26,6 +34,19 @@ modules: {
   ]
 },
 fiches: {
+  cocktails: [
+    '<h2>Fiche — cocktails</h2>',
+    '<p><b>Avec alcool</b> : Mojito (rhum, menthe, citron vert, sucre, soda), Negroni (gin, vermouth rouge, Campari, parts égales), Margarita (téquila, triple sec, citron vert), Old Fashioned (whisky, sucre, bitter), Gin Tonic (gin, tonic, zeste).</p>',
+    '<p><b>Sans alcool (mocktails)</b> : Virgin Mojito (mêmes ingrédients sans rhum), Virgin Piña Colada (ananas, coco), Shirley Temple (ginger ale, grenadine), Cocktail Sunset (jus d’orange, grenadine).</p>',
+    '<p><b>Les règles d’or</b> : glaçons généreux (la dilution fait le cocktail), ingrédients frais (citron pressé, menthe pilée doucement), équilibre acide/sucré, et un verre froid.</p>'
+  ],
+  plagesmonde: [
+    '<h2>Fiche — plages du monde</h2>',
+    '<p><b>Europe</b> : Ses Illetes (Majorque), Navagio (Zante, Grèce), Zlatni Rat (Croatie). Saison : juin à septembre.</p>',
+    '<p><b>Asie</b> : White Beach (Boracay, Philippines), Railay (Thaïlande), Phú Quốc (Vietnam). <b>Pacifique</b> : Whitehaven (Australie), Matira (Bora Bora).</p>',
+    '<p><b>Amériques</b> : Tulum et Cancún (Mexique), Lanikai (Hawaï), Copacabana et Ipanema (Brésil), Tayrona (Colombie).</p>',
+    '<p><b>La clé : l’hémisphère</b>. Nord : meilleur de juin à septembre. Sud (Brésil, Australie, Polynésie) : décembre à mars. L’Asie du Sud-Est vit au rythme de la <b>mousson</b> ; les Caraïbes redoutent les <b>cyclones</b> de juin à novembre.</p>'
+  ],
   entrainement: [
     '<h2>Fiche — s’entraîner malin</h2>',
     '<p><b>Trois principes</b> : progressivité (on n’augmente le volume que pas à pas), spécificité (on s’entraîne comme on court), récupération (le progrès se fait au repos).</p>',
@@ -82,6 +103,28 @@ fiches: {
   ]
 },
 lessons: {
+  cocktails: [
+    '<h2>1. Les piliers du bar</h2>',
+    '<p>Un bon cocktail est un <b>équilibre</b> : une base (spiritueux ou jus), un acide (citron vert, citron), un sucré (sirop, liqueur), et parfois un amer (bitter). Le Mojito réunit tout : rhum, citron vert, sucre de canne, menthe, eau pétillante.</p>',
+    '<h2>2. Les grands classiques avec alcool</h2>',
+    '<p><b>Negroni</b> : 1/3 gin, 1/3 vermouth rouge, 1/3 Campari — le rapport le plus simple du bar. <b>Margarita</b> : téquila, triple sec, citron vert, bordure de sel. <b>Old Fashioned</b> : whisky, sucre, bitter, zeste d’orange. <b>Gin Tonic</b> : gin de qualité, tonic froid, zeste (jamais de citron en rondelle qui finit dans le verre).</p>',
+    '<h2>3. Sans alcool : les mocktails</h2>',
+    '<p>Même logique d’équilibre, sans spiritueux : <b>Virgin Mojito</b>, <b>Virgin Piña Colada</b> (ananas + lait de coco), <b>Shirley Temple</b> (ginger ale + grenadine), jus pressés + eau pétillante + sirop maison. Les enfants et les Darons qui conduisent trinquent aussi.</p>',
+    '<h2>4. Le savoir-vivre</h2>',
+    '<p>De l’eau entre chaque verre, jamais au volateur après un verre d’alcool, et la qualité des ingrédients prime sur la quantité : un cocktail réussi se déguste lentement.</p>'
+  ],
+  plagesmonde: [
+    '<h2>1. Lire les saisons : l’hémisphère décide</h2>',
+    '<p>Dans l’hémisphère <b>Nord</b>, l’été plage va de juin à septembre ; dans l’hémisphère <b>Sud</b>, c’est l’inverse : décembre à mars. Équateur : saison quasi toute l’année, mais attention aux saisons des pluies locales.</p>',
+    '<h2>2. Europe et Méditerranée</h2>',
+    '<p><b>Ses Illetes</b> (Majorque), <b>Navagio</b> (Zante, accessible en bateau), <b>Zlatni Rat</b> (Brac, Croatie, langue de galets qui change de forme selon le vent). Meilleure fenêtre : juin à septembre ; juillet-août = chaleur, foule et prix maximum ; juin et septembre = le bon compromis Daron.</p>',
+    '<h2>3. Asie et Pacifique</h2>',
+    '<p><b>White Beach, Boracay</b> (Philippines) : sable poudré, décembre à avril. <b>Railay, Thaïlande</b> : falaises et eau émeraude, novembre à avril (côte Andaman) — de mai à octobre, la mousson s’en charge. <b>Whitehaven, Whitsundays</b> (Australie) : sable de silice ultra pur, austral summer décembre à mars. <b>Matira, Bora Bora</b> (Polynésie) : saison sèche et agréable de mai à octobre.</p>',
+    '<h2>4. Amériques et Caraïbes</h2>',
+    '<p><b>Copacabana et Ipanema</b> (Rio) : été austral, décembre à mars. <b>Tayrona</b> (Colombie) : décembre à mars aussi (saison sèche). <b>Tulum, Cancún</b> (Mexique) et les Caraïbes : décembre à avril ; de juin à novembre, risque de <b>cyclones</b> (pic août-octobre). <b>Lanikai, Oahu</b> (Hawaï) : toute l’année, чуть plus douce d’avril à octobre.</p>',
+    '<h2>5. La check-list météo Daron</h2>',
+    '<p>Avant de réserver : vérifier la saison des pluies, la température de l’eau (courants froids comme au Pérou ou en Californie du Nord), les marées et courants (baïnes atlantiques), et le fuseau horaire pour arriver en pleine forme.</p>'
+  ],
   entrainement: [
     '<h2>1. Les règles de l’entraînement</h2>',
     '<p>Le corps progresse par cycles : <b>charge</b> (la séance), <b>récupération</b> (le corps reconstruit plus fort), <b>adaptation</b>. Trop de charge sans repos = blessure ou fatigue ; pas assez de charge = stagnation. On augmente le volume d’environ <b>10 % par semaine au maximum</b>, et chaque semaine allégée suit une semaine dure.</p>',
@@ -174,6 +217,40 @@ lessons: {
   ]
 },
 generic: {
+  cocktails: { lists: [
+    {type:'choice', title:'Question de cours', items:[
+      {q:'Un Negroni se compose de :', opts:['gin, vermouth rouge, Campari à parts égales','rhum et cola','vodka et jus d’orange'], a:0, e:'Le trio 1/3 - 1/3 - 1/3, sur glace, zeste d’orange.'},
+      {q:'Le Mocktail le plus célèbre (sans alcool) :', opts:['Virgin Mojito','Bloody Mary','Old Fashioned'], a:0, e:'Menthe, citron vert, sucre, soda — sans rhum.'},
+      {q:'Un Gin Tonic seigneur se garnit de :', opts:['une rondelle de citron','un zeste (le plic !)','un parapluie'], a:1, e:'Le zeste exprime les huiles essentielles sur le verre.'},
+      {q:'La Margarita contient :', opts:['téquila, triple sec, citron vert','gin et menthe','rhum et ananas'], a:0, e:'Servie frozen ou sur glace, bordure de sel.'},
+      {q:'La dilution d’un cocktail vient :', opts:['des glaçons qui fondent','du sucre','du zeste'], a:0, e:'Glaçons généreux dès le départ : dilution maîtrisée.'},
+      {q:'Après un cocktail alcoolisé, au volant :', opts:['un café et ça passe','on ne conduit pas','un grand verre d’eau et ça passe'], a:1, e:'Aucune recette ne fait baisser l’alcoolémie : seule l’heure compte.'}
+    ]},
+    {type:'fill', title:'Complète', items:[
+      {s:'Le cocktail rhum, menthe, citron vert, sucre et soda de Cuba s’appelle le {}', a:['mojito'], e:'Le Mojito, né à La Havane.'},
+      {s:'Un cocktail sans alcool s’appelle un {}', a:['mocktail'], e:'Mocktail : mock = imitation.'},
+      {s:'Le cocktail ginger ale et grenadine inventé pour une enfant star : Shirley {}', a:['temple'], e:'Shirley Temple, actrice des années 1930.'},
+      {s:'Le bitter emblématique du bar à cocktails s’appelle l’Angostura {}', a:['bitter'], e:'Quelques gouttes suffisent.'},
+      {s:'L’équilibre d’un cocktail repose sur la base, l’acide et le {}', a:['sucre','sucré'], e:'Acide-sucré : le yin et le yang du bar.'}
+    ]}
+  ]},
+  plagesmonde: { lists: [
+    {type:'choice', title:'Question de cours', items:[
+      {q:'Pour la plage, l’été de l’hémisphère Sud va de :', opts:['juin à septembre','décembre à mars','mars à juin'], a:1, e:'Rio, Sydney, Bora Bora : été en Noël.'},
+      {q:'La meilleure saison pour la côte Andaman (Railay, Phuket) :', opts:['novembre à avril','mai à octobre','toute l’année'], a:0, e:'De mai à octobre, la mousson prend le relais.'},
+      {q:'La zone à surveiller pour les cyclones aux Caraïbes :', opts:['décembre à mars','juin à novembre','jamais'], a:1, e:'Pic de risque août à octobre.'},
+      {q:'Le fameux sable ultra pur de silice, c’est :', opts:['Whitehaven (Australie)','Copacabana (Brésil)','Zlatni Rat (Croatie)'], a:0, e:'Whitsundays : 98 % de silice, frais sous les pieds.'},
+      {q:'Pour la Méditerranée en évitant la foule :', opts:['juillet-août','juin et septembre','janvier'], a:1, e:'L’arrière-saison Daron : douce, moins chère, moins de monde.'},
+      {q:'La better saison à Bora Bora (saison sèche) :', opts:['mai à octobre','novembre à avril','juin à novembre'], a:0, e:'Polynésie : hiver austral sec et agréable.'}
+    ]},
+    {type:'fill', title:'Complète', items:[
+      {s:'La plage de sable noir volcanique se trouve plutôt en Islande ou à Hawaï : les plages blanches sont faites de {} corallien ou de silice', a:['sable','sable corallien'], e:'Le corail et la silice donnent les sables blancs.'},
+      {s:'En Asie du Sud-Est, la saison très pluvieuse s’appelle la {}', a:['mousson','mousson'], e:'La mousson alterne saison sèche et saison humide.'},
+      {s:'La plage emblématique de Rio de Janeiro bordée de sable et de volley : la {}', a:['copacabana'], e:'Copacabana, avec sa voisine Ipanema.'},
+      {s:'L’hémisphère {} a son été plage de juin à septembre', a:['nord','nord'], e:'Nord : Europe, Mexique, Thaïlande du Nord…'},
+      {s:'La langue de galets de Croatie qui change de forme selon les vents : Zlatni {}', a:['rat'], e:'Zlatni Rat, île de Brac.'}
+    ]}
+  ]},
   entrainement: { lists: [
     {type:'choice', title:'Question de cours', items:[
       {q:'En endurance fondamentale, l’allure se pilote par :', opts:['la fréquence cardiaque','la vitesse du GPS','la douleur'], a:0, e:'La FC mesure l’effort réel ; le chrono dépend du terrain.'},
@@ -346,6 +423,10 @@ generic: {
   ]}
 },
 daily: { bonus: 2, items: [
+  {q:'Un Negroni :', opts:['gin-vermouth-Campari','rhum-cola','vodka-orange'], a:0, e:'À parts égales, sur glace.', mod:'Cocktails & Dardons'},
+  {q:'Un cocktail sans alcool :', opts:['un mocktail','un bitter','un zeste'], a:0, e:'Virgin Mojito, Shirley Temple…', mod:'Cocktails & Dardons'},
+  {q:'Été plage en Australie :', opts:['décembre à mars','juin à septembre','mars à juin'], a:0, e:'Hémisphère Sud : été à Noël.', mod:'Plages & météo'},
+  {q:'Mousson sur la côte Andaman (Thaïlande) :', opts:['mai à octobre','novembre à avril','jamais'], a:0, e:'La saison sèche court de novembre à avril.', mod:'Plages & météo'},
   {q:'En montée, qui décide de l’allure en endurance ?', opts:['la FC','le GPS','le voisin'], a:0, e:'La FC pilote l’effort, le dénivelé fait le reste.', mod:'Entraînement sportif'},
   {q:'Vélo immédiatement suivi de course :', opts:['un brick','un smoothie','un tri'], a:0, e:'La séance clé du triathlon.', mod:'Entraînement sportif'},
   {q:'L’affûtage, c’est :', opts:['réduire le volume avant la course','doubler l’entraînement','une boisson'], a:0, e:'Moins de volume, un peu d’intensité, de la fraîcheur.', mod:'Entraînement sportif'},
