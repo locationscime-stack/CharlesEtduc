@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-09.6';
+var R5_VERSION = '2026-12-09.7';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -275,9 +275,33 @@ function renderCertificate(){
 function creativData(){ try { return JSON.parse(localStorage.getItem(creaModsKey()) || '[]'); } catch(e){ return []; } }
 function creativSave(list){ try { localStorage.setItem(creaModsKey(), JSON.stringify(list)); } catch(e){ alert('Stockage plein : supprime une ancienne révi.'); } }
 window.creaKey = function(){
-  var v = $('crea-key').value.trim();
+  var el = $('crea-key');
+  if(!el) return;
+  var v = (el.value || '').trim();
   if(!v) return;
-  try { localStorage.setItem('revi5-api-key', v); } catch(e){}
+  var st = $('crea-status');
+  try { localStorage.setItem('revi5-api-key', v); }
+  catch(e){
+    st.className = 'fb bad show';
+    st.innerHTML = 'Impossible d’enregistrer : le navigateur bloque le stockage (mode privé ?). Sors du mode privé et réessaie.';
+    return;
+  }
+  st.className = 'fb info show';
+  st.innerHTML = '⏳ Vérification de la clé…';
+  fetch('https://api.mistral.ai/v1/models', { headers: { 'Authorization': 'Bearer ' + v } })
+    .then(function(r){
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      st.className = 'fb ok show';
+      st.innerHTML = '✅ Clé API enregistrée et validée sur cet appareil. Tu peux photographier ton cours !';
+    })
+    .catch(function(e){
+      st.className = 'fb bad show';
+      st.innerHTML = '❌ La clé a été refusée (' + String(e.message || e) + '). Vérifie-la sur console.mistral.ai (clés La Plateforme).';
+    });
+};
+window.creaKeyForget = function(){
+  if(!confirm('Effacer la clé API enregistrée ?')) return;
+  try { localStorage.removeItem('revi5-api-key'); } catch(e){}
   renderCreatif();
 };
 window.creaPhotoChange = function(input){
@@ -353,7 +377,9 @@ function renderCreatif(){
   var h = '<a class="back" href="#/">← Accueil</a><h1>📸 Révi Créatif</h1>' +
     '<section class="exo"><h2>Photographie ton cours</h2>' +
     '<p class="s">Prends en photo une page de cours ou d’exercice : une fiche de révision et des exercices sur mesure sont créés automatiquement, dans la matière « Mes Révis ».</p>' +
-    (key ? '' : '<p class="fb bad show">Première utilisation : un parent entre une clé API Mistral (elle reste uniquement sur cet appareil).</p><div class="row"><input type="password" id="crea-key" placeholder="Clé API Mistral" style="flex:1"><button class="btn" onclick="creaKey()">Enregistrer</button></div>') +
+    (key
+      ? '<p class="fb ok show">✅ Clé API configurée sur cet appareil — pas besoin d’autre chose, photographie ton cours ! <button class="btn sec" onclick="creaKeyForget()">Modifier la clé</button></p>'
+      : '<p class="fb bad show">Première utilisation : un parent entre une clé API Mistral (gratuite sur console.mistral.ai). Elle reste uniquement sur cet appareil.</p><div class="row"><input type="password" id="crea-key" placeholder="Clé API Mistral" style="flex:1" onchange="creaKey()"><button class="btn" onclick="creaKey()">Enregistrer</button></div>') +
     '<label class="btn">📷 Prendre une photo<input type="file" accept="image/*" capture="environment" style="display:none" onchange="creaPhotoChange(this)"></label>' +
     '<img id="crea-preview" class="crea-preview" alt="Photo du cours" style="display:none">' +
     '<div class="row" style="margin-top:.6rem"><button class="btn" onclick="analyzeCreatif()">✨ Créer mes révisions</button></div>' +
