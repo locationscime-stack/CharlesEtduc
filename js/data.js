@@ -21,7 +21,8 @@ modules: {
     {id:'thanksgiving', title:'Thanksgiving et les verbes', desc:'La fête, le vocabulaire du repas et les verbes essentiels', ic:'T', color:'#10b981'}
   ],
   svt: [
-    {id:'volcanes', title:'Volcans, séismes et tectonique', desc:'Éruptions, séismes, plaques et dérive des continents', ic:'V', color:'#84cc16'}
+    {id:'volcanes', title:'Volcans, séismes et tectonique', desc:'Éruptions, séismes, plaques et dérive des continents', ic:'V', color:'#84cc16'},
+    {id:'geopheno', title:'Phénomènes géologiques', desc:'Tremblements de terre, échelles Richter et MSK, deux types d’éruptions, répartition mondiale', ic:'G', color:'#84cc16'}
   ],
   francais: [
     {id:'discours', title:'Discours direct et indirect', desc:'Cours complet + transformations de phrases dans les deux sens', ic:'D', color:'#6366f1'},
@@ -63,6 +64,12 @@ fiches: {
     '<h2>Fiche — presente de indicativo</h2>',
     '<p>-ar : o, as, a, amos, áis, an · -er : o, es, e, emos, éis, en · -ir : o, es, e, imos, ís, en.</p>',
     '<p>Irréguliers : soy (ser) · voy (ir) · tengo (tener) · estoy (estar).</p>'
+  ],
+  geopheno: [
+    '<h2>Fiche — phénomènes géologiques</h2>',
+    '<p><b>Séisme</b> : phénomène violent, bref et localisé ; secousses du sol, dégâts et parfois pertes humaines. <b>Richter</b> mesure la puissance (énergie libérée) ; <b>MSK</b> évalue les dégâts et le ressenti (courbes isoséistes).</p>',
+    '<p><b>Volcans</b> : éruption <b>effusive</b> = lave fluide en coulées (Piton de la Fournaise) ; éruption <b>explosive</b> = gaz, cendres, nuées ardentes, dôme de lave visqueuse (Lewotobi Laki-Laki).</p>',
+    '<p><b>Répartition</b> : séismes et volcans alignés aux mêmes endroits (milieu des océans, pourtour du Pacifique, montagnes) ; des zones stables sont limitées par des zones très actives.</p>'
   ],
   volcanes: [
     '<h2>Fiche — volcans, séismes, tectonique</h2>',
@@ -138,6 +145,28 @@ lessons: {
     '<h2>2. Les irréguliers à connaître</h2>',
     '<p><b>ser</b> : soy, eres, es, somos, sois, son. <b>ir</b> : voy, vas, va, vamos, vais, van. <b>tener</b> : tengo, tienes, tiene, tenemos, tenéis, tienen. <b>estar</b> : estoy, estás, está, estamos, estáis, están.</p>',
     '<div class="tip"><b>Astuce</b> : récite les terminaisons en rythme : o, as, a, amos, áis, an.</div>'
+  ],
+  geopheno: [
+    '<h2>1. Les tremblements de terre : le séisme du Myanmar</h2>',
+    '<p>Le 28 mars 2025, un violent séisme de <b>magnitude 7,7</b> (échelle de Richter) a secoué le centre du <b>Myanmar</b> (Birmanie), à seulement <b>10 km de profondeur</b>. L’épicentre était situé à 16 km au nord-ouest de <b>Sagaing</b>, près de Mandalay. Une <b>réplique</b> de magnitude 6,4 a suivi. La secousse a été ressentie jusqu’à <b>Bangkok</b> (Thaïlande, plus de 800 km), où un immeuble s’est effondré. Bilan provisoire : au moins 5 000 morts et plus de 11 000 blessés ; le pays a déclaré l’état d’urgence.</p>',
+    '<p><b>Définition</b> : un séisme est un phénomène <b>violent, bref et localisé</b>. Il se caractérise par des <b>secousses du sol</b> ; il provoque des dégâts et parfois des pertes humaines.</p>',
+    '<h2>2. Les deux échelles de mesure d’un séisme</h2>',
+    '<ul>',
+    '<li><b>Échelle de Richter</b> : mesure la <b>puissance</b> du séisme, c’est-à-dire l’énergie libérée. Une magnitude de 7,7 correspond à l’énergie d’environ 1 000 bombes atomiques.</li>',
+    '<li><b>Échelle MSK</b> (échelle des intensités) : évalue les <b>dégâts et le ressenti</b> en différents lieux. Les scientifiques recueillent les ressentis des habitants, reportent les valeurs sur une carte et relient les points de même intensité : on obtient des <b>courbes isoséistes</b>.</li>',
+    '</ul>',
+    '<p>Degrés MSK : <b>I</b> = seuls les sismographes enregistrent ; <b>V</b> = ressenti en plein air ; <b>VIII</b> = les cheminées tombent ; <b>IX</b> = les maisons s’écroulent ; <b>X</b> = destruction des ponts et des digues.</p>',
+    '<h2>3. Les volcans : deux types d’éruptions</h2>',
+    '<table><tr><th></th><th>Lewotobi Laki-Laki (Indonésie, île de Flores)</th><th>Piton de la Fournaise (France, La Réunion)</th></tr>',
+    '<tr><td>Lave</td><td>visqueuse, rouge-jaune, 800 à 1 000 °C</td><td>fluide, 1 100 à 1 200 °C</td></tr>',
+    '<tr><td>Projections</td><td>gaz, cendres</td><td>lave, gaz, cendres, scories, bombes volcaniques</td></tr>',
+    '<tr><td>Éruption</td><td><b>explosive</b></td><td><b>effusive</b></td></tr>',
+    '<tr><td>Dégâts</td><td>importants et morts</td><td>matériels (routes)</td></tr></table>',
+    '<p><b>Éruption effusive</b> : petites projections (bombes, scories) et coulées de lave fluide. <b>Éruption explosive</b> : projection violente de grandes quantités de gaz et de cendres formant des <b>nuées ardentes</b> ; la lave très visqueuse forme un <b>dôme</b>.</p>',
+    '<h2>4. La répartition des séismes et des volcans</h2>',
+    '<p>Les séismes ne sont pas répartis au hasard : on les trouve <b>alignés au milieu des océans</b> (ex. océan Atlantique), <b>au bord des continents tout autour de l’océan Pacifique</b> et <b>au niveau des montagnes</b>. Les volcans se trouvent souvent aux mêmes endroits, notamment au niveau des îles alignées. En superposant les cartes, séismes et volcans se situent aux mêmes endroits.</p>',
+    '<p><b>Je retiens</b> : la répartition des séismes et des volcans fait apparaître des <b>zones stables</b> (sans séismes ni volcans) limitées par des <b>zones très actives</b> où séismes et volcans sont fréquents.</p>',
+    '<div class="tip"><b>Astuce</b> : Richter = puissance (une seule valeur par séisme) ; MSK = dégâts (une valeur par lieu, d’où les isoséistes). Effusif = la lave fluide coule ; explosif = gaz et cendres explosent.</div>'
   ],
   volcanes: [
     '<h2>1. Qu’est-ce qu’un volcan ?</h2>',
@@ -487,6 +516,40 @@ generic: {
       {q:'La ceinture de feu du Pacifique est une zone :', opts:['sans aucun volcan','qui concentre la majorité des volcans actifs','recouverte de glace'], a:1, e:'Le pourtour du Pacifique aligne volcans et séismes, car ce sont des frontières de plaques.'},
       {q:'Un très grand séisme sous-marin peut déclencher :', opts:['un tsunami','un arc-en-ciel','une éclipse'], a:0, e:'Le déplacement brutal du fond marin crée une vague géante : un tsunami.'},
       {q:'Le supercontinent unique d’autrefois s’appelait :', opts:['la Pangée','l’Atlantide','l’Amazonie'], a:0, e:'La Pangée s’est fragmentée : c’est la dérive des continents de Wegener.'}
+    ]}
+  ]},
+  geopheno: { lists: [
+    {type:'choice', title:'QCM — l’activité de la Terre (30 questions)', items:[
+      {q:'Un séisme est un phénomène :', opts:['violent, bref et localisé','durable et étendu','invisible et silencieux'], a:0, e:'Un séisme est violent, bref et localisé ; il se traduit par des secousses du sol.'},
+      {q:'Un séisme se manifeste par :', opts:['des secousses du sol','une montée des eaux','un refroidissement brutal'], a:0, e:'Il se caractérise par des secousses du sol, avec dégâts et parfois pertes humaines.'},
+      {q:'Le séisme du Myanmar (28 mars 2025) avait une magnitude de :', opts:['7,7','6,4','10'], a:0, e:'Magnitude 7,7 selon l’USGS, suivie d’une réplique de 6,4.'},
+      {q:'La réplique du séisme du Myanmar avait une magnitude de :', opts:['6,4','7,7','5,0'], a:0, e:'La secousse principale a été suivie d’une réplique de magnitude 6,4.'},
+      {q:'À quelle profondeur s’est produit le séisme du Myanmar ?', opts:['10 km','100 km','1 000 km'], a:0, e:'Une profondeur de seulement 10 km : séisme superficiel, donc très destructeur en surface.'},
+      {q:'L’épicentre du séisme du Myanmar était situé près de :', opts:['Sagaing, près de Mandalay','Bangkok','Pékin'], a:0, e:'À 16 km au nord-ouest de Sagaing, près de Mandalay, deuxième ville du pays.'},
+      {q:'Où un immeuble s’est-il totalement effondré lors du séisme du Myanmar ?', opts:['À Bangkok, en Thaïlande','À Paris','En Australie'], a:0, e:'La secousse a été ressentie jusqu’aux pays voisins : à Bangkok, un immeuble s’est effondré.'},
+      {q:'L’échelle de Richter mesure :', opts:['la puissance du séisme (énergie libérée)','les dégâts causés','la profondeur du foyer'], a:0, e:'Richter mesure la puissance, c’est-à-dire l’énergie libérée par le séisme.'},
+      {q:'L’échelle MSK évalue :', opts:['les dégâts et le ressenti en différents lieux','la puissance du séisme','la vitesse des ondes'], a:0, e:'L’échelle des intensités (MSK) décrit les dégâts et le ressenti en chaque lieu.'},
+      {q:'Les courbes qui relient les points de même intensité s’appellent :', opts:['des isoséistes','des isobares','des isothermes'], a:0, e:'On reporte les ressentis sur une carte et on relie les points de même intensité : les isoséistes.'},
+      {q:'Au degré I de l’échelle MSK :', opts:['seuls les sismographes enregistrent','les maisons s’écroulent','tout le monde ressent la secousse'], a:0, e:'Degré I : personne ne ressent rien, seuls les sismographes enregistrent.'},
+      {q:'Au degré V de l’échelle MSK, le séisme est :', opts:['ressenti en plein air','destructeur pour les ponts','invisible'], a:0, e:'Degré V : la secousse est ressentie même en plein air.'},
+      {q:'Au degré VIII de l’échelle MSK :', opts:['les cheminées tombent','les digues sont détruites','rien n’est ressenti'], a:0, e:'Degré VIII : les cheminées tombent. La destruction des ponts et des digues, c’est le degré X.'},
+      {q:'Au degré IX de l’échelle MSK :', opts:['les maisons s’écroulent','les sismographes enregistrent seuls','la secousse est ressentie en plein air'], a:0, e:'Degré IX : les maisons s’écroulent.'},
+      {q:'Au degré X de l’échelle MSK, on observe :', opts:['la destruction des ponts et des digues','la chute des cheminées','aucun dégât'], a:0, e:'Degré X : destruction des ponts et des digues.'},
+      {q:'Une éruption effusive se caractérise par :', opts:['des coulées de lave fluide et de petites projections','des nuées ardentes','un dôme de lave visqueuse'], a:0, e:'Effusive : lave fluide en coulées et petites projections (bombes, scories). Exemple : Piton de la Fournaise.'},
+      {q:'Une éruption explosive se caractérise par :', opts:['de grandes quantités de gaz et de cendres, des nuées ardentes','de longues coulées calmes','de la lave très fluide'], a:0, e:'Explosive : projection violente de gaz et de cendres ; la lave très visqueuse forme un dôme.'},
+      {q:'Le Piton de la Fournaise (La Réunion) est un volcan :', opts:['effusif, à lave fluide','explosif, à nuées ardentes','éteint'], a:0, e:'Lave fluide de 1 100 à 1 200 °C, éruption effusive, dégâts surtout matériels (routes).'},
+      {q:'Le Lewotobi Laki-Laki (Indonésie) est un volcan :', opts:['explosif, à lave visqueuse','effusif, à lave fluide','sous-marin'], a:0, e:'Lave visqueuse de 800 à 1 000 °C, éruption explosive : dégâts importants et morts.'},
+      {q:'La lave du Piton de la Fournaise a une température d’environ :', opts:['1 100 à 1 200 °C','800 à 1 000 °C','100 à 200 °C'], a:0, e:'Lave fluide très chaude : 1 100 à 1 200 °C.'},
+      {q:'Dans une éruption explosive, la lave très visqueuse forme :', opts:['un dôme','une longue coulée','un lac'], a:0, e:'La lave visqueuse s’accumule et forme un dôme, ce qui bouche la cheminée du volcan.'},
+      {q:'Une éruption volcanique correspond à :', opts:['l’émission de lave et de gaz à la surface de la Terre','la fonte des glaciers','un glissement de terrain'], a:0, e:'Éruption = émission de lave et de gaz à la surface de la Terre.'},
+      {q:'Où trouve-t-on des séismes alignés en pleine mer ?', opts:['au milieu des océans, comme l’Atlantique','uniquement au pôle Nord','nulle part'], a:0, e:'Ils s’alignent au milieu des océans, au bord des continents autour du Pacifique et au niveau des montagnes.'},
+      {q:'Les volcans se trouvent souvent :', opts:['aux mêmes endroits que les séismes, notamment les îles alignées','uniquement en Europe','au hasard'], a:0, e:'En superposant les cartes, séismes et volcans se situent aux mêmes endroits.'},
+      {q:'Les zones stables de la surface terrestre sont :', opts:['sans séismes ni volcans','les plus sismiques du globe','couvertes de volcans actifs'], a:0, e:'Zones stables = sans séismes ni volcans, limitées par des zones très actives.'},
+      {q:'Le séisme du Myanmar a été ressenti jusqu’à :', opts:['la Thaïlande, à plus de 800 km','l’Australie','l’Amérique du Sud'], a:0, e:'Ressenti dans tout le pays et jusqu’aux pays voisins, dont Bangkok en Thaïlande.'},
+      {q:'Quelle échelle utilise-t-on pour comparer la puissance de deux séismes ?', opts:['l’échelle de Richter','l’échelle MSK','le thermomètre'], a:0, e:'Richter mesure l’énergie libérée : elle permet de comparer la puissance de deux séismes.'},
+      {q:'Pour établir une carte d’intensités (MSK), les scientifiques recueillent :', opts:['les ressentis des habitants','des photos de volcans','la température de la lave'], a:0, e:'Ils interrogent les habitants, reportent les valeurs et tracent les isoséistes.'},
+      {q:'Un séisme de magnitude 7,7 libère une énergie comparable à :', opts:['environ 1 000 bombes atomiques','une bougie','un éclair'], a:0, e:'Le séisme du Myanmar correspondait à l’énergie d’environ 1 000 bombes atomiques.'},
+      {q:'Après la secousse principale du Myanmar, le pays a :', opts:['déclaré l’état d’urgence','organisé une fête','évacué toute l’Asie'], a:0, e:'État d’urgence déclaré ; bilan provisoire : au moins 5 000 morts et plus de 11 000 blessés.'}
     ]}
   ]},
   thanksgiving: { lists: [

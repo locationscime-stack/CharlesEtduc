@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-09.25';
+var R5_VERSION = '2026-12-09.26';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';

@@ -12,7 +12,7 @@ L'application contient cinq programmes, sélectionnables sous le logo (le sélec
 Français (sujet et verbe, types de phrases), maths (nombres décimaux, fractions), anglais (to be, présent simple), SVT (le vivant, chaînes alimentaires), histoire-géo (Grèce et Rome antiques). Un module par matière (fiche + cours + QCM + champs à trous).
 
 ### Niveau 5e
-Maths (triangles, unités, angles), français (discours direct/indirect, passé simple/imparfait), anglais (Thanksgiving), espagnol (couleurs, présent), SVT (volcans, séismes, tectonique des plaques).
+Maths (triangles, unités, angles), français (discours direct/indirect, passé simple/imparfait), anglais (Thanksgiving), espagnol (couleurs, présent), SVT (volcans, séismes, tectonique des plaques ; phénomènes géologiques : séisme du Myanmar, échelles Richter et MSK, deux types d’éruptions, répartition mondiale).
 
 ### Niveau 4e
 Maths (théorème de Pythagore, puissances, fractions), français (propositions subordonnées, figures de style), anglais (London, comparatifs/superlatifs), espagnol (familia, ciudad), SVT (système digestif), histoire-géo (Révolution française).
@@ -158,6 +158,10 @@ Sur le téléphone connecté au même réseau wifi, ouvrir l'adresse wifi affich
 - Bouton « Utiliser mon temps » sur le Certificat d'Études : première validation de 20 minutes, puis tranches de 10 minutes, code parent demandé à chaque validation (R5-7811 ou R5-6667).
 - Rôle de chaque code clarifié : R5-6667 (code parental, toujours valable), R5-7811 (création/suppression de profil et validation du temps), R5-6677 (accès au Mode Daron uniquement, via 5 taps sur le logo).
 - Les Révi points restent pour le niveau ; seules les minutes de jeu consommées disparaissent.
+
+### v3.9 — Module 5e « Phénomènes géologiques »
+- Nouveau module SVT 5e construit à partir du cours « Des phénomènes géologiques témoins de l’activité de la Terre » : séisme du Myanmar (28 mars 2025), échelles de Richter et MSK (isoséistes), éruptions effusive (Piton de la Fournaise) et explosive (Lewotobi Laki-Laki), répartition mondiale des séismes et des volcans.
+- 30 QCM + fiche + cours détaillé.
 
 ## Ajouter un module
 
