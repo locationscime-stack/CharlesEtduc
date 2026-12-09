@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-09.14';
+var R5_VERSION = '2026-12-09.15';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -17,6 +17,21 @@ if(_lvl0 === '4' && window.DATA4){ window.DATA5 = window.DATA; window.DATA = win
 else if(_lvl0 === '6' && window.DATA6){ window.DATA5 = window.DATA; window.DATA = window.DATA6; }
 else if(_lvl0 === '3' && window.DATA3){ window.DATA5 = window.DATA; window.DATA = window.DATA3; }
 else if(_lvl0 === 'daron' && window.DATAD){ window.DATA5 = window.DATA; window.DATA = window.DATAD; }
+/* ---- Fond d'ecran aleatoire : change a chaque chargement de page / changement de niveau ---- */
+window.setBg = function(){
+  var pool = window.BG_ALL ? window.BG_ALL() : [];
+  if(!pool.length) return;
+  var bg = pool[Math.floor(Math.random() * pool.length)];
+  try {
+    document.body.style.backgroundImage = 'linear-gradient(rgba(244,245,251,.82),rgba(244,245,251,.90)),url("' + bg + '")';
+    document.body.style.backgroundSize = 'cover';
+    document.body.style.backgroundPosition = 'center center';
+    document.body.style.backgroundAttachment = 'fixed';
+    document.body.style.backgroundRepeat = 'no-repeat';
+  } catch(e){}
+};
+window.setBg();
+
 /* ---- Révi Créatif : modules personnels (photo du cours -> fiche + exercices) ---- */
 function creaModsKey(){ return 'revi5-custom-mods-v1-' + (getActiveId() || 'invite'); }
 window.loadCustomMods = function(){
