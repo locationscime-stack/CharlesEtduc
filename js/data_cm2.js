@@ -110,11 +110,11 @@ generic: {
       {q:'Le mot « vite » est :', opts:['un adverbe','un nom','un déterminant'], a:0, e:'Il dit comment se fait l’action.'}
     ]},
     {type:'fill', title:'Complète', items:[
-      {s:'Dans « Paul mange une pomme », « une pomme » est le {} du verbe', a:['cod','COD'], e:'Mange quoi ? Une pomme.'},
-      {s:'Le mot qui dit qui fait l’action est le {} de la phrase', a:['sujet'], e:'Qui fait l’action ? Le sujet.'},
-      {s:'Les mots comme le, la, les, mes sont des {}', a:['determinants','déterminants'], e:'Ils accompagnent le nom.'},
-      {s:'« à sa mère » dans « il téléphone à sa mère » est un complément d’objet {} (COI)', a:['indirect'], e:'Téléphone à qui ? COI.'},
-      {s:'La fonction dit le rôle du mot, la nature dit ce qu’il {}', a:['est'], e:'Nature : ce qu’il est ; fonction : son rôle.'}
+      {s:'Dans « Paul mange une pomme », « une pomme » est le {réponse} du verbe', a:['cod','COD'], e:'Mange quoi ? Une pomme.'},
+      {s:'Le mot qui dit qui fait l’action est le {réponse} de la phrase', a:['sujet'], e:'Qui fait l’action ? Le sujet.'},
+      {s:'Les mots comme le, la, les, mes sont des {réponse}', a:['determinants','déterminants'], e:'Ils accompagnent le nom.'},
+      {s:'« à sa mère » dans « il téléphone à sa mère » est un complément d’objet {réponse} (COI)', a:['indirect'], e:'Téléphone à qui ? COI.'},
+      {s:'La fonction dit le rôle du mot, la nature dit ce qu’il {réponse}', a:['est'], e:'Nature : ce qu’il est ; fonction : son rôle.'}
     ]}
   ]},
   cm2conj: { lists: [
@@ -127,11 +127,11 @@ generic: {
       {q:'Dans « des fleurs rouges », l’adjectif :', opts:['ne s’accorde jamais','s’accorde au féminin pluriel','s’accorde seulement au singulier'], a:1, e:'Fleurs (féminin pluriel) → rouges.'}
     ]},
     {type:'fill', title:'Complète', items:[
-      {s:'Imparfait, 3e personne du pluriel de finir : elles fin{}', a:['aient'], e:'Elles finissaient.'},
-      {s:'« Il a mangé » : le participe passé de manger est mangé. Avec avoir, le participe ne s’accorde {} jamais (en général)', a:['pas'], e:'Avec avoir : pas d’accord (sauf cas particuliers).'},
-      {s:'Homophone : « Pierre {} Marie viennent » (conjonction)', a:['et'], e:'Et, sans accent : ajoute deux éléments.'},
-      {s:'« ces » est un déterminant démonstratif, « ses » est un déterminant {}', a:['possessif'], e:'Ces livres-là ; ses livres à lui.'},
-      {s:'Passé composé avec être : elles (partir) sont {}', a:['parties'], e:'Accord au féminin pluriel.'}
+      {s:'Imparfait, 3e personne du pluriel de finir : elles fin{terminaison}', a:['aient'], e:'Elles finissaient.'},
+      {s:'« Il a mangé » : le participe passé de manger est mangé. Avec avoir, le participe ne s’accorde {réponse} jamais (en général)', a:['pas'], e:'Avec avoir : pas d’accord (sauf cas particuliers).'},
+      {s:'Homophone : « Pierre {réponse} Marie viennent » (conjonction)', a:['et'], e:'Et, sans accent : ajoute deux éléments.'},
+      {s:'« ces » est un déterminant démonstratif, « ses » est un déterminant {réponse}', a:['possessif'], e:'Ces livres-là ; ses livres à lui.'},
+      {s:'Passé composé avec être : elles (partir) sont {réponse}', a:['parties'], e:'Accord au féminin pluriel.'}
     ]}
   ]},
   cm2nombres: { lists: [
@@ -144,11 +144,11 @@ generic: {
       {q:'La fraction 7/4 est égale à :', opts:['1 + 3/4','3/4','7,4'], a:0, e:'4/4 = 1, il reste 3/4.'}
     ]},
     {type:'fill', title:'Calcule', items:[
-      {s:'3,7 × 100 = {}', a:['370'], e:'La virgule part de deux rangs à droite.'},
-      {s:'12,4 + 3,75 = {}', a:['16,15','16.15'], e:'Virgules alignées.'},
-      {s:'Les 2/3 de 30 = {}', a:['20'], e:'30 ÷ 3 × 2 = 20.'},
-      {s:'Dans 8,62, le chiffre 2 est celui des {}', a:['centiemes','centièmes'], e:'Deux rangs après la virgule.'},
-      {s:'La moitié s’écrit aussi la fraction {}/2', a:['1'], e:'1/2 = un demi.'}
+      {s:'3,7 × 100 = {réponse}', a:['370'], e:'La virgule part de deux rangs à droite.'},
+      {s:'12,4 + 3,75 = {réponse}', a:['16,15','16.15'], e:'Virgules alignées.'},
+      {s:'Les 2/3 de 30 = {réponse}', a:['20'], e:'30 ÷ 3 × 2 = 20.'},
+      {s:'Dans 8,62, le chiffre 2 est celui des {réponse}', a:['centiemes','centièmes'], e:'Deux rangs après la virgule.'},
+      {s:'La moitié s’écrit aussi la fraction {chiffre}/2', a:['1'], e:'1/2 = un demi.'}
     ]}
   ]},
   cm2geo: { lists: [
@@ -161,11 +161,11 @@ generic: {
       {q:'1,5 m = ', opts:['150 cm','15 cm','1 500 cm'], a:0, e:'1 m = 100 cm.'}
     ]},
     {type:'fill', title:'Calcule', items:[
-      {s:'Périmètre d’un carré de côté 7 cm = {} cm', a:['28'], e:'4 × 7 = 28 cm.'},
-      {s:'25 % de 200 = {}', a:['50'], e:'Le quart de 200.'},
-      {s:'Aire d’un carré de côté 9 cm = {} cm²', a:['81'], e:'9 × 9 = 81 cm².'},
-      {s:'2,3 kg = {} g', a:['2300','2 300'], e:'1 kg = 1 000 g.'},
-      {s:'Dans un tableau de proportionnalité, le nombre qui multiplie toujours pareil est le coefficient de {}', a:['proportionnalite','proportionnalité'], e:'Toujours le même coefficient.'}
+      {s:'Périmètre d’un carré de côté 7 cm = {réponse} cm', a:['28'], e:'4 × 7 = 28 cm.'},
+      {s:'25 % de 200 = {réponse}', a:['50'], e:'Le quart de 200.'},
+      {s:'Aire d’un carré de côté 9 cm = {réponse} cm²', a:['81'], e:'9 × 9 = 81 cm².'},
+      {s:'2,3 kg = {réponse} g', a:['2300','2 300'], e:'1 kg = 1 000 g.'},
+      {s:'Dans un tableau de proportionnalité, le nombre qui multiplie toujours pareil est le coefficient de {réponse}', a:['proportionnalite','proportionnalité'], e:'Toujours le même coefficient.'}
     ]}
   ]},
   cm2rev: { lists: [
@@ -178,11 +178,11 @@ generic: {
       {q:'La devise héritée de la Révolution :', opts:['Liberté, égalité, fraternité','Travail, famille, patrie','Un pour tous'], a:0, e:'Sur les mairies de France.'}
     ]},
     {type:'fill', title:'Complète', items:[
-      {s:'La prison parisienne prise par le peuple le 14 juillet 1789 : la {}', a:['bastille'], e:'La Bastille.'},
-      {s:'Le roi exécuté en 1793 : Louis {}', a:['xvi','16'], e:'Louis XVI.'},
-      {s:'Napoléon fait écrire le Code {} en 1804', a:['civil'], e:'Les mêmes lois pour tous.'},
-      {s:'La Déclaration des droits proclame que les hommes naissent libres et {}', a:['egaux','égaux'], e:'Libres et égaux en droits.'},
-      {s:'La dernière bataille de Napoléon en 1815 : {}', a:['waterloo'], e:'Waterloo, en Belgique.'}
+      {s:'La prison parisienne prise par le peuple le 14 juillet 1789 : la {réponse}', a:['bastille'], e:'La Bastille.'},
+      {s:'Le roi exécuté en 1793 : Louis {réponse}', a:['xvi','16'], e:'Louis XVI.'},
+      {s:'Napoléon fait écrire le Code {réponse} en 1804', a:['civil'], e:'Les mêmes lois pour tous.'},
+      {s:'La Déclaration des droits proclame que les hommes naissent libres et {réponse}', a:['egaux','égaux'], e:'Libres et égaux en droits.'},
+      {s:'La dernière bataille de Napoléon en 1815 : {réponse}', a:['waterloo'], e:'Waterloo, en Belgique.'}
     ]}
   ]},
   cm2indus: { lists: [
@@ -195,11 +195,11 @@ generic: {
       {q:'Pendant la guerre, « l’arrière » désigne :', opts:['les civils qui travaillent pour la guerre','les soldats du front','les usines allemandes'], a:0, e:'Femmes, usines, champs : tous mobilisés.'}
     ]},
     {type:'fill', title:'Complète', items:[
-      {s:'La machine à {} transforme transports et usines au XIXe siècle', a:['vapeur'], e:'La vapeur.'},
-      {s:'Les soldats de 1914-1918 vivent dans des {}', a:['tranchees','tranchées'], e:'Les tranchées du front.'},
-      {s:'L’armistice de la Grande Guerre est signé le 11 {} 1918', a:['novembre'], e:'Jour férié en souvenir.'},
-      {s:'Les territoires conquis par les Européens à la fin du XIXe siècle : les {}', a:['colonies'], e:'Colonies d’Afrique et d’Asie.'},
-      {s:'Le ministre qui rend l’école obligatoire : Jules {}', a:['ferry'], e:'Jules Ferry, 1881-1882.'}
+      {s:'La machine à {réponse} transforme transports et usines au XIXe siècle', a:['vapeur'], e:'La vapeur.'},
+      {s:'Les soldats de 1914-1918 vivent dans des {réponse}', a:['tranchees','tranchées'], e:'Les tranchées du front.'},
+      {s:'L’armistice de la Grande Guerre est signé le 11 {réponse} 1918', a:['novembre'], e:'Jour férié en souvenir.'},
+      {s:'Les territoires conquis par les Européens à la fin du XIXe siècle : les {réponse}', a:['colonies'], e:'Colonies d’Afrique et d’Asie.'},
+      {s:'Le ministre qui rend l’école obligatoire : Jules {réponse}', a:['ferry'], e:'Jules Ferry, 1881-1882.'}
     ]}
   ]}
 }

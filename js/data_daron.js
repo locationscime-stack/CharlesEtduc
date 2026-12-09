@@ -227,11 +227,11 @@ generic: {
       {q:'Après un cocktail alcoolisé, au volant :', opts:['un café et ça passe','on ne conduit pas','un grand verre d’eau et ça passe'], a:1, e:'Aucune recette ne fait baisser l’alcoolémie : seule l’heure compte.'}
     ]},
     {type:'fill', title:'Complète', items:[
-      {s:'Le cocktail rhum, menthe, citron vert, sucre et soda de Cuba s’appelle le {}', a:['mojito'], e:'Le Mojito, né à La Havane.'},
-      {s:'Un cocktail sans alcool s’appelle un {}', a:['mocktail'], e:'Mocktail : mock = imitation.'},
-      {s:'Le cocktail ginger ale et grenadine inventé pour une enfant star : Shirley {}', a:['temple'], e:'Shirley Temple, actrice des années 1930.'},
-      {s:'Le bitter emblématique du bar à cocktails s’appelle l’Angostura {}', a:['bitter'], e:'Quelques gouttes suffisent.'},
-      {s:'L’équilibre d’un cocktail repose sur la base, l’acide et le {}', a:['sucre','sucré'], e:'Acide-sucré : le yin et le yang du bar.'}
+      {s:'Le cocktail rhum, menthe, citron vert, sucre et soda de Cuba s’appelle le {réponse}', a:['mojito'], e:'Le Mojito, né à La Havane.'},
+      {s:'Un cocktail sans alcool s’appelle un {réponse}', a:['mocktail'], e:'Mocktail : mock = imitation.'},
+      {s:'Le cocktail ginger ale et grenadine inventé pour une enfant star : Shirley {réponse}', a:['temple'], e:'Shirley Temple, actrice des années 1930.'},
+      {s:'Le bitter emblématique du bar à cocktails s’appelle l’Angostura {réponse}', a:['bitter'], e:'Quelques gouttes suffisent.'},
+      {s:'L’équilibre d’un cocktail repose sur la base, l’acide et le {réponse}', a:['sucre','sucré'], e:'Acide-sucré : le yin et le yang du bar.'}
     ]}
   ]},
   plagesmonde: { lists: [
@@ -244,11 +244,11 @@ generic: {
       {q:'La better saison à Bora Bora (saison sèche) :', opts:['mai à octobre','novembre à avril','juin à novembre'], a:0, e:'Polynésie : hiver austral sec et agréable.'}
     ]},
     {type:'fill', title:'Complète', items:[
-      {s:'La plage de sable noir volcanique se trouve plutôt en Islande ou à Hawaï : les plages blanches sont faites de {} corallien ou de silice', a:['sable','coralien'], e:'Le corail et la silice donnent les sables blancs.'},
-      {s:'En Asie du Sud-Est, la saison très pluvieuse s’appelle la {}', a:['mousson','mousson'], e:'La mousson alterne saison sèche et saison humide.'},
-      {s:'La plage emblématique de Rio de Janeiro bordée de sable et de volley : la {}', a:['copacabana'], e:'Copacabana, avec sa voisine Ipanema.'},
-      {s:'L’hémisphère {} a son été plage de juin à septembre', a:['nord','nord'], e:'Nord : Europe, Mexique, Thaïlande du Nord…'},
-      {s:'La langue de galets de Croatie qui change de forme selon les vents : Zlatni {}', a:['rat'], e:'Zlatni Rat, île de Brac.'}
+      {s:'La plage de sable noir volcanique se trouve plutôt en Islande ou à Hawaï : les plages blanches sont faites de {réponse} corallien ou de silice', a:['sable','coralien'], e:'Le corail et la silice donnent les sables blancs.'},
+      {s:'En Asie du Sud-Est, la saison très pluvieuse s’appelle la {réponse}', a:['mousson','mousson'], e:'La mousson alterne saison sèche et saison humide.'},
+      {s:'La plage emblématique de Rio de Janeiro bordée de sable et de volley : la {réponse}', a:['copacabana'], e:'Copacabana, avec sa voisine Ipanema.'},
+      {s:'L’hémisphère {Nord ou Sud} a son été plage de juin à septembre', a:['nord','nord'], e:'Nord : Europe, Mexique, Thaïlande du Nord…'},
+      {s:'La langue de galets de Croatie qui change de forme selon les vents : Zlatni {réponse}', a:['rat'], e:'Zlatni Rat, île de Brac.'}
     ]}
   ]},
   entrainement: { lists: [
@@ -261,11 +261,11 @@ generic: {
       {q:'En eau libre, la brasse permet :', opts:['de nager plus vite qu’en crawl','de relever la tête pour s’orienter et gérer le stress','de respirer sous l’eau'], a:1, e:'Visibilité et gestion du stress : deux atouts décisifs.'}
     ]},
     {type:'fill', title:'Complète', items:[
-      {s:'La fréquence cardiaque se mesure en {} par minute', a:['battements','bpm'], e:'Battements par minute : l’unité de mesure de l’effort.'},
-      {s:'La séance qui enchaîne vélo puis course à pied s’appelle le {}', a:['brick'], e:'Le brick, séance clé du triathlon.'},
-      {s:'Les 2-3 semaines de volume réduit avant une course forment l’{}', a:['affutage','affûtage'], e:'L’affûtage : frais le jour J.'},
-      {s:'Finir une course plus vite qu’on l’a commencée s’appelle un split {}', a:['negatif','négatif'], e:'Le negative split : partir lent, finir fort.'},
-      {s:'Un triathlon enchaîne {} disciplines', a:['trois','3'], e:'Natation, vélo, course à pied.'}
+      {s:'La fréquence cardiaque se mesure en {réponse} par minute', a:['battements','bpm'], e:'Battements par minute : l’unité de mesure de l’effort.'},
+      {s:'La séance qui enchaîne vélo puis course à pied s’appelle le {réponse}', a:['brick'], e:'Le brick, séance clé du triathlon.'},
+      {s:'Les 2-3 semaines de volume réduit avant une course forment l’{réponse}', a:['affutage','affûtage'], e:'L’affûtage : frais le jour J.'},
+      {s:'Finir une course plus vite qu’on l’a commencée s’appelle un split {réponse}', a:['negatif','négatif'], e:'Le negative split : partir lent, finir fort.'},
+      {s:'Un triathlon enchaîne {réponse} disciplines', a:['trois','3'], e:'Natation, vélo, course à pied.'}
     ]}
   ]},
   rgpd: { lists: [
@@ -278,11 +278,11 @@ generic: {
       {q:'Un traitement doit reposer sur :', opts:['l’humeur du dirigeant','un fondement légal','une majorité des actionnaires'], a:1, e:'Consentement, contrat, obligation légale, intérêt légitime… au choix parmi les 6.'}
     ]},
     {type:'fill', title:'À retenir', items:[
-      {q:'Le sigle RGPD signifie Règlement Général sur la Protection des {}', a:['Données'], e:'Données personnelles des résidents de l’UE.'},
-      {q:'En France, l’autorité de contrôle du RGPD est la {}', a:['CNIL'], e:'Commission Nationale de l’Informatique et des Libertés.'},
-      {q:'L’amende maximale est de 20 millions d’euros ou {} % du chiffre d’affaires mondial', a:['4'], e:'Le plus élevé des deux s’applique.'},
-      {q:'Le droit à l’{} permet de demander la suppression de ses données', a:['oubli'], e:'Appelé aussi droit d’effacement.'},
-      {q:'Le RGPD s’applique depuis le {} mai 2018', a:['25'], e:'Vingt-cinq mai 2018.'}
+      {s:'Le sigle RGPD signifie Règlement Général sur la Protection des {réponse}', a:['Données'], e:'Données personnelles des résidents de l’UE.'},
+      {s:'En France, l’autorité de contrôle du RGPD est la {réponse}', a:['CNIL'], e:'Commission Nationale de l’Informatique et des Libertés.'},
+      {s:'L’amende maximale est de 20 millions d’euros ou {réponse} % du chiffre d’affaires mondial', a:['4'], e:'Le plus élevé des deux s’applique.'},
+      {s:'Le droit à l’{réponse} permet de demander la suppression de ses données', a:['oubli'], e:'Appelé aussi droit d’effacement.'},
+      {s:'Le RGPD s’applique depuis le {réponse} mai 2018', a:['25'], e:'Vingt-cinq mai 2018.'}
     ]}
   ]},
   interets: { lists: [
