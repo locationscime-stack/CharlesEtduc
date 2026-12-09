@@ -404,7 +404,8 @@ window.dailyPick = function(o){
     var isNew = addPoint('bonus' + getLevel() + '.' + todayStr(), window.DATA.daily.bonus);
     fb.innerHTML = isNew ? 'Bravo, fenêtre ouverte : +2 Révi points bonus ! Nouvelle fenêtre demain matin à 7h.' : 'Bonus déjà gagné aujourd’hui.';
   } else {
-    fb.innerHTML = 'Pas ça. ' + it.e;
+    for(var w=0;w<buttons.length;w++){ buttons[w].disabled = true; }
+    fb.innerHTML = 'Raté, réponse figée — aucun point pour cette fenêtre. ' + it.e + ' Reviens demain à 7h !';
   }
 };
 function home(){
@@ -431,7 +432,9 @@ function home(){
   })() + '</p></section>';
   if(window.DATA.daily){
     var dIt = window.DATA.daily.items[window.dailyIndex()];
-    var dAlready = !!loadScore()['bonus' + getLevel() + '.' + todayStr()];
+    var dLog0 = window.adventDone();
+    var dTried = dLog0 && dLog0[todayStr()];
+    var dAlready = !!loadScore()['bonus' + getLevel() + '.' + todayStr()] || !!dTried;
     var aw = window.adventWindow();
     var dLog = window.adventDone();
     var dDone = 0; for(var dkk in dLog){ if(dLog[dkk].ok) dDone++; }
@@ -440,7 +443,7 @@ function home(){
     for(var dq=0; dq<dIt.opts.length; dq++){
       h += '<button' + (dAlready ? ' disabled' : '') + ' onclick="dailyPick(' + dq + ')">' + dIt.opts[dq] + '</button>';
     }
-    h += '</div><div class="' + (dAlready ? 'fb info show' : 'fb') + '" id="daily-fb">' + (dAlready ? 'Fenêtre déjà ouverte aujourd’hui — reviens demain à 7h !' : '') + '</div>' +
+    h += '</div><div class="' + (dAlready ? 'fb info show' : 'fb') + '" id="daily-fb">' + (dAlready ? (dTried && !dTried.ok ? 'Fenêtre jouée aujourd’hui — réponse figée, aucun point. Reviens demain à 7h !' : 'Fenêtre déjà ouverte aujourd’hui — reviens demain à 7h !') : '') + '</div>' +
       '<p style="font-size:.8rem; color:var(--muted)">Aujourd’hui : ' + frenchDate(todayStr()) + '. Nouvelle fenêtre chaque matin à 7h. Réponse juste : +2 Révi points bonus. Quêtes réussies : ' + dDone + '.</p></section>';
   }
   h += '<div class="grid">';
