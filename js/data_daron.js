@@ -2,9 +2,13 @@ window.DATAD = {
 subjects: [
   {id:'mathfi', name:'Maths financières', color:'#f59e0b', ready:true},
   {id:'histecco', name:'Histoire de l’économie', color:'#0ea5e9', ready:true},
-  {id:'philo', name:'Philosophie', color:'#8b5cf6', ready:true}
+  {id:'philo', name:'Philosophie', color:'#8b5cf6', ready:true},
+  {id:'sport', name:'Entraînement sportif', color:'#10b981', ready:true}
 ],
 modules: {
+  sport: [
+    {id:'entrainement', title:'S’entraîner malin', desc:'Course à pied, marche, triathlon : zones FC, allures, enchaînements', ic:'S', color:'#10b981'}
+  ],
   mathfi: [
     {id:'interets', title:'Intérêts simples et composés', desc:'Valeur acquise, capitalisation, règle de 72', ic:'%', color:'#f59e0b'},
     {id:'emprunt', title:'Emprunts et crédit', desc:'Mensualités, coût total du crédit, TAEG', ic:'E', color:'#f59e0b'},
@@ -22,6 +26,12 @@ modules: {
   ]
 },
 fiches: {
+  entrainement: [
+    '<h2>Fiche — s’entraîner malin</h2>',
+    '<p><b>Trois principes</b> : progressivité (on n’augmente le volume que pas à pas), spécificité (on s’entraîne comme on court), récupération (le progrès se fait au repos).</p>',
+    '<p><b>Zones d’intensité</b> : endurance fondamentale (EF, conversation possible, FC basse), seuil (effort soutenu mais contrôlé), fractionné (court et intense). En côte, <b>c’est la FC qui pilote l’allure</b>, pas le chronomètre.</p>',
+    '<p><b>Triathlon</b> : natation, vélo, course. La séance clé est le <b>brick</b> (vélo immédiatement suivi de course). Les 2-3 semaines avant la course : <b>affûtage</b>, volume réduit, un peu d’intensité.</p>'
+  ],
   rgpd: [
     '<h2>Fiche — RGPD</h2>',
     '<p><b>Règlement Général sur la Protection des Données</b> (UE 2016/679), en vigueur depuis le <b>25 mai 2018</b>, applicable à toute organisation traitant des données de résidents de l’UE.</p>',
@@ -72,6 +82,16 @@ fiches: {
   ]
 },
 lessons: {
+  entrainement: [
+    '<h2>1. Les règles de l’entraînement</h2>',
+    '<p>Le corps progresse par cycles : <b>charge</b> (la séance), <b>récupération</b> (le corps reconstruit plus fort), <b>adaptation</b>. Trop de charge sans repos = blessure ou fatigue ; pas assez de charge = stagnation. On augmente le volume d’environ <b>10 % par semaine au maximum</b>, et chaque semaine allégée suit une semaine dure.</p>',
+    '<h2>2. Course à pied : courir à la FC, pas au chrono</h2>',
+    '<p>La <b>fréquence cardiaque (FC)</b> mesure l’effort réel. L’endurance fondamentale (EF) se court à FC basse, en pouvant parler : c’est 80 % du volume. Le <b>fractionné</b> et le <b>seuil</b> forment les 20 % restants. En côte, la FC monte vite : on ralentit, voire on <b>marche</b> — le dénivelé peut coûter environ 50 s/km à effort égal. En compétition, l’erreur classique est de partir trop vite : la meilleure stratégie est la <b>progression</b> (negative split).</p>',
+    '<h2>3. La marche, arme secrète</h2>',
+    '<p>La marche rapide développe l’endurance sans choc articulaire : parfaite en récupération, en échauffement, ou en montée quand la FC dérape. En trail, alterner course et marche selon la pente est la méthode des meilleurs.</p>',
+    '<h2>4. Triathlon : trois sports, un enchaînement</h2>',
+    '<p>Natation (eau libre : la <b>brasse</b> permet de relever la tête et de gérer le stress), vélo, course. Le vrai secret est l’<b>enchaînement</b> : le <b>brick</b> (vélo puis course immédiate) apprend aux jambes à courir après le vélo. Semaine type : 2 fractionnés + 1 sortie longue + endurance facile + natation. Avant la course : <b>affûtage</b> (2-3 semaines, volume réduit, intensité conservée).</p>'
+  ],
   interets: [
     '<h2>1. Intérêts simples</h2>',
     '<p>Les intérêts sont toujours calculés sur le capital initial V0 : <b>I = V0 × t × n</b> et <b>V = V0 × (1 + t × n)</b>. Exemple : 1 000 € à 2 % pendant 3 ans : I = 1 000 × 0,02 × 3 = <b>60 €</b>, valeur finale 1 060 €.</p>',
@@ -154,6 +174,23 @@ lessons: {
   ]
 },
 generic: {
+  entrainement: { lists: [
+    {type:'choice', title:'Question de cours', items:[
+      {q:'En endurance fondamentale, l’allure se pilote par :', opts:['la fréquence cardiaque','la vitesse du GPS','la douleur'], a:0, e:'La FC mesure l’effort réel ; le chrono dépend du terrain.'},
+      {q:'En montée, pour rester en endurance :', opts:['on maintient la vitesse','on ralentit et la FC pilote l’effort','on sprinte'], a:1, e:'Le dénivelé coûte jusqu’à ~50 s/km : la FC décide, pas le chrono.'},
+      {q:'La marche rapide en montée est :', opts:['une triche à proscrire','un outil d’endurance parfaitement valable','du dopage'], a:1, e:'Elle limite la FC et l’usure : les traileurs alternent course et marche.'},
+      {q:'Un « brick » en triathlon :', opts:['du vélo immédiatement suivi de course','deux séances de natation','un mur d’escalade'], a:0, e:'Il apprend aux jambes à courir après le vélo.'},
+      {q:'L’affûtage avant une course :', opts:['augmenter le volume','réduire le volume en gardant un peu d’intensité','arrêter totalement'], a:1, e:'2-3 semaines : moins de volume, la fraîcheur remplace la fatigue.'},
+      {q:'En eau libre, la brasse permet :', opts:['de nager plus vite qu’en crawl','de relever la tête pour s’orienter et gérer le stress','de respirer sous l’eau'], a:1, e:'Visibilité et gestion du stress : deux atouts décisifs.'}
+    ]},
+    {type:'fill', title:'Complète', items:[
+      {s:'La fréquence cardiaque se mesure en {} par minute', a:['battements','bpm'], e:'Battements par minute : l’unité de mesure de l’effort.'},
+      {s:'La séance qui enchaîne vélo puis course à pied s’appelle le {}', a:['brick'], e:'Le brick, séance clé du triathlon.'},
+      {s:'Les 2-3 semaines de volume réduit avant une course forment l’{}', a:['affutage','affûtage'], e:'L’affûtage : frais le jour J.'},
+      {s:'Finir une course plus vite qu’on l’a commencée s’appelle un split {}', a:['negatif','négatif'], e:'Le negative split : partir lent, finir fort.'},
+      {s:'Un triathlon enchaîne {} disciplines', a:['trois','3'], e:'Natation, vélo, course à pied.'}
+    ]}
+  ]},
   rgpd: { lists: [
     {type:'choice', title:'Question de cours', items:[
       {q:'Le RGPD est en vigueur depuis :', opts:['25 mai 2018','1er janvier 2000','juillet 2023'], a:0, e:'Règlement UE 2016/679, applicable le 25 mai 2018.'},
@@ -309,6 +346,9 @@ generic: {
   ]}
 },
 daily: { bonus: 2, items: [
+  {q:'En montée, qui décide de l’allure en endurance ?', opts:['la FC','le GPS','le voisin'], a:0, e:'La FC pilote l’effort, le dénivelé fait le reste.', mod:'Entraînement sportif'},
+  {q:'Vélo immédiatement suivi de course :', opts:['un brick','un smoothie','un tri'], a:0, e:'La séance clé du triathlon.', mod:'Entraînement sportif'},
+  {q:'L’affûtage, c’est :', opts:['réduire le volume avant la course','doubler l’entraînement','une boisson'], a:0, e:'Moins de volume, un peu d’intensité, de la fraîcheur.', mod:'Entraînement sportif'},
   {q:'1 000 € à 5 % d’intérêts simples pendant 2 ans rapportent :', opts:['50 €','100 €','105 €'], a:1, e:'1 000 × 0,05 × 2 = 100 €.', mod:'Maths financières'},
   {q:'Le seul taux comparable entre deux offres de crédit :', opts:['le taux nominal','le TAEG','le taux de l’assurance'], a:1, e:'Le TAEG inclut frais et assurance.', mod:'Maths financières'},
   {q:'Prix TTC 120 €, TVA 20 %. Le HT est :', opts:['100 €','96 €','110 €'], a:0, e:'120 / 1,20 = 100 €.', mod:'Maths financières'},
