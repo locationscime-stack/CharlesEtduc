@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-09.10';
+var R5_VERSION = '2026-12-09.11';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -32,6 +32,8 @@ window.loadCustomMods = function(){
     if(!window.DATA.modules.mesrevis) window.DATA.modules.mesrevis = [];
     for(var i=0;i<mods.length;i++){
       var m = mods[i];
+      m.lists = creaNormalize(m.lists || []);
+      if(!m.lists.length) continue;
       window.DATA.modules.mesrevis.push({id:m.id, title:m.title, desc:m.desc, ic:m.ic || '📸', color:'#ec4899'});
       window.DATA.fiches[m.id] = m.fiche;
       window.DATA.lessons[m.id] = m.fiche;
