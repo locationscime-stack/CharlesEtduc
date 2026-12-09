@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-09.7';
+var R5_VERSION = '2026-12-09.8';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -338,7 +338,7 @@ window.analyzeCreatif = function(){
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
     body: JSON.stringify({
-      model: 'pixtral-12b-2409',
+      model: 'mistral-medium-latest',
       messages: [{ role: 'user', content: [
         { type: 'text', text: prompt },
         { type: 'image_url', image_url: window.__creaImg }
