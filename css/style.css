@@ -7,7 +7,7 @@
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
 html{font-size:16px}
 body{margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; padding-bottom:2rem}
-.topbar{position:sticky; top:0; z-index:10; background:linear-gradient(135deg,var(--primary),var(--cyan)); color:#fff; box-shadow:var(--shadow)}
+.topbar{display:flex; align-items:center; flex-wrap:wrap; position:sticky; top:0; z-index:10; background:linear-gradient(135deg,var(--primary),var(--cyan)); color:#fff; box-shadow:var(--shadow)}
 .brand{display:flex; align-items:center; gap:.6rem; padding:.7rem 1rem; text-decoration:none; color:#fff}
 .brand-logo{width:38px; height:38px; border-radius:9px; box-shadow:0 2px 6px rgba(0,0,0,.25);border-radius:50%;background:#111;object-fit:cover}
 .brand-name{font-size:1.3rem; font-weight:800; letter-spacing:.3px}
@@ -74,13 +74,13 @@ details.big{margin:.9rem 0 0; border:1.5px solid #e2e8f0; border-radius:12px; ov
 details.big summary{padding:.8rem 1rem; font-weight:800; background:#f8fafc; cursor:pointer; list-style-position:inside}
 details.big[open] summary{border-bottom:1.5px solid #e2e8f0}
 details.big>div{padding:0 .8rem}
-.prof-chip{margin-left:auto; display:flex; align-items:center; gap:.45rem; background:rgba(255,255,255,.18); border-radius:999px; padding:.25rem .7rem .25rem .25rem; text-decoration:none; color:#fff; font-weight:700; font-size:.85rem}
+.prof-chip{margin-left:auto; flex:none; display:flex; align-items:center; gap:.45rem; background:rgba(255,255,255,.18); border-radius:999px; padding:.25rem .7rem .25rem .25rem; text-decoration:none; color:#fff; font-weight:700; font-size:.85rem}
 .avatar{border-radius:50%; object-fit:cover; border:2px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.2)}
 .av-txt{display:inline-block; background:#e2e8f0; color:var(--primary-dark); text-align:center; font-weight:800}
 .prof-line{display:flex; align-items:center; gap:.7rem; margin:.5rem 0}
 .fb.show{display:block}
 .lvl-switch{display:flex; gap:4px; margin-left:8px; align-items:center}
-.lvl-home{display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-left:4px; border:1px solid #cbd5e1; border-radius:999px; background:transparent; font-size:.9rem; text-decoration:none; line-height:1; flex:none}
+.lvl-home{display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-left:6px; margin-right:10px; border:1px solid #cbd5e1; border-radius:999px; background:transparent; font-size:.9rem; text-decoration:none; line-height:1; flex:none}
 .lvl-switch button{padding:4px 10px; border:1px solid #cbd5e1; border-radius:999px; background:transparent; font-weight:700; font-size:.75rem; cursor:pointer; color:var(--ink)}
 .lvl-switch button.on{background:var(--primary); border-color:var(--primary); color:#fff}
 /* ===== Skin quêtes (style battle pass) ===== */
