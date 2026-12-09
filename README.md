@@ -30,7 +30,8 @@ Maths financières (intérêts simples/composés, règle de 72, emprunts, TAEG, 
 - **Variantes acceptées** : champs à trous tolérants (« 0.01 » = « 0,01 », « esta » = « está », articles anglais optionnels : « turkey » accepté pour « a turkey »).
 - **Auto-refresh** : à chaque ouverture, l'app vérifie en arrière-plan si une nouvelle version est déployée et se recharge automatiquement (un contrôle par session, garde-fou anti-boucle).
 - **Confidentialité (RGPD)** : page « Confidentialité » (lien discret en pied de page), aucune donnée collectée (tout en localStorage de l'appareil), bouton « Tout effacer », code parental haché (empreinte, jamais en clair).
-- **Bouton Accueil** : pastille à gauche du sélecteur de niveaux pour revenir à l'accueil en un tap.
+- **Bouton Accueil** : pastille pour revenir à l'accueil en un tap (barre de navigation basse : Profil — 5e/4e — Accueil).
+- **Easter Egg** : question bonus maths en plein écran (même style que le passage de niveau), points comptés double (+2 Révi points). Déclenchement aléatoire après 60 questions validées, puis de plus en plus rare (50 % à 60 actions, plancher 2 %). Une seule tentative.
 - **Tâches planifiées** : pool quotidien vérifié chaque matin à 7h (Europe/Paris) ; 2-4 exercices ajoutés chaque lundi à 7h.
 
 ## Utilisation
@@ -107,6 +108,11 @@ Sur le téléphone connecté au même réseau wifi, ouvrir l'adresse wifi affich
 - Système XP style Pokémon : courbe cubique, 12 niveaux, 10 rangs, barre d'XP, écran de level-up ; médailles alignées sur les seuils XP.
 - Module RGPD (Mode Daron) : fiche, 6 QCM, 5 champs à trous.
 - Page Confidentialité, réinitialisation des données, PIN haché, auto-refresh sur déploiement, bouton Accueil.
+
+### v3.3 — Easter Egg et barre de navigation basse
+- Barre de navigation fixe en bas d'écran : Profil — 5e/4e — Accueil.
+- Exercice 3 « Direct ou indirect ? » (variantes de réponse acceptées), clés/clefs équivalents, questions figées sur tous les types d'exercices.
+- Easter Egg : question bonus maths doublement payée, aléatoire après 60 actions puis de plus en plus rare.
 
 ## Ajouter un module
 

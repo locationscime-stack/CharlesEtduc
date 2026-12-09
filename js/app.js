@@ -181,8 +181,8 @@ function actionsKey(){ return 'revi5-actions-' + (getActiveId() || 'invite'); }
 window.bumpAction = function(){
   var n = 0;
   try { n = parseInt(localStorage.getItem(actionsKey()) || '0', 10) + 1; localStorage.setItem(actionsKey(), String(n)); } catch(e){ return; }
-  if (eggOpen || n < 120) return;
-  var p = Math.max(0.02, 0.5 * Math.pow(120 / n, 1.2));
+  if (eggOpen || n < 60) return;
+  var p = Math.max(0.02, 0.5 * Math.pow(60 / n, 1.2));
   if (Math.random() < p) window.showEgg();
 };
 window.showEgg = function(){
