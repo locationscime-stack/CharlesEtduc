@@ -1,4 +1,4 @@
-# Révi5 — Révisions 5e, 4e et Mode Daron
+# Révi5 — Révisions 6e, 5e, 4e, 3e et Mode Daron
 
 Application web de révision **100 % statique** (HTML/CSS/JS vanilla, zéro dépendance), utilisable sur téléphone, déployée sur GitHub Pages :
 
@@ -6,13 +6,19 @@ Application web de révision **100 % statique** (HTML/CSS/JS vanilla, zéro dép
 
 ## Niveaux
 
-L'application contient trois programmes, sélectionnables depuis la barre supérieure :
+L'application contient cinq programmes, sélectionnables sous le logo (le sélecteur mémorise le choix) :
+
+### Niveau 6e
+Français (sujet et verbe, types de phrases), maths (nombres décimaux, fractions), anglais (to be, présent simple), SVT (le vivant, chaînes alimentaires), histoire-géo (Grèce et Rome antiques). Un module par matière (fiche + cours + QCM + champs à trous).
 
 ### Niveau 5e
 Maths (triangles, unités, angles), français (discours direct/indirect, passé simple/imparfait), anglais (Thanksgiving), espagnol (couleurs, présent), SVT (volcans, séismes, tectonique des plaques).
 
 ### Niveau 4e
 Maths (théorème de Pythagore, puissances, fractions), français (propositions subordonnées, figures de style), anglais (London, comparatifs/superlatifs), espagnol (familia, ciudad), SVT (système digestif), histoire-géo (Révolution française).
+
+### Niveau 3e
+Français (argumentation, connecteurs logiques), maths (Thalès, trigonométrie), anglais (past simple vs present perfect), SVT (génétique, immunité), histoire-géo (les deux guerres mondiales). Un module par matière (fiche + cours + QCM + champs à trous).
 
 ### Mode Daron (masqué)
 Maths financières (intérêts simples/composés, règle de 72, emprunts, TAEG, budget, TVA, inflation), histoire de l'économie (révolutions industrielles, crises de 1929 à 2008, histoire de la monnaie, RGPD et données perso), philosophie (Socrate, Platon, Aristote, stoïciens, Kant, Spinoza, Sartre). Le bouton n'apparaît que si le mode est actif.
@@ -30,7 +36,8 @@ Maths financières (intérêts simples/composés, règle de 72, emprunts, TAEG, 
 - **Variantes acceptées** : champs à trous tolérants (« 0.01 » = « 0,01 », « esta » = « está », articles anglais optionnels : « turkey » accepté pour « a turkey »).
 - **Auto-refresh** : à chaque ouverture, l'app vérifie en arrière-plan si une nouvelle version est déployée et se recharge automatiquement (un contrôle par session, garde-fou anti-boucle).
 - **Confidentialité (RGPD)** : page « Confidentialité » (lien discret en pied de page), aucune donnée collectée (tout en localStorage de l'appareil), bouton « Tout effacer », code parental haché (empreinte, jamais en clair).
-- **Bouton Accueil** : pastille pour revenir à l'accueil en un tap (barre de navigation basse : Profil — 5e/4e — Accueil).
+- **Barre de navigation basse** : Profil — Certificat 🎓 — Accueil ; sélecteur de niveaux (6e/5e/4e/3e) sous le logo.
+- **Certificat d'Études** : diplôme de l'Académie Révi5 affichant le nom du profil, la date, les Révi points, le rang et niveau atteints, le temps de jeu gagné et le nombre d'Easter Eggs trouvés.
 - **Easter Egg** : question bonus maths en plein écran (même style que le passage de niveau), points comptés double (+2 Révi points). Déclenchement aléatoire après 60 questions validées, puis de plus en plus rare (50 % à 60 actions, plancher 2 %). Une seule tentative.
 - **Suivi par module** : chaque module affiche une pastille « x/y » sur la page matière — grise (rien fait), violette (entamé), verte « tout est fait ! » (complet).
 - **Réponses tolérantes** : la normalisation ignore les différences d'article (le/la/l'/un...), la casse, la ponctuation et les accents ; « clés » = « clefs », « cm » = « centimètres ».
@@ -62,6 +69,8 @@ Sur le téléphone connecté au même réseau wifi, ouvrir l'adresse wifi affich
 - `css/style.css` : style mobile-first + skin battle pass + fond d'écran
 - `js/data.js` : contenus niveau 5e
 - `js/data4.js` : contenus niveau 4e
+- `js/data6.js` : contenus niveau 6e
+- `js/data3.js` : contenus niveau 3e
 - `js/data_daron.js` : contenus Mode Daron
 - `js/app.js` : logique, profils, points, exercices
 - `logo.svg` : logo éclair · `logo-robot.svg` : logo robot (barre supérieure et favicon)
@@ -119,6 +128,11 @@ Sur le téléphone connecté au même réseau wifi, ouvrir l'adresse wifi affich
 ### v3.4 — Corrections Volcans et suivi par module
 - « le foyer » et « cm » acceptés (articles ignorés, variantes d'unité ajoutées).
 - Pastille de progression x/y sur chaque module des pages matières.
+
+### v3.5 — Niveaux 6e et 3e, Certificat d'Études
+- Deux nouveaux niveaux complets (5 matières chacun), sélecteur remonté sous le logo.
+- Certificat d'Études de l'Académie Révi5 : points, rang, temps de jeu, Easter Eggs, nom du profil.
+- Barre basse compacte (Profil — Certificat — Accueil), photo du diplôme retirée.
 
 ## Ajouter un module
 
