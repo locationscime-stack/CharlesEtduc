@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-09.2';
+var R5_VERSION = '2026-12-09.3';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -227,24 +227,11 @@ function countEggs(){
   for(var k in s){ if(k.indexOf('egg.') === 0) n += 1; }
   return n;
 }
-function photoKey(){ return 'revi5-photo-' + (getActiveId() || 'invite'); }
-window.certPhoto = function(input){
-  var f = input.files && input.files[0];
-  if(!f) return;
-  var rd = new FileReader();
-  rd.onload = function(){
-    try { localStorage.setItem(photoKey(), String(rd.result)); } catch(e){ alert('Photo trop lourde pour être enregistrée.'); }
-    renderCertificate();
-  };
-  rd.readAsDataURL(f);
-};
 function renderCertificate(){
   var p = getActiveProfile();
   var g = noteGlobale();
   var L = levelInfo(g.pts);
   var eg = countEggs();
-  var photo = null;
-  try { photo = localStorage.getItem(photoKey()); } catch(e){}
   var name = p ? p.name : 'Invité';
   var h = '<a class="back" href="#/">← Accueil</a><h1>Certificat d’Études</h1>' +
     '<section class="cert">' +
@@ -252,8 +239,6 @@ function renderCertificate(){
       '<p class="cert-deco">✦ ✦ ✦</p>' +
       '<h2 class="cert-name">' + esc(name) + '</h2>' +
       '<p class="cert-sub">a suivi avec succès le programme de révisions de l’Académie, et il est honoré de ce certificat.</p>' +
-      (photo ? '<img class="cert-photo" src="' + photo + '" alt="Photo du lauréat">' : '<div class="cert-photo cert-empty">📷</div>') +
-      '<label class="btn sec cert-btn">Prendre une photo<input type="file" accept="image/*" capture="environment" style="display:none" onchange="certPhoto(this)"></label>' +
       '<div class="cert-stats">' +
         '<div class="cstat"><b>' + g.pts + '</b><span>Révi points</span></div>' +
         '<div class="cstat"><b>' + L.rank.e + ' ' + L.rank.t + '</b><span>Niveau ' + L.level + '</span></div>' +

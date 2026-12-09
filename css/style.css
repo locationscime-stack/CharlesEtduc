@@ -80,7 +80,9 @@ details.big>div{padding:0 .8rem}
 .prof-line{display:flex; align-items:center; gap:.7rem; margin:.5rem 0}
 .fb.show{display:block}
 .lvl-switch{display:flex; gap:4px; margin-left:8px; align-items:center}
-.lvl-home{display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; margin-right:2px; border:1px solid #cbd5e1; border-radius:999px; background:transparent; font-size:.9rem; text-decoration:none; line-height:1; flex:none}
+.top-lvl{justify-content:center; margin:0; padding:.5rem .8rem; background:rgba(255,255,255,.12); flex-wrap:wrap}
+.top-lvl button{padding:6px 14px; font-size:.8rem}
+.lvl-home{display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; margin-right:2px; border:1px solid #cbd5e1; border-radius:999px; background:transparent; font-size:.9rem; text-decoration:none; line-height:1; flex:none}
 .lvl-switch button{padding:4px 10px; border:1px solid #cbd5e1; border-radius:999px; background:transparent; font-weight:700; font-size:.75rem; cursor:pointer; color:var(--ink)}
 .lvl-switch button.on{background:var(--primary); border-color:var(--primary); color:#fff}
 /* ===== Skin quêtes (style battle pass) ===== */
@@ -145,12 +147,10 @@ body.daron .card,body.daron .exo,body.daron .lesson,body.daron .mod,body.daron .
 @keyframes lvlbounce{from{transform:translateY(0)}to{transform:translateY(-14px) scale(1.06)}}
 
 /* ===== Barre de navigation basse ===== */
-.bottombar{position:fixed; left:0; right:0; bottom:0; z-index:20; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:14px 18px; background:linear-gradient(135deg,var(--primary),var(--cyan)); box-shadow:0 -4px 14px rgba(15,23,42,.18)}
-.bottombar .prof-chip{margin-left:0; background:rgba(255,255,255,.18); padding:.35rem .8rem .35rem .35rem}
-.bottombar .lvl-switch{margin-left:0}
-.bottombar .lvl-switch button{padding:8px 16px; font-size:.85rem}
+.bottombar{position:fixed; left:0; right:0; bottom:0; z-index:20; display:flex; align-items:center; justify-content:space-around; gap:6px; padding:8px 10px; background:linear-gradient(135deg,var(--primary),var(--cyan)); box-shadow:0 -4px 14px rgba(15,23,42,.18)}
+.bottombar .prof-chip{margin-left:0; background:rgba(255,255,255,.18); padding:.3rem .7rem .3rem .3rem; font-size:.78rem; max-width:38vw; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; flex:none}
 .bottombar .lvl-home{border-color:rgba(255,255,255,.6); font-size:1.2rem; background:rgba(255,255,255,.14)}
-body{padding-bottom:84px}
+body{padding-bottom:64px}
 
 /* easter egg */
 .lvlup.egg{cursor:default}
@@ -173,12 +173,9 @@ body{padding-bottom:84px}
 .cert-deco{color:#b45309; letter-spacing:.5rem; margin:.4rem 0}
 .cert-name{font-size:1.6rem; color:#92400e; margin:.2rem 0}
 .cert-sub{color:#78350f; font-style:italic; margin:.3rem 0 .8rem}
-.cert-photo{width:110px; height:110px; object-fit:cover; border-radius:50%; border:4px solid #b45309; margin:0 auto .6rem; display:block}
-.cert-photo.cert-empty{display:flex; align-items:center; justify-content:center; font-size:2rem; background:#fde68a}
-.cert-btn{display:inline-block; cursor:pointer; font-size:.8rem}
 .cert-stats{display:flex; flex-wrap:wrap; gap:.5rem; justify-content:center; margin:.8rem 0}
 .cstat{background:rgba(180,83,9,.1); border:1px solid rgba(180,83,9,.35); border-radius:12px; padding:.5rem .8rem; min-width:100px}
 .cstat b{display:block; font-size:1.05rem; color:#92400e}
 .cstat span{font-size:.7rem; color:#78350f}
 .cert-sign{margin-top:.8rem; color:#92400e; font-weight:700}
-.lvl-cert{display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border:1px solid rgba(255,255,255,.6); border-radius:999px; font-size:1.2rem; text-decoration:none; background:rgba(255,255,255,.14)}
+.lvl-cert{display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border:1px solid rgba(255,255,255,.6); border-radius:999px; font-size:1.2rem; text-decoration:none; background:rgba(255,255,255,.14)}
