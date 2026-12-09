@@ -20,6 +20,7 @@ function app(){ return $('app'); }
 function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function norm(s){
   return (s||'').toLowerCase()
+    .replace(/clés\b/g, 'clefs')
     .replace(/[\u2019\u2018]/g, "'")
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/[\u00AB\u00BB\u201C\u201D\"'?!.,;:\u2013\u2014-]/g, ' ')
