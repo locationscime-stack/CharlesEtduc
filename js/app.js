@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-09.29';
+var R5_VERSION = '2026-12-09.30';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -251,7 +251,7 @@ window.bumpAction = function(){
   try { n = parseInt(localStorage.getItem(actionsKey()) || '0', 10) + 1; localStorage.setItem(actionsKey(), String(n)); } catch(e){ return; }
   if (eggOpen || n < 60) return;
   var p = Math.max(0.02, 0.5 * Math.pow(60 / n, 1.2));
-  if (Math.random() < p) { if (eggFrWindow() && eggFrLeft() > 0) window.showEggFr(); else window.showEgg(); }
+  if (Math.random() < p) window.openEgg();
 };
 window.showEgg = function(){
   var pool = window.DATA.eggs || [];
@@ -298,6 +298,11 @@ function eggFrLeft(){
   var pool = window.DATA.eggsFr || [];
   return Math.max(0, pool.length - n);
 }
+window.openEgg = function(){
+  if (eggOpen) return;
+  if (eggFrWindow() && eggFrLeft() > 0) window.showEggFr();
+  else window.showEgg();
+};
 window.showEggFr = function(){
   var pool = window.DATA.eggsFr || [];
   if (!pool.length) return;
@@ -828,6 +833,8 @@ function home(){
     }
     return det.length ? 'Révi points par matière — ' + det.join(' · ') : 'Des points à gagner dans toutes les matières';
   })() + '</p></section>';
+  var egFr = eggFrWindow() && eggFrLeft() > 0;
+  h += '<section class="exo" style="padding:.55rem .9rem"><p style="margin:0; font-size:.85rem"><span style="font-size:1.15rem">🐣</span> <b>Easter Egg</b> — ' + (egFr ? '5 questions de français très difficiles, points comptés double ! <a href="#/" onclick="openEgg(); return false" style="font-weight:700">Y accéder 🎯</a>' : 'question bonus surprise, points comptés double. Série française (5 questions) de 7h00 à 19h30. <a href="#/" onclick="openEgg(); return false" style="font-weight:700">Tenter l\'Easter Egg 🎯</a>') + '</p></section>';
   if(window.DATA.daily){
     var dIt = window.DATA.daily.items[window.dailyIndex()];
     var dLog0 = window.adventDone();
