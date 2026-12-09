@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-09.8';
+var R5_VERSION = '2026-12-09.9';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -21,6 +21,7 @@ else if(_lvl0 === 'daron' && window.DATAD){ window.DATA5 = window.DATA; window.D
 function creaModsKey(){ return 'revi5-custom-mods-v1-' + (getActiveId() || 'invite'); }
 window.loadCustomMods = function(){
   try {
+    if(!getActiveProfile()) return;
     var raw = localStorage.getItem(creaModsKey());
     if(!raw) return;
     var mods = JSON.parse(raw);
@@ -1181,7 +1182,10 @@ function route(){
   refreshChip();
   if(parts[0] === 'confidentialite'){ renderPrivacy(); return; }
   if(parts[0] === 'certificat'){ renderCertificate(); return; }
-  if(parts[0] === 'creatif'){ renderCreatif(); return; }
+  if(parts[0] === 'creatif'){
+    if(!getActiveProfile()){ home(); return; }
+    renderCreatif(); return;
+  }
   if(parts[0] === 'profil'){ renderProfiles(); return; }
   if(!getActiveId()){
     if(parts[0] === 'invite'){ setActive('invite'); }
@@ -1211,6 +1215,8 @@ try {
   if(_sub){ _sub.textContent = (_lvl === '4') ? 'Révisions 4e' : (_lvl === '6') ? 'Révisions 6e' : (_lvl === '3') ? 'Révisions 3e' : (_lvl === 'daron' ? 'Mode Daron' : 'Révisions 5e'); }
   document.title = (_lvl === 'daron') ? 'Révi5 — Mode Daron' : 'Saison 1 — Révi5';
   document.body.className = (document.body.className || '').replace(' daron', '') + (_lvl === 'daron' ? ' daron' : '');
+  var _creaBtn = document.getElementById('bar-crea');
+  if(_creaBtn && !getActiveProfile()){ _creaBtn.classList.add('crea-guest'); }
   if(_lvl !== 'daron'){
     var _brand = document.querySelector('.brand');
     if(_brand){
