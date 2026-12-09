@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-09.1';
+var R5_VERSION = '2026-12-09.2';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -8,12 +8,14 @@ var MAXES = { 'fr.discours.ddi':10, 'fr.discours.idd':6, 'fr.discours.type':6, '
 var LEVEL_KEY = 'revi5-level-v1';
 window.getLevel = function(){ try { return localStorage.getItem(LEVEL_KEY) || '5'; } catch(e){ return '5'; } };
 window.setLevel = function(l){
-  l = (l === '4' || l === 'daron') ? l : '5';
+  l = (l === '6' || l === '4' || l === '3' || l === 'daron') ? l : '5';
   try { localStorage.setItem(LEVEL_KEY, l); } catch(e){}
   location.hash = '#/'; location.reload();
 };
 var _lvl0 = window.getLevel();
 if(_lvl0 === '4' && window.DATA4){ window.DATA5 = window.DATA; window.DATA = window.DATA4; }
+else if(_lvl0 === '6' && window.DATA6){ window.DATA5 = window.DATA; window.DATA = window.DATA6; }
+else if(_lvl0 === '3' && window.DATA3){ window.DATA5 = window.DATA; window.DATA = window.DATA3; }
 else if(_lvl0 === 'daron' && window.DATAD){ window.DATA5 = window.DATA; window.DATA = window.DATAD; }
 function $(id){ return document.getElementById(id); }
 function app(){ return $('app'); }
@@ -219,6 +221,49 @@ window.eggPick = function(i, o){
     setTimeout(function(){ if (ov.parentNode) ov.parentNode.removeChild(ov); eggOpen = false; }, 2500);
   } else { eggOpen = false; }
 };
+/* ---------- certificat d'etudes ---------- */
+function countEggs(){
+  var s = loadScore(), n = 0;
+  for(var k in s){ if(k.indexOf('egg.') === 0) n += 1; }
+  return n;
+}
+function photoKey(){ return 'revi5-photo-' + (getActiveId() || 'invite'); }
+window.certPhoto = function(input){
+  var f = input.files && input.files[0];
+  if(!f) return;
+  var rd = new FileReader();
+  rd.onload = function(){
+    try { localStorage.setItem(photoKey(), String(rd.result)); } catch(e){ alert('Photo trop lourde pour être enregistrée.'); }
+    renderCertificate();
+  };
+  rd.readAsDataURL(f);
+};
+function renderCertificate(){
+  var p = getActiveProfile();
+  var g = noteGlobale();
+  var L = levelInfo(g.pts);
+  var eg = countEggs();
+  var photo = null;
+  try { photo = localStorage.getItem(photoKey()); } catch(e){}
+  var name = p ? p.name : 'Invité';
+  var h = '<a class="back" href="#/">← Accueil</a><h1>Certificat d’Études</h1>' +
+    '<section class="cert">' +
+      '<div class="cert-head"><span class="cert-seal">🎓</span><div><b>ACADÉMIE RÉVI5</b><br><span class="s">Certificat de réussite — ' + frenchDate(todayStr()) + '</span></div></div>' +
+      '<p class="cert-deco">✦ ✦ ✦</p>' +
+      '<h2 class="cert-name">' + esc(name) + '</h2>' +
+      '<p class="cert-sub">a suivi avec succès le programme de révisions de l’Académie, et il est honoré de ce certificat.</p>' +
+      (photo ? '<img class="cert-photo" src="' + photo + '" alt="Photo du lauréat">' : '<div class="cert-photo cert-empty">📷</div>') +
+      '<label class="btn sec cert-btn">Prendre une photo<input type="file" accept="image/*" capture="environment" style="display:none" onchange="certPhoto(this)"></label>' +
+      '<div class="cert-stats">' +
+        '<div class="cstat"><b>' + g.pts + '</b><span>Révi points</span></div>' +
+        '<div class="cstat"><b>' + L.rank.e + ' ' + L.rank.t + '</b><span>Niveau ' + L.level + '</span></div>' +
+        '<div class="cstat"><b>' + g.minutes + ' min</b><span>Temps de jeu gagné</span></div>' +
+        '<div class="cstat"><b>' + eg + ' 🥚</b><span>Easter Eggs trouvés</span></div>' +
+      '</div>' +
+      '<p class="cert-sign">Signature de l’Académie — <i>Révi5</i></p>' +
+    '</section>';
+  document.getElementById('app').innerHTML = h;
+}
 /* ---------- confidentialite ---------- */
 function renderPrivacy(){
   var h = '<a class="back" href="#/">← Accueil</a><h1>Confidentialité</h1>' +
@@ -1024,6 +1069,7 @@ function route(){
   var parts = h.split('/');
   refreshChip();
   if(parts[0] === 'confidentialite'){ renderPrivacy(); return; }
+  if(parts[0] === 'certificat'){ renderCertificate(); return; }
   if(parts[0] === 'profil'){ renderProfiles(); return; }
   if(!getActiveId()){
     if(parts[0] === 'invite'){ setActive('invite'); }
@@ -1050,7 +1096,7 @@ try {
     }
   }
   var _sub = document.querySelector('.brand-sub');
-  if(_sub){ _sub.textContent = (_lvl === '4') ? 'Révisions 4e' : (_lvl === 'daron' ? 'Mode Daron' : 'Révisions 5e'); }
+  if(_sub){ _sub.textContent = (_lvl === '4') ? 'Révisions 4e' : (_lvl === '6') ? 'Révisions 6e' : (_lvl === '3') ? 'Révisions 3e' : (_lvl === 'daron' ? 'Mode Daron' : 'Révisions 5e'); }
   document.title = (_lvl === 'daron') ? 'Révi5 — Mode Daron' : 'Saison 1 — Révi5';
   document.body.className = (document.body.className || '').replace(' daron', '') + (_lvl === 'daron' ? ' daron' : '');
   if(_lvl !== 'daron'){

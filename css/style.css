@@ -165,3 +165,20 @@ body{padding-bottom:84px}
 .mod-prog{margin-left:auto; flex:none; font-size:.72rem; font-weight:800; border-radius:999px; padding:.25rem .6rem; background:#e2e8f0; color:#475569; white-space:nowrap}
 .mod-prog.half{background:rgba(124,58,237,.15); color:#6d28d9}
 .mod-prog.done{background:rgba(22,163,74,.18); color:#15803d}
+
+/* ===== certificat d'etudes ===== */
+.cert{background:#fffdf5; border:6px double #b45309; border-radius:16px; padding:1.2rem 1.1rem; text-align:center; margin:.7rem 0; background:linear-gradient(160deg,#fffdf5,#fef3c7)}
+.cert-head{display:flex; align-items:center; gap:.7rem; justify-content:center; text-align:left}
+.cert-seal{font-size:2.2rem}
+.cert-deco{color:#b45309; letter-spacing:.5rem; margin:.4rem 0}
+.cert-name{font-size:1.6rem; color:#92400e; margin:.2rem 0}
+.cert-sub{color:#78350f; font-style:italic; margin:.3rem 0 .8rem}
+.cert-photo{width:110px; height:110px; object-fit:cover; border-radius:50%; border:4px solid #b45309; margin:0 auto .6rem; display:block}
+.cert-photo.cert-empty{display:flex; align-items:center; justify-content:center; font-size:2rem; background:#fde68a}
+.cert-btn{display:inline-block; cursor:pointer; font-size:.8rem}
+.cert-stats{display:flex; flex-wrap:wrap; gap:.5rem; justify-content:center; margin:.8rem 0}
+.cstat{background:rgba(180,83,9,.1); border:1px solid rgba(180,83,9,.35); border-radius:12px; padding:.5rem .8rem; min-width:100px}
+.cstat b{display:block; font-size:1.05rem; color:#92400e}
+.cstat span{font-size:.7rem; color:#78350f}
+.cert-sign{margin-top:.8rem; color:#92400e; font-weight:700}
+.lvl-cert{display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border:1px solid rgba(255,255,255,.6); border-radius:999px; font-size:1.2rem; text-decoration:none; background:rgba(255,255,255,.14)}
