@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-10.36';
+var R5_VERSION = '2026-12-10.37';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -599,6 +599,7 @@ function renderProfiles(){
   } else if(getActiveId() === 'invite'){
     h += '<section class="exo"><p>Mode invité actif. <a href="#" onclick="logoutProfile();return false">Créer un profil</a></p></section>';
   }
+  h += '<p style="text-align:center; margin:.8rem 0 .6rem"><button class="btn" onclick="inviteMode()" style="width:100%">Continuer sans profil (mode invité)</button></p>';
   h += '<section class="exo"><h2>Créer un profil</h2>' +
     '<div class="prof-line" style="align-items:flex-start"><div id="pf-preview">' +
     '<span class="avatar av-txt" style="width:56px;height:56px;line-height:56px;font-size:24px">?</span></div>' +
@@ -610,7 +611,6 @@ function renderProfiles(){
     '<p><button class="btn" onclick="createProfile()">Je suis un humain — créer le profil</button></p>' +
     '<p id="pf-msg" class="fb"></p>' +
     '</div></div></section>';
-  h += '<p style="text-align:center; margin:.8rem 0 0"><a href="#" onclick="inviteMode();return false">Continuer sans profil (mode invité)</a></p>';
   app().innerHTML = h;
   window.newCaptcha();
 }

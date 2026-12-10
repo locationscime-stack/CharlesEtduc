@@ -154,6 +154,9 @@ Sur le téléphone connecté au même réseau wifi, ouvrir l'adresse wifi affich
 - Correction du bug « seul le cours s'affiche » : les exercices générés par l'IA sont convertis au format interne (champs `s`/`q`, réponses en tableau, index numériques, accolades vides `{}` acceptées) à la création ET au chargement — QCM et champs à trous s'affichent, se valident et rapportent des points, y compris pour les modules déjà créés avant le correctif.
 - Items invalides filtrés, modèle vision `mistral-medium-latest` vérifié par test réel, clé API validée en direct à l'enregistrement, accès limité aux profils connectés.
 
+### v3.20 — Bouton invité plus visible
+- Sur l’écran de création de profil, « Continuer sans profil (mode invité) » devient un bouton au même format que « créer le profil », placé au-dessus de la section Créer un profil (l’ancien lien discret en bas est supprimé).
+
 ### v3.19 — Easter Egg : pool réduit à 2 questions
 - Le pool de questions bonus maths passe de 10 à 2 ; l’Easter Egg se termine donc après 2 questions jouées par profil.
 
