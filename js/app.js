@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-10.42';
+var R5_VERSION = '2026-12-10.43';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -352,7 +352,7 @@ function renderCertificate(){
   var L = levelInfo(g.pts);
   var eg = countEggs();
   var name = p ? p.name : 'Invité';
-  var h = '<a class="back" href="#/">← Accueil</a><h1>Certificat d’Études</h1>' +
+  var h = '<h1>Certificat d’Études</h1>' +
     '<section class="cert">' +
       '<div class="cert-head"><span class="cert-seal">🎓</span><div><b>ACADÉMIE RÉVI5</b><br><span class="s">Certificat de réussite — ' + frenchDate(todayStr()) + '</span></div></div>' +
       '<p class="cert-deco">✦ ✦ ✦</p>' +
@@ -538,7 +538,7 @@ function renderCreatif(){
   var key = null;
   try { key = localStorage.getItem('revi5-api-key'); } catch(e){}
   var mods = creativData();
-  var h = '<a class="back" href="#/">← Accueil</a><h1>📸 Révi Créatif</h1>' +
+  var h = '<h1>📸 Révi Créatif</h1>' +
     '<section class="exo"><h2>Photographie ton cours</h2>' +
     '<p class="s">Prends en photo une page de cours ou d’exercice : une fiche de révision et des exercices sur mesure sont créés automatiquement, dans la matière « Mes Révis ».</p>' +
     (key
@@ -561,7 +561,7 @@ function renderCreatif(){
 }
 /* ---------- confidentialite ---------- */
 function renderPrivacy(){
-  var h = '<a class="back" href="#/">← Accueil</a><h1>Confidentialité</h1>' +
+  var h = '<h1>Confidentialité</h1>' +
     '<section class="exo"><h2>Ce que Révi5 collecte</h2>' +
     '<p><b>Rien.</b> Révi5 ne possède ni serveur ni base de données : le prénom du profil, l’avatar, les scores, les Révi points et le calendrier de l’Avent sont stockés uniquement dans le stockage local de <b>ton propre appareil</b> (localStorage du navigateur).</p>' +
     '<p>Aucun cookie, aucun traceur, aucune statistique, aucune donnée envoyée à un tiers.</p></section>' +
@@ -894,7 +894,7 @@ function mqItems(){
 }
 function renderMonQuizz(){
   var items = mqItems();
-  var h = '<a class="back" href="#/">← Accueil</a><h1 class="banner">Mon quizz du jour</h1>';
+  var h = '<h1 class="banner">Mon quizz du jour</h1>';
   if(!items.length){
     h += '<section class="exo"><p>Il faut un profil avec des matières choisies pour avoir un quizz personnalisé. Va sur <a href="#/profil">Connexion</a> !</p></section>';
     app().innerHTML = h; return;
@@ -991,7 +991,7 @@ function subject(id){
   var S = window.DATA.subjects, subj = null;
   for(var i=0;i<S.length;i++){ if(S[i].id===id) subj=S[i]; }
   if(!subj){ home(); return; }
-  var h = '<a class="back" href="#/">← Accueil</a><h1 class="banner" style="--bc:' + subj.color + '">' + subj.name.toUpperCase() + '</h1>';
+  var h = '<h1 class="banner" style="--bc:' + subj.color + '">' + subj.name.toUpperCase() + '</h1>';
   if(subj.ready && window.DATA.modules[id]){
     var M = window.DATA.modules[id];
     for(var j=0;j<M.length;j++){
