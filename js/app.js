@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-10.46';
+var R5_VERSION = '2026-12-10.47';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -364,7 +364,7 @@ function renderCertificate(){
         '<div class="cstat"><b>' + eg + ' 🥚</b><span>Easter Eggs trouvés</span></div>' +
       '</div>' +
       '<div class="cert-actions" style="text-align:center; margin:.8rem 0"><button class="btn" onclick="useMyTime()">🎮 Utiliser mon temps (' + minutesLeft() + ' min)</button></div>' +
-      '<p class="cert-sign">Signature de l’Académie — <i>Révi5</i></p>' +
+      '<p class="cert-sign">Signature de l’Académie — <i>Révi</i></p>' +
     '</section>';
   document.getElementById('app').innerHTML = h;
 }
@@ -565,8 +565,8 @@ function renderCreatif(){
 /* ---------- confidentialite ---------- */
 function renderPrivacy(){
   var h = '<h1>Confidentialité</h1>' +
-    '<section class="exo"><h2>Ce que Révi5 collecte</h2>' +
-    '<p><b>Rien.</b> Révi5 ne possède ni serveur ni base de données : le prénom du profil, l’avatar, les scores, les Révi points et le calendrier de l’Avent sont stockés uniquement dans le stockage local de <b>ton propre appareil</b> (localStorage du navigateur).</p>' +
+    '<section class="exo"><h2>Ce que Révi collecte</h2>' +
+    '<p><b>Rien.</b> Révi ne possède ni serveur ni base de données : le prénom du profil, l’avatar, les scores, les Révi points et le calendrier de l’Avent sont stockés uniquement dans le stockage local de <b>ton propre appareil</b> (localStorage du navigateur).</p>' +
     '<p>Aucun cookie, aucun traceur, aucune statistique, aucune donnée envoyée à un tiers.</p></section>' +
     '<section class="exo"><h2>Qui peut voir mes données ?</h2>' +
     '<p>Seul cet appareil. Désinstaller le navigateur, vider les données de navigation ou utiliser la réinitialisation ci-dessous supprime tout, définitivement.</p>' +
@@ -577,7 +577,7 @@ function renderPrivacy(){
   document.getElementById('app').innerHTML = h;
 }
 window.wipeData = function(){
-  if(!confirm('Effacer toutes tes données Révi5 sur cet appareil ? Action irréversible.')) return;
+  if(!confirm('Effacer toutes tes données Révi sur cet appareil ? Action irréversible.')) return;
   try {
     var kill = [];
     for(var i=0;i<localStorage.length;i++){ var k = localStorage.key(i); if(k.indexOf('revi5-') === 0) kill.push(k); }
@@ -697,7 +697,7 @@ function renderOnboarding(){
       '<div class="row" style="margin-top:.6rem"><button class="btn sec" onclick="obBack()">Retour</button><button class="btn" onclick="obNext()" style="flex:1">Continuer</button></div></section>';
   } else {
     h += '<section class="exo"><h2>Tu veux progresser dans quoi ?</h2>' +
-      '<p class="s">Choisis les matières où tu veux t’améliorer. Révi5 te proposera plus d’exercices dessus et suivra tes progrès.</p>';
+      '<p class="s">Choisis les matières où tu veux t’améliorer. Révi te proposera plus d’exercices dessus et suivra tes progrès.</p>';
     for(var w=0;w<2;w++){
       h += '<p><label class="s" style="font-weight:700; display:block; margin:.5rem 0 .25rem">À travailler n°' + (w+1) + '</label>' +
         '<select id="ob-weak' + w + '" style="width:100%">' + obSubjectOptions(OB.weak[w]) + '</select></p>';
@@ -859,7 +859,7 @@ function renderMesRevis(){
   var h = '<h1 class="banner" style="--bc:#ec4899">MES RÉVIS 📸</h1>';
   var mods = window.DATA.modules.mesrevis || [];
   if(!mods.length){
-    h += '<section class="exo"><p>Aucune révi créée pour l’instant. Prends une page de cours en photo depuis <a href="#/creatif">Révi Créatif</a> : Révi5 génère la fiche et les exercices automatiquement.</p></section>';
+    h += '<section class="exo"><p>Aucune révi créée pour l’instant. Prends une page de cours en photo depuis <a href="#/creatif">Révi Créatif</a> : Révi génère la fiche et les exercices automatiquement.</p></section>';
   } else {
     for(var i=0;i<mods.length;i++){
       var m = mods[i];
@@ -948,9 +948,9 @@ function home(){
   var g = noteGlobale();
   var pct = Math.round(g.pts / g.total * 100);
   var p = getActiveProfile();
-  var h = '<section class="hero"><span class="hero-tag">SAISON 1 — NOUVELLES QUÊTES</span><h1>Bienvenue sur Révi5</h1>' +
+  var h = '<section class="hero"><span class="hero-tag">SAISON 1 — NOUVELLES QUÊTES</span><h1>Bienvenue sur Révi</h1>' +
     '<p>' + (p ? 'Profil : <b>' + esc(p.name) + '</b> (code ' + esc(p.code) + ') — ' : '') +
-    'chaque bonne réponse rapporte 1 Révi point, et 1 Révi point = 1 minute de jeu gagnée (120 min max).</p></section>';
+    'Viens tester tes connaissances ! Chaque bonne réponse te rapporte 1 Révi point, et 1 Révi point = 1 minute de temps jeu gagné.</p></section>';
   var _pq = getActiveProfile();
   if(_pq && (((_pq.fav || []).filter(Boolean).length) || ((_pq.weak || []).filter(Boolean).length))){
     h += '<p style="text-align:center; margin:.6rem 0"><a class="btn" href="#/monquizz" style="display:inline-block; text-decoration:none; width:100%; background:#fff; color:var(--primary-dark); border:1.5px solid var(--primary)">🎯 Mon quizz du jour — tes matières' + (window.mqDone() ? ' (déjà gagné aujourd’hui)' : '') + '</a></p>';
@@ -1579,7 +1579,7 @@ try {
   }
   var _sub = document.querySelector('.brand-sub');
   if(_sub){ _sub.textContent = (_lvl === '4') ? 'Révisions 4e' : (_lvl === '6') ? 'Révisions 6e' : (_lvl === '3') ? 'Révisions 3e' : (_lvl === 'daron' ? 'Mode Daron' : (_lvl === 'cm2' ? 'CM2' : 'Révisions 5e')); }
-  document.title = (_lvl === 'daron') ? 'Révi5 — Mode Daron' : 'Saison 1 — Révi5';
+  document.title = (_lvl === 'daron') ? 'Révi — Mode Daron' : 'Saison 1 — Révi';
   document.body.className = (document.body.className || '').replace(' daron', '') + (_lvl === 'daron' ? ' daron' : '');
   var _creaBtn = document.getElementById('bar-crea');
   if(_creaBtn && !getActiveProfile()){ _creaBtn.classList.add('crea-guest'); }
