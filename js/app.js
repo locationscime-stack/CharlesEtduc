@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-10.44';
+var R5_VERSION = '2026-12-10.45';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -61,14 +61,11 @@ function creaModsKey(){ return 'revi5-custom-mods-v1-' + (getActiveId() || 'invi
 window.loadCustomMods = function(){
   try {
     if(!getActiveProfile()) return;
+    if(!window.DATA.modules.mesrevis) window.DATA.modules.mesrevis = [];
     var raw = localStorage.getItem(creaModsKey());
     if(!raw) return;
     var mods = JSON.parse(raw);
     if(!mods || !mods.length) return;
-    var S = window.DATA.subjects, has = false;
-    for(var q=0;q<S.length;q++){ if(S[q].id === 'mesrevis') has = true; }
-    if(!has) S.push({id:'mesrevis', name:'Mes Révis 📸', color:'#ec4899', ready:true});
-    if(!window.DATA.modules.mesrevis) window.DATA.modules.mesrevis = [];
     for(var i=0;i<mods.length;i++){
       var m = mods[i];
       m.lists = creaNormalize(m.lists || []);
@@ -857,6 +854,22 @@ window.dailyPick = function(o){
   }
   setTimeout(function(){ route(); }, 3500);
 };
+/* ---------- Mes Révis : page dédiée (plus une matière sur l'accueil) ---------- */
+function renderMesRevis(){
+  var h = '<h1 class="banner" style="--bc:#ec4899">MES RÉVIS 📸</h1>';
+  var mods = window.DATA.modules.mesrevis || [];
+  if(!mods.length){
+    h += '<section class="exo"><p>Aucune révi créée pour l’instant. Prends une page de cours en photo depuis <a href="#/creatif">Révi Créatif</a> : Révi5 génère la fiche et les exercices automatiquement.</p></section>';
+  } else {
+    for(var i=0;i<mods.length;i++){
+      var m = mods[i];
+      h += '<a class="mod" href="#/mesrevis/' + m.id + '">' +
+        '<span class="ic" style="background:#ec4899">📸</span>' +
+        '<span><span class="mt">' + creaText(m.title) + '</span><br><span class="md">' + creaText(m.desc) + '</span></span></a>';
+    }
+  }
+  app().innerHTML = h;
+}
 /* ---------- Mon quizz du jour : personnalisé avec les matières du profil ---------- */
 window.mqDone = function(){ return !!loadScore()['monquizz' + getLevel() + '.' + todayStr()]; };
 function mqPool(){
@@ -1524,6 +1537,12 @@ function route(){
   if(parts[0] === 'monquizz'){
     if(!getActiveProfile()){ renderProfiles(); return; }
     renderMonQuizz(); return;
+  }
+  if(parts[0] === 'mesrevis'){
+    if(!getActiveId()){ renderProfiles(); return; }
+    if(!window.DATA.modules.mesrevis) window.DATA.modules.mesrevis = [];
+    if(parts.length === 1){ renderMesRevis(); return; }
+    modulePage('mesrevis', parts[1]); return;
   }
   if(!getActiveId()){
     if(parts[0] === 'invite'){ setActive('invite'); }
