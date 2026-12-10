@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-10.45';
+var R5_VERSION = '2026-12-10.46';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -1179,11 +1179,11 @@ function renderExos(subj, modId){
     for(var z=0;z<L.length;z++){
       var hd = $('fill-inputs-' + z);
       var it = L[z];
-      var segs = it.s.split(/\{[^}]+\}/);
-      var marks = it.s.match(/\{[^}]+\}/g);
+      var segs = it.s.split(/\{[^}]*\}/);
+      var marks = it.s.match(/\{[^}]*\}/g);
       var hh = '';
       for(var y=0;y<marks.length;y++){
-        hh += '<div class="trainer-row"><span style="flex:1; font-size:.95rem">' + segs[y].trim() + '</span></div><div class="trainer-row"><span class="pn" style="width:auto">(' + marks[y].replace(/[{}]/g,'') + ')</span><input type="text" class="f-in" placeholder="verbe conjugué"></div>';
+        hh += '<div class="trainer-row"><span style="flex:1; font-size:.95rem">' + segs[y].trim() + '</span></div><div class="trainer-row"><span class="pn" style="width:auto">' + (marks[y].length > 2 ? '(' + marks[y].replace(/[{}]/g,'') + ')' : '') + '</span><input type="text" class="f-in" placeholder="verbe conjugué"></div>';
       }
       hh += '<div class="trainer-row"><span style="flex:1; font-size:.95rem">' + segs[segs.length-1].trim() + '</span></div>';
       hd.innerHTML = hh;
@@ -1232,7 +1232,7 @@ function fillExo(){
   for(var i=0;i<list.length;i++){
     var it = list[i];
     h += '<div class="exo" style="box-shadow:none; border:1.5px solid #e2e8f0; margin:.5rem 0">' +
-      '<p class="q">' + (i+1) + '. ' + it.s.replace(/\{([^}]+)\}/g, '… (<i>$1</i>)') + '</p>' +
+      '<p class="q">' + (i+1) + '. ' + it.s.replace(/\{([^}]*)\}/g, function(m, g){ return g ? '… (<i>' + g + '</i>)' : '…'; }) + '</p>' +
       '<div id="fill-inputs-' + i + '"></div>' +
       '<div class="row" style="margin-top:.5rem"><button class="btn" id="fill-btn-' + i + '" onclick="checkFill(' + i + ')">Vérifier</button></div>' +
       '<div class="fb" id="fill-fb-' + i + '"></div></div>';
@@ -1369,7 +1369,7 @@ function genItems(subj, modId, li, L){
       }
       h += '</div><div class="expl" id="gex-' + li + '-' + i + '"></div>';
     } else {
-      h += '<p class="q">' + (i+1) + '. ' + it.s.replace(/\{([^}]+)\}/g, '… (<i>$1</i>)') + '</p>' +
+      h += '<p class="q">' + (i+1) + '. ' + it.s.replace(/\{([^}]*)\}/g, function(m, g){ return g ? '… (<i>' + g + '</i>)' : '…'; }) + '</p>' +
         '<div id="gin-' + li + '-' + i + '"></div>' +
         '<div class="row" style="margin-top:.5rem"><button class="btn" id="gbtn-' + li + '-' + i + '" onclick="checkGenFill(\'' + subj + '\',\'' + modId + '\',' + li + ',' + i + ')">Vérifier</button></div>' +
         '<div class="fb" id="gfb-' + li + '-' + i + '"></div>';
@@ -1384,12 +1384,12 @@ function genBuildFillInputs(modId, li){
     var it = L.items[i];
     var holder = $('gin-' + li + '-' + i);
     if(!holder || holder.hasChildNodes()) continue;
-    var segs = it.s.split(/\{[^}]+\}/);
-    var marks = it.s.match(/\{[^}]+\}/g);
+    var segs = it.s.split(/\{[^}]*\}/);
+    var marks = it.s.match(/\{[^}]*\}/g);
     var hh = '';
     for(var y=0;y<marks.length;y++){
       hh += '<div class="trainer-row"><span style="flex:1; font-size:.95rem">' + segs[y].trim() + '</span></div>' +
-        '<div class="trainer-row"><span class="pn" style="width:auto">(' + marks[y].replace(/[{}]/g,'') + ')</span>' +
+        '<div class="trainer-row"><span class="pn" style="width:auto">' + (marks[y].length > 2 ? '(' + marks[y].replace(/[{}]/g,'') + ')' : '') + '</span>' +
         '<input type="text" class="gf-in" placeholder="ta réponse"></div>';
     }
     hh += '<div class="trainer-row"><span style="flex:1; font-size:.95rem">' + segs[segs.length-1].trim() + '</span></div>';
