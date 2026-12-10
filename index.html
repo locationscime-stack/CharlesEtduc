@@ -22,15 +22,18 @@
     <span class="brand-name">Révi5<span class="brand-sub">Révisions 5e</span></span>
   </a>
 </header>
-<div class="top-lvl lvl-switch" id="lvl-switch">
-  <button data-lvl="cm2" onclick="setLevel('cm2')">CM2</button>
-  <button data-lvl="6" onclick="setLevel('6')">6e</button>
-  <button data-lvl="5" onclick="setLevel('5')">5e</button>
-  <button data-lvl="4" onclick="setLevel('4')">4e</button>
-  <button data-lvl="3" onclick="setLevel('3')">3e</button>
-  <button data-lvl="daron" onclick="setLevel('daron')">Daron</button>
-  <button id="saison2-btn" class="s2" onclick="saison2()">Saison 2</button>
-</div>
+<nav class="lvl-drawer" id="lvl-drawer">
+  <button class="lvl-toggle" onclick="this.parentNode.classList.toggle('open')" aria-label="Choisir le niveau"><span class="ic">🎓</span><span>Niveaux</span></button>
+  <div class="lvl-panel">
+    <button data-lvl="cm2" onclick="setLevel('cm2')">CM2</button>
+    <button data-lvl="6" onclick="setLevel('6')">6e</button>
+    <button data-lvl="5" onclick="setLevel('5')">5e</button>
+    <button data-lvl="4" onclick="setLevel('4')">4e</button>
+    <button data-lvl="3" onclick="setLevel('3')">3e</button>
+    <button data-lvl="daron" onclick="setLevel('daron')">Daron</button>
+    <button id="saison2-btn" class="s2" onclick="saison2()">Saison 2</button>
+  </div>
+</nav>
 <nav class="bottombar">
   <a href="#/profil" id="prof-chip" class="prof-chip" aria-label="Profil"></a>
   <a href="#/creatif" id="bar-crea" class="lvl-cert" title="Révi Créatif">📸</a>

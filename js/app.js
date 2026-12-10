@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-10.38';
+var R5_VERSION = '2026-12-10.39';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -851,6 +851,80 @@ window.dailyPick = function(o){
   }
   setTimeout(function(){ route(); }, 3500);
 };
+/* ---------- Mon quizz du jour : personnalisé avec les matières du profil ---------- */
+window.mqDone = function(){ return !!loadScore()['monquizz' + getLevel() + '.' + todayStr()]; };
+function mqPool(){
+  var p = getActiveProfile(); if(!p) return [];
+  var prefs = (p.fav || []).concat(p.weak || []);
+  var seen = {}, subjs = [];
+  for(var i=0;i<prefs.length;i++){ if(prefs[i] && !seen[prefs[i]]){ seen[prefs[i]] = 1; subjs.push(prefs[i]); } }
+  var pool = [];
+  for(var s=0;s<subjs.length;s++){
+    var mods = window.DATA.modules[subjs[s]] || [];
+    for(var m=0;m<mods.length;m++){
+      var g = window.DATA.generic[mods[m].id]; if(!g) continue;
+      for(var l=0;l<g.lists.length;l++){
+        if(g.lists[l].type !== 'choice') continue;
+        for(var q=0;q<g.lists[l].items.length;q++){
+          var it = g.lists[l].items[q];
+          if(it.q && it.opts && it.opts.length) pool.push({ it: it, weak: (p.weak || []).indexOf(subjs[s]) >= 0 });
+        }
+      }
+    }
+  }
+  return pool;
+}
+function mqItems(){
+  var pool = mqPool(); if(pool.length < 3) return [];
+  var rnd = 5381, ds = todayStr() + getLevel();
+  for(var i=0;i<ds.length;i++){ rnd = ((rnd << 5) + rnd + ds.charCodeAt(i)) >>> 0; }
+  var weak = [], others = [];
+  for(var w=0;w<pool.length;w++){ (pool[w].weak ? weak : others).push(pool[w]); }
+  var out = [], guard = 0, n = Math.min(5, pool.length);
+  while(out.length < n && guard < 600){
+    guard++;
+    var useWeak = weak.length && (out.length % 2 === 0);
+    var src = useWeak ? weak : (others.length ? others : weak);
+    rnd = (1103515245 * rnd + 12345) >>> 0;
+    var c = src[rnd % src.length], dup = false;
+    for(var d=0;d<out.length;d++){ if(out[d].it.q === c.it.q) dup = true; }
+    if(!dup) out.push(c);
+  }
+  return out;
+}
+function renderMonQuizz(){
+  var items = mqItems();
+  var h = '<a class="back" href="#/">← Accueil</a><h1 class="banner">Mon quizz du jour</h1>';
+  if(!items.length){
+    h += '<section class="exo"><p>Il faut un profil avec des matières choisies pour avoir un quizz personnalisé. Va sur <a href="#/profil">Connexion</a> !</p></section>';
+    app().innerHTML = h; return;
+  }
+  h += '<section class="exo"><p class="s">Questions piochées dans tes matières préférées et celles à travailler. Première bonne réponse du jour : +2 Révi points.</p></section>';
+  for(var i=0;i<items.length;i++){
+    var it = items[i].it;
+    h += '<section class="exo"><p class="q">' + (i+1) + '. ' + esc(it.q) + '</p><div class="choice" id="mq-choice-' + i + '">';
+    for(var o=0;o<it.opts.length;o++){
+      h += '<button' + (window.mqDone() ? ' disabled' : '') + ' onclick="mqPick(' + i + ',' + o + ')">' + esc(it.opts[o]) + '</button>';
+    }
+    h += '</div><div class="fb" id="mq-fb-' + i + '"></div></section>';
+  }
+  app().innerHTML = h;
+}
+window.mqPick = function(i, o){
+  window.bumpAction();
+  var items = mqItems(), it = items[i] && items[i].it;
+  if(!it) return;
+  var wrap = $('mq-choice-' + i), buttons = wrap.querySelectorAll('button');
+  for(var b=0;b<buttons.length;b++){ buttons[b].className = (b === it.a) ? 'good' : ''; buttons[b].disabled = true; }
+  if(o !== it.a){ buttons[o].className += ' badpick'; }
+  var fb = $('mq-fb-' + i);
+  fb.className = 'fb ' + (o === it.a ? 'ok' : 'bad');
+  fb.innerHTML = (o === it.a ? 'Bravo ! ' : 'Raté — ') + (it.e || '');
+  if(o === it.a){
+    var isNew = addPoint('monquizz' + getLevel() + '.' + todayStr(), 2);
+    fb.innerHTML += isNew ? ' +2 Révi points !' : ' Points déjà gagnés aujourd’hui.';
+  }
+};
 function home(){
   var g = noteGlobale();
   var pct = Math.round(g.pts / g.total * 100);
@@ -858,6 +932,10 @@ function home(){
   var h = '<section class="hero"><span class="hero-tag">SAISON 1 — NOUVELLES QUÊTES</span><h1>Bienvenue sur Révi5</h1>' +
     '<p>' + (p ? 'Profil : <b>' + esc(p.name) + '</b> (code ' + esc(p.code) + ') — ' : '') +
     'chaque bonne réponse rapporte 1 Révi point, et 1 Révi point = 1 minute de jeu gagnée (120 min max).</p></section>';
+  var _pq = getActiveProfile();
+  if(_pq && (((_pq.fav || []).filter(Boolean).length) || ((_pq.weak || []).filter(Boolean).length))){
+    h += '<p style="text-align:center; margin:.6rem 0"><a class="btn" href="#/monquizz" style="display:inline-block; text-decoration:none; width:100%">🎯 Mon quizz du jour — tes matières' + (window.mqDone() ? ' (déjà gagné aujourd’hui)' : '') + '</a></p>';
+  }
   h += '<section class="exo"><h2>Ma progression</h2>' +
     '<div class="pbar"><span style="width:' + pct + '%"></span></div>' +
     '<p class="score">' + g.pts + ' / ' + g.total + ' Révi points' +
@@ -1235,9 +1313,13 @@ window.showTrainerAnswers = function(){
 };
 function renderGenericExos(subj, modId){
   var lists = window.DATA.generic[modId].lists;
+  var _RANK = { choice: 0, fill: 1, transform: 2 };
+  var order = [];
+  for(var oi=0; oi<lists.length; oi++) order.push({ li: oi, L: lists[oi] });
+  order.sort(function(x, y){ return (_RANK[x.L.type] !== undefined ? _RANK[x.L.type] : 3) - (_RANK[y.L.type] !== undefined ? _RANK[y.L.type] : 3); });
   var v = $('view-exos'), h = '';
-  for(var li=0; li<lists.length; li++){
-    var L = lists[li];
+  for(var d=0; d<order.length; d++){
+    var li = order[d].li, L = order[d].L;
     h += exoCard(L.title, '<p class="score" id="gsc-' + li + '">0 / ' + L.items.length + ' réussies</p>' + genItems(subj, modId, li, L));
   }
   v.innerHTML = h;
@@ -1433,6 +1515,10 @@ function route(){
     renderCreatif(); return;
   }
   if(parts[0] === 'profil'){ renderProfiles(); return; }
+  if(parts[0] === 'monquizz'){
+    if(!getActiveProfile()){ renderProfiles(); return; }
+    renderMonQuizz(); return;
+  }
   if(!getActiveId()){
     if(parts[0] === 'invite'){ setActive('invite'); }
     renderProfiles();
@@ -1448,11 +1534,12 @@ window.addEventListener('hashchange', route);
 route();
 try {
   var _lvl = getLevel();
-  var _ls = document.getElementById('lvl-switch');
+  var _ls = document.getElementById('lvl-drawer');
   if(_ls){
     var _bs = _ls.querySelectorAll('button');
     for(var _i=0; _i<_bs.length; _i++){
       var _b = _bs[_i];
+      if(!_b.getAttribute('data-lvl')) continue;
       _b.className = (_b.getAttribute('data-lvl') === _lvl) ? 'on' : '';
       if(_b.getAttribute('data-lvl') === 'daron'){ _b.style.display = (_lvl === 'daron') ? '' : 'none'; }
     }
