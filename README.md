@@ -154,6 +154,10 @@ Sur le téléphone connecté au même réseau wifi, ouvrir l'adresse wifi affich
 - Correction du bug « seul le cours s'affiche » : les exercices générés par l'IA sont convertis au format interne (champs `s`/`q`, réponses en tableau, index numériques, accolades vides `{}` acceptées) à la création ET au chargement — QCM et champs à trous s'affichent, se valident et rapportent des points, y compris pour les modules déjà créés avant le correctif.
 - Items invalides filtrés, modèle vision `mistral-medium-latest` vérifié par test réel, clé API validée en direct à l'enregistrement, accès limité aux profils connectés.
 
+### v3.16 — Bandeau 🐣 masqué quand tout est joué
+- Le bandeau Easter Egg de l’accueil disparaît dès que toutes les questions (françaises et maths) ont été jouées.
+- Hors plage 7h00–19h30 avec des questions françaises restantes, le bandeau reste affiché et le lien rappelle l’horaire.
+
 ### v3.15 — Easter Egg : une seule tentative par question
 - Chaque question d’Easter Egg (maths et français) ne peut être répondue qu’une seule fois, réussie ou ratée ; elle disparaît ensuite définitivement (suivi par profil).
 - Le lien d’accès direct affiche un message quand toutes les questions ont été jouées.

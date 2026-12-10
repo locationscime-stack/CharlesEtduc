@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-10.32';
+var R5_VERSION = '2026-12-10.33';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -313,6 +313,12 @@ function eggFrLeft(){
   for (var k = 0; k < pool.length; k++) if (!eggTried('eggfr.' + k)) n++;
   return n;
 }
+function eggAnyLeft(){
+  if (eggFrLeft() > 0) return true;
+  var pool = window.DATA.eggs || [];
+  for (var k = 0; k < pool.length; k++) if (!eggTried('egg.' + k)) return true;
+  return false;
+}
 window.goAdvent = function(){
   var q = document.getElementById('daily-quest');
   if (q && q.scrollIntoView) q.scrollIntoView({behavior:'smooth'});
@@ -324,7 +330,8 @@ window.openEgg = function(){
   var pool = window.DATA.eggs || [];
   var free = 0;
   for (var k = 0; k < pool.length; k++) if (!eggTried('egg.' + k)) free++;
-  if (free > 0) window.showEgg();
+  if (free > 0){ window.showEgg(); return; }
+  if (eggFrLeft() > 0) alert('L\'Easter Egg français est disponible de 7h00 à 19h30 !');
   else alert('Tous les Easter Eggs ont déjà été joués — une seule tentative par question !');
 };
 window.showEggFr = function(){
@@ -864,7 +871,7 @@ function home(){
   var advOk = window.DATA.daily && ((_now.getHours() * 60 + _now.getMinutes()) >= 420);
   h += '<div class="home-banner">';
   if (advOk) h += '<span class="adv-banner">🎁 Calendrier de l’Avent — fenêtre du jour <a href="#/" onclick="goAdvent(); return false">Y accéder</a></span>';
-  h += '<span class="egg-banner">🐣 Easter Egg — ' + (egFr ? '5 questions de français, points comptés double ! <a href="#/" onclick="openEgg(); return false">Y accéder 🎯</a>' : 'question bonus surprise, points doubles <a href="#/" onclick="openEgg(); return false">Tenter 🎯</a> · français de 7h00 à 19h30') + '</span>';
+  if (eggAnyLeft()) h += '<span class="egg-banner">🐣 Easter Egg — ' + (egFr ? '5 questions de français, points comptés double ! <a href="#/" onclick="openEgg(); return false">Y accéder 🎯</a>' : 'question bonus surprise, points doubles <a href="#/" onclick="openEgg(); return false">Tenter 🎯</a> · français de 7h00 à 19h30') + '</span>';
   h += '</div>';
   if(window.DATA.daily){
     var dIt = window.DATA.daily.items[window.dailyIndex()];
