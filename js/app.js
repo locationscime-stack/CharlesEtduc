@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-10.41';
+var R5_VERSION = '2026-12-10.42';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -585,7 +585,7 @@ window.wipeData = function(){
 };
 /* ---------- vues ---------- */
 function renderProfiles(){
-  var h = '<a class="back" href="#/">← Accueil</a><h1>Connexion</h1>';
+  var h = '<h1>Connexion</h1>';
   var act = getActiveProfile();
   var list = loadProfiles();
   if(act){
