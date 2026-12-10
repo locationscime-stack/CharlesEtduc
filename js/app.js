@@ -948,7 +948,7 @@ function home(){
   var g = noteGlobale();
   var pct = Math.round(g.pts / g.total * 100);
   var p = getActiveProfile();
-  var h = '<section class="hero"><span class="hero-tag">SAISON 1 — NOUVELLES QUÊTES</span><h1>Bienvenue sur Révi</h1>'' +
+  var h = '<section class="hero"><span class="hero-tag">SAISON 1 — NOUVELLES QUÊTES</span><h1>Bienvenue sur Révi</h1>' +
     '<p>Ta nouvelle appli de révision !! 1 bonne réponse = 1 minute de temps de jeu gagné.</p></section>';
   var _pq = getActiveProfile();
   if(_pq && (((_pq.fav || []).filter(Boolean).length) || ((_pq.weak || []).filter(Boolean).length))){
