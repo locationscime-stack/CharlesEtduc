@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-09.30';
+var R5_VERSION = '2026-12-10.31';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -298,6 +298,11 @@ function eggFrLeft(){
   var pool = window.DATA.eggsFr || [];
   return Math.max(0, pool.length - n);
 }
+window.goAdvent = function(){
+  var q = document.getElementById('daily-quest');
+  if (q && q.scrollIntoView) q.scrollIntoView({behavior:'smooth'});
+  else alert('Fenêtre déjà ouverte aujourd’hui — reviens demain à 7h !');
+};
 window.openEgg = function(){
   if (eggOpen) return;
   if (eggFrWindow() && eggFrLeft() > 0) window.showEggFr();
@@ -834,7 +839,12 @@ function home(){
     return det.length ? 'Révi points par matière — ' + det.join(' · ') : 'Des points à gagner dans toutes les matières';
   })() + '</p></section>';
   var egFr = eggFrWindow() && eggFrLeft() > 0;
-  h += '<section class="exo" style="padding:.55rem .9rem"><p style="margin:0; font-size:.85rem"><span style="font-size:1.15rem">🐣</span> <b>Easter Egg</b> — ' + (egFr ? '5 questions de français très difficiles, points comptés double ! <a href="#/" onclick="openEgg(); return false" style="font-weight:700">Y accéder 🎯</a>' : 'question bonus surprise, points comptés double. Série française (5 questions) de 7h00 à 19h30. <a href="#/" onclick="openEgg(); return false" style="font-weight:700">Tenter l\'Easter Egg 🎯</a>') + '</p></section>';
+  var _now = new Date();
+  var advOk = window.DATA.daily && ((_now.getHours() * 60 + _now.getMinutes()) >= 420);
+  h += '<div class="home-banner">';
+  if (advOk) h += '<span class="adv-banner">🎁 Calendrier de l’Avent — fenêtre du jour <a href="#/" onclick="goAdvent(); return false">Y accéder</a></span>';
+  h += '<span class="egg-banner">🐣 Easter Egg — ' + (egFr ? '5 questions de français, points comptés double ! <a href="#/" onclick="openEgg(); return false">Y accéder 🎯</a>' : 'question bonus surprise, points doubles <a href="#/" onclick="openEgg(); return false">Tenter 🎯</a> · français de 7h00 à 19h30') + '</span>';
+  h += '</div>';
   if(window.DATA.daily){
     var dIt = window.DATA.daily.items[window.dailyIndex()];
     var dLog0 = window.adventDone();
@@ -843,7 +853,7 @@ function home(){
     var aw = window.adventWindow();
     var dLog = window.adventDone();
     var dDone = 0; for(var dkk in dLog){ if(dLog[dkk].ok) dDone++; }
-    if(!dAlready) h += '<section class="exo quest"><h2><span class="qnew">' + (aw ? 'AVENT !' : 'NOUVELLE QUÊTE !') + '</span>' + (aw ? 'Calendrier de l’Avent — fenêtre n°' + aw : 'Exercice du jour') + ' — ' + frenchDate(todayStr()) + ' — ' + dIt.mod + '</h2>' +
+    if(!dAlready) h += '<section class="exo quest" id="daily-quest"><h2><span class="qnew">' + (aw ? 'AVENT !' : 'NOUVELLE QUÊTE !') + '</span>' + (aw ? 'Calendrier de l’Avent — fenêtre n°' + aw : 'Exercice du jour') + ' — ' + frenchDate(todayStr()) + ' — ' + dIt.mod + '</h2>' +
       '<p class="q">' + dIt.q + '</p><div class="choice" id="daily-choice">';
     for(var dq=0; dq<dIt.opts.length; dq++){
       h += '<button' + (dAlready ? ' disabled' : '') + ' onclick="dailyPick(' + dq + ')">' + dIt.opts[dq] + '</button>';

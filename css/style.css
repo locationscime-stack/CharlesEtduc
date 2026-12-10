@@ -196,3 +196,9 @@ body{padding-bottom:64px}
 @keyframes s2flash{0%,100%{box-shadow:0 0 12px #ff00de,0 0 26px rgba(139,0,255,.8);transform:scale(1)}50%{box-shadow:0 0 22px #00ff88,0 0 44px #ff00de;transform:scale(1.08)}}
 #lvl-switch #saison2-btn.s2-lock{filter:none;animation-duration:1.6s}
 #lvl-switch #saison2-btn:active{transform:scale(.96)}
+/* ---- Bannieres Accueil (Easter Egg, Avent) : meme style que Saison 2 ---- */
+.home-banner{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;justify-content:center;margin:.6rem 0}
+.egg-banner,.adv-banner{display:inline-block;padding:.55rem 1rem;border-radius:999px;background:linear-gradient(135deg,#ff00de,#8b00ff 55%,#ff0066);color:#ffe600;font-weight:900;border:2px solid #00ff88;box-shadow:0 0 14px #ff00de,0 0 30px rgba(139,0,255,.8);animation:s2flash 1s ease-in-out infinite;text-shadow:0 0 6px #ff00de;letter-spacing:.02em;font-size:.85rem}
+.egg-banner a,.adv-banner a{color:#00ff88;font-weight:900;text-decoration:underline}
+.egg-banner:active,.adv-banner:active{transform:scale(.96)}
+
