@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-10.49';
+var R5_VERSION = '2026-12-10.50';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -949,7 +949,7 @@ function home(){
   var pct = Math.round(g.pts / g.total * 100);
   var p = getActiveProfile();
   var h = '<section class="hero"><span class="hero-tag">SAISON 1 — NOUVELLES QUÊTES</span><h1>Bienvenue sur Révi</h1>' +
-    '<p>Ta nouvelle appli de révisions !!<br>1 bonne réponse = 1 minute de temps de jeu gagné.</p></section>';
+    '<p>Ta nouvelle appli de révisions !!<br>Choisis ta classe ici 👇<br>1 bonne réponse = 1 min de temps de jeu gagné.</p></section>';
   var _pq = getActiveProfile();
   if(_pq && (((_pq.fav || []).filter(Boolean).length) || ((_pq.weak || []).filter(Boolean).length))){
     h += '<p style="text-align:center; margin:.6rem 0"><a class="btn" href="#/monquizz" style="display:inline-block; text-decoration:none; width:100%; background:#fff; color:var(--primary-dark); border:1.5px solid var(--primary)">🎯 Mon quizz du jour — tes matières' + (window.mqDone() ? ' (déjà gagné aujourd’hui)' : '') + '</a></p>';
