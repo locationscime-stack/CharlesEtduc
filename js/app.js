@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-10.37';
+var R5_VERSION = '2026-12-10.38';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -593,24 +593,17 @@ function renderProfiles(){
     h += '<section class="exo prof-card"><h2>Profil actif</h2>' +
       '<div class="prof-line">' + avatarHtml(act, 56) +
       '<div><b>' + esc(act.name) + '</b><br><span class="s">Code attribué : <b>' + esc(act.code) + '</b></span><br>' +
-      '<span class="s">' + g.pts + ' / ' + g.total + ' points</span><br><span class="s">' + (function(){ var L = levelInfo(g.pts); return L.rank.e + ' Niveau ' + L.level + ' — ' + L.rank.t; })() + '</span></div></div>' +
+      '<span class="s">' + g.pts + ' / ' + g.total + ' points</span><br><span class="s">' + (function(){ var L = levelInfo(g.pts); return L.rank.e + ' Niveau ' + L.level + ' — ' + L.rank.t; })() + '</span>' +
+      (act.fav && act.fav.length ? '<br><span class="s">Matières préférées : ' + obSubjNames(act.fav) + '</span>' : '') +
+      (act.weak && act.weak.length ? '<br><span class="s">À travailler : ' + obSubjNames(act.weak) + '</span>' : '') +
+      '</div></div>' +
       '<div class="row"><a class="btn" style="text-decoration:none" href="#/">Continuer</a>' +
       '<button class="btn sec" onclick="deleteProfile(\'' + act.id + '\')">Supprimer ce profil</button></div></section>';
   } else if(getActiveId() === 'invite'){
     h += '<section class="exo"><p>Mode invité actif. <a href="#" onclick="logoutProfile();return false">Créer un profil</a></p></section>';
   }
-  h += '<p style="text-align:center; margin:.8rem 0 .6rem"><button class="btn" onclick="inviteMode()" style="width:100%">Continuer sans profil (mode invité)</button></p>';
-  h += '<section class="exo"><h2>Créer un profil</h2>' +
-    '<div class="prof-line" style="align-items:flex-start"><div id="pf-preview">' +
-    '<span class="avatar av-txt" style="width:56px;height:56px;line-height:56px;font-size:24px">?</span></div>' +
-    '<div style="flex:1">' +
-    '<p><input type="text" id="pf-name" placeholder="Nom du profil" style="width:100%"></p>' +
-    '<p><label class="btn sec" style="display:inline-block">Choisir une photo<input type="file" id="pf-file" accept="image/*" style="display:none" onchange="previewPhoto(this)"></label></p>' +
-    '<p class="s" id="pf-cap-q"></p>' +
-    '<p><input type="text" id="pf-cap-in" inputmode="numeric" placeholder="Ta réponse" style="width:100%"></p>' +
-    '<p><button class="btn" onclick="createProfile()">Je suis un humain — créer le profil</button></p>' +
-    '<p id="pf-msg" class="fb"></p>' +
-    '</div></div></section>';
+  h += '<p style="text-align:center; margin:.8rem 0 .3rem"><button class="btn" onclick="startOnboarding()" style="width:100%">Créer un profil</button></p>';
+  h += '<p style="text-align:center; margin:.3rem 0 .6rem"><button class="btn" onclick="inviteMode()" style="width:100%">Continuer sans profil (mode invité)</button></p>';
   app().innerHTML = h;
   window.newCaptcha();
 }
@@ -644,38 +637,119 @@ function resizeImage(file, cb){
   };
   fr.readAsDataURL(file);
 }
-window.createProfile = function(){
-  var name = ($('pf-name').value || '').trim();
-  var msg = $('pf-msg');
-  if(!name){ msg.className = 'fb bad show'; msg.innerHTML = 'Choisis un nom.'; return; }
-  askPin(function(ok, err){
-    if(!ok){ msg.className = 'fb bad show'; msg.innerHTML = err; return; }
-    reallyCreateProfile(name);
-  });
-};
-function reallyCreateProfile(name){
-  var msg = $('pf-msg');
-  var cap = parseInt($('pf-cap-in').value, 10);
-  if(cap !== capA + capB){
-    msg.className = 'fb bad show';
-    msg.innerHTML = 'Vérification humaine ratée. Nouvelle question.';
-    $('pf-cap-in').value = '';
-    window.newCaptcha();
-    return;
-  }
-  var l = loadProfiles();
-  for(var i=0;i<l.length;i++){
-    if(l[i].name.toLowerCase() === name.toLowerCase()){
-      msg.className = 'fb bad show'; msg.innerHTML = 'Ce nom existe déjà.'; return;
-    }
-  }
-  var p = { id: String(Date.now()) + Math.floor(Math.random()*999), name: name, photo: window._pfPhoto || '', code: genCode(), created: Date.now() };
-  l.push(p);
-  saveProfiles(l);
-  setActive(p.id);
+/* ---------- onboarding création de profil ---------- */
+var OB = { step: 1, name: '', fav: ['', '', ''], weak: ['', ''] };
+window.startOnboarding = function(){
+  OB = { step: 1, name: '', fav: ['', '', ''], weak: ['', ''] };
   window._pfPhoto = '';
-  location.hash = '#/';
-  route();
+  renderOnboarding();
+};
+function obSubjNames(ids){
+  var S = window.DATA.subjects, out = [];
+  for(var i=0;i<ids.length;i++){
+    if(!ids[i]) continue;
+    var nm = ids[i];
+    for(var j=0;j<S.length;j++){ if(S[j].id === ids[i]){ nm = S[j].name; break; } }
+    if(out.indexOf(nm) === -1) out.push(nm);
+  }
+  return out.length ? out.join(', ') : '—';
+}
+function obDots(){
+  var h = '<div class="row" style="justify-content:center; margin:.4rem 0">';
+  for(var i=1;i<=3;i++) h += '<span style="width:28px;height:6px;border-radius:3px;background:' + (i <= OB.step ? 'var(--primary)' : '#e2e8f0') + '"></span>';
+  return h + '</div>';
+}
+function obSubjectOptions(sel){
+  var S = window.DATA.subjects;
+  var h = '<option value="">— Choisir —</option>';
+  for(var i=0;i<S.length;i++){
+    if(!S[i].ready) continue;
+    h += '<option value="' + S[i].id + '"' + (S[i].id === sel ? ' selected' : '') + '>' + esc(S[i].name) + '</option>';
+  }
+  return h;
+}
+function renderOnboarding(){
+  var h = '<a class="back" href="#/profil">← Connexion</a><h1>Créer un profil</h1>' + obDots();
+  if(OB.step === 1){
+    h += '<section class="exo"><h2>Bienvenue ! Crée ton profil</h2>' +
+      '<p class="s">Ton profil garde ta progression, tes Révi points et ton temps de jeu, sur cet appareil uniquement.</p>' +
+      '<div class="prof-line" style="align-items:flex-start"><div id="pf-preview">' +
+      '<span class="avatar av-txt" style="width:56px;height:56px;line-height:56px;font-size:24px">?</span></div>' +
+      '<div style="flex:1">' +
+      '<p><input type="text" id="pf-name" placeholder="Nom du profil" style="width:100%"></p>' +
+      '<p><label class="btn sec" style="display:inline-block">Choisir une photo<input type="file" id="pf-file" accept="image/*" style="display:none" onchange="previewPhoto(this)"></label></p>' +
+      '<p class="s" id="pf-cap-q"></p>' +
+      '<p><input type="text" id="pf-cap-in" inputmode="numeric" placeholder="Ta réponse" style="width:100%"></p>' +
+      '<p id="pf-msg" class="fb"></p>' +
+      '</div></div>' +
+      '<p style="text-align:center; margin-top:.6rem"><button class="btn" onclick="obNext()" style="width:100%">Continuer</button></p></section>';
+  } else if(OB.step === 2){
+    h += '<section class="exo"><h2>Quelles matières tu préfères ?</h2>' +
+      '<p class="s">Choisis tes matières préférées. On les mettra en avant sur ton écran d’accueil.</p>';
+    for(var i=0;i<3;i++){
+      h += '<p><label class="s" style="font-weight:700; display:block; margin:.5rem 0 .25rem">Matière préférée n°' + (i+1) + '</label>' +
+        '<select id="ob-fav' + i + '" style="width:100%">' + obSubjectOptions(OB.fav[i]) + '</select></p>';
+    }
+    h += '<p id="pf-msg" class="fb"></p>' +
+      '<div class="row" style="margin-top:.6rem"><button class="btn sec" onclick="obBack()">Retour</button><button class="btn" onclick="obNext()" style="flex:1">Continuer</button></div></section>';
+  } else {
+    h += '<section class="exo"><h2>Tu veux progresser dans quoi ?</h2>' +
+      '<p class="s">Choisis les matières où tu veux t’améliorer. Révi5 te proposera plus d’exercices dessus et suivra tes progrès.</p>';
+    for(var w=0;w<2;w++){
+      h += '<p><label class="s" style="font-weight:700; display:block; margin:.5rem 0 .25rem">À travailler n°' + (w+1) + '</label>' +
+        '<select id="ob-weak' + w + '" style="width:100%">' + obSubjectOptions(OB.weak[w]) + '</select></p>';
+    }
+    h += '<p class="s" style="margin-top:.6rem">Dernière étape : le parent valide le profil avec son code.</p>' +
+      '<p id="pf-msg" class="fb"></p>' +
+      '<div class="row" style="margin-top:.6rem"><button class="btn sec" onclick="obBack()">Retour</button><button class="btn" onclick="obFinish()" style="flex:1">Créer mon profil</button></div></section>';
+  }
+  app().innerHTML = h;
+  if(OB.step === 1) window.newCaptcha();
+}
+window.obNext = function(){
+  var msg = $('pf-msg');
+  if(OB.step === 1){
+    var name = ($('pf-name').value || '').trim();
+    if(!name){ msg.className = 'fb bad show'; msg.innerHTML = 'Choisis un nom.'; return; }
+    var cap = parseInt($('pf-cap-in').value, 10);
+    if(cap !== capA + capB){
+      msg.className = 'fb bad show';
+      msg.innerHTML = 'Vérification humaine ratée. Nouvelle question.';
+      $('pf-cap-in').value = '';
+      window.newCaptcha();
+      return;
+    }
+    var l = loadProfiles();
+    for(var i=0;i<l.length;i++){
+      if(l[i].name.toLowerCase() === name.toLowerCase()){
+        msg.className = 'fb bad show'; msg.innerHTML = 'Ce nom existe déjà.'; return;
+      }
+    }
+    OB.name = name;
+  } else if(OB.step === 2){
+    OB.fav = [$('ob-fav0').value, $('ob-fav1').value, $('ob-fav2').value];
+    var uniq = {}, n = 0;
+    for(var f=0;f<3;f++){ if(OB.fav[f] && !uniq[OB.fav[f]]){ uniq[OB.fav[f]] = 1; n++; } }
+    if(n === 0){ msg.className = 'fb bad show'; msg.innerHTML = 'Choisis au moins une matière préférée.'; return; }
+  }
+  OB.step++;
+  renderOnboarding();
+};
+window.obBack = function(){ if(OB.step > 1) OB.step--; renderOnboarding(); };
+window.obFinish = function(){
+  OB.weak = [$('ob-weak0').value, $('ob-weak1').value];
+  askPin(function(ok, err){
+    var msg = $('pf-msg');
+    if(!ok){ msg.className = 'fb bad show'; msg.innerHTML = err || 'Annulé.'; return; }
+    var l = loadProfiles();
+    var p = { id: String(Date.now()) + Math.floor(Math.random()*999), name: OB.name, photo: window._pfPhoto || '', code: genCode(), fav: OB.fav, weak: OB.weak, created: Date.now() };
+    l.push(p);
+    saveProfiles(l);
+    setActive(p.id);
+    window._pfPhoto = '';
+    location.hash = '#/';
+    route();
+  });
 };
 window.deleteProfile = function(id){
   askPin(function(ok, err){
@@ -1185,250 +1259,3 @@ function genItems(subj, modId, li, L){
     if(L.type === 'transform'){
       h += '<p class="q">' + (i+1) + '. ' + it.q + '</p>' +
         '<div class="row"><input type="text" id="gin-' + li + '-' + i + '" placeholder="Ta réponse">' +
-        '<button class="btn" id="gbtn-' + li + '-' + i + '" onclick="checkGenTransform(\'' + subj + '\',\'' + modId + '\',' + li + ',' + i + ')">Vérifier</button></div>' +
-        '<div class="fb" id="gfb-' + li + '-' + i + '"></div>';
-    } else if(L.type === 'choice'){
-      h += '<p class="q">' + (i+1) + '. ' + it.q + '</p><div class="choice" id="gch-' + li + '-' + i + '">';
-      for(var o=0;o<it.opts.length;o++){
-        h += '<button onclick="checkGenChoice(\'' + subj + '\',\'' + modId + '\',' + li + ',' + i + ',' + o + ')">' + it.opts[o] + '</button>';
-      }
-      h += '</div><div class="expl" id="gex-' + li + '-' + i + '"></div>';
-    } else {
-      h += '<p class="q">' + (i+1) + '. ' + it.s.replace(/\{([^}]+)\}/g, '… (<i>$1</i>)') + '</p>' +
-        '<div id="gin-' + li + '-' + i + '"></div>' +
-        '<div class="row" style="margin-top:.5rem"><button class="btn" id="gbtn-' + li + '-' + i + '" onclick="checkGenFill(\'' + subj + '\',\'' + modId + '\',' + li + ',' + i + ')">Vérifier</button></div>' +
-        '<div class="fb" id="gfb-' + li + '-' + i + '"></div>';
-    }
-    h += '</div>';
-  }
-  return h;
-}
-function genBuildFillInputs(modId, li){
-  var L = window.DATA.generic[modId].lists[li];
-  for(var i=0;i<L.items.length;i++){
-    var it = L.items[i];
-    var holder = $('gin-' + li + '-' + i);
-    if(!holder || holder.hasChildNodes()) continue;
-    var segs = it.s.split(/\{[^}]+\}/);
-    var marks = it.s.match(/\{[^}]+\}/g);
-    var hh = '';
-    for(var y=0;y<marks.length;y++){
-      hh += '<div class="trainer-row"><span style="flex:1; font-size:.95rem">' + segs[y].trim() + '</span></div>' +
-        '<div class="trainer-row"><span class="pn" style="width:auto">(' + marks[y].replace(/[{}]/g,'') + ')</span>' +
-        '<input type="text" class="gf-in" placeholder="ta réponse"></div>';
-    }
-    hh += '<div class="trainer-row"><span style="flex:1; font-size:.95rem">' + segs[segs.length-1].trim() + '</span></div>';
-    holder.innerHTML = hh;
-  }
-}
-function genKey(subj, modId, li, i){ return 'g.' + subj + '.' + modId + '.' + li + '.' + i; }
-window.genLock = function(subj, modId, li, i){
-  var it = window.DATA.generic[modId].lists[li].items[i];
-  var btn = $('gbtn-' + li + '-' + i);
-  if(btn) btn.disabled = true;
-  var inp = $('gin-' + li + '-' + i);
-  if(inp){
-    var ins = inp.tagName === 'INPUT' ? [inp] : (inp.querySelectorAll ? inp.querySelectorAll('.gf-in') : []);
-    for(var k=0;k<ins.length;k++){ ins[k].readOnly = true; ins[k].style.borderColor = 'var(--ok)'; }
-  }
-  var ch = $('gch-' + li + '-' + i);
-  if(ch){
-    var bs = ch.querySelectorAll('button');
-    for(var b=0;b<bs.length;b++){ bs[b].disabled = true; if(b === it.a) bs[b].className = 'good'; }
-    var ex = $('gex-' + li + '-' + i);
-    if(ex && ex.className.indexOf('show') < 0){ ex.className = 'expl show'; ex.innerHTML = '<b>Réussie !</b> ' + it.e; }
-  }
-  var fb = $('gfb-' + li + '-' + i);
-  if(fb && fb.className.indexOf('ok') < 0){ fb.className = 'fb ok show'; fb.innerHTML = 'Question verrouillée — déjà réussie. ' + (it.e || ''); }
-  genUpdateScore(modId, li);
-};
-window.checkGenTransform = function(subj, modId, li, i){
-  window.bumpAction();
-  var it = window.DATA.generic[modId].lists[li].items[i];
-  var v = $('gin-' + li + '-' + i).value;
-  var fb = $('gfb-' + li + '-' + i);
-  var ok = match(v, it);
-  fb.className = 'fb ' + (ok ? 'ok' : 'bad');
-  if(ok){
-    var isNew = addPoint(genKey(subj, modId, li, i));
-    window.genLock(subj, modId, li, i);
-    fb.innerHTML = 'Bravo !' + (isNew ? ' +1 Révi point (+1 min de jeu)' : '') + (it.e ? ' ' + it.e : '');
-  } else if(norm(v)){
-    window.genFail(subj, modId, li, i);
-    fb.innerHTML = 'Raté, réponse figée.' + (it.hint ? ' <i>Indice : ' + it.hint + '</i>' : '');
-  } else {
-    fb.innerHTML = 'Écris ta réponse puis valide.';
-  }
-  genUpdateScore(modId, li);
-};
-window.checkGenChoice = function(subj, modId, li, i, o){
-  window.bumpAction();
-  var it = window.DATA.generic[modId].lists[li].items[i];
-  var ex = $('gex-' + li + '-' + i);
-  var buttons = ex.parentNode.querySelectorAll('.choice button');
-  var good = it.a === o;
-  for(var b=0;b<buttons.length;b++){
-    buttons[b].className = b === it.a ? 'good' : '';
-  }
-  if(!good){ buttons[o].className += ' badpick'; }
-  ex.className = 'expl show';
-  var gained = '';
-  if(good){
-    var isNew = addPoint(genKey(subj, modId, li, i));
-    window.genLock(subj, modId, li, i);
-    gained = isNew ? ' +1 Révi point (+1 min de jeu)' : '';
-  } else {
-    window.genFail(subj, modId, li, i);
-  }
-  ex.innerHTML = (good ? '<b>Correct !</b> ' : '<b>Raté, réponse figée.</b> ') + it.e + gained;
-  genUpdateScore(modId, li);
-};
-window.genFail = function(subj, modId, li, i){
-  var it = window.DATA.generic[modId].lists[li].items[i];
-  var btn = $('gbtn-' + li + '-' + i);
-  if(btn) btn.disabled = true;
-  var inp = $('gin-' + li + '-' + i);
-  if(inp){
-    var ins = inp.tagName === 'INPUT' ? [inp] : (inp.querySelectorAll ? inp.querySelectorAll('.gf-in') : []);
-    for(var k=0;k<ins.length;k++){ ins[k].readOnly = true; }
-  }
-  var ch = $('gch-' + li + '-' + i);
-  if(ch){
-    var bs = ch.querySelectorAll('button');
-    for(var b=0;b<bs.length;b++){ bs[b].disabled = true; }
-  }
-  var fb = $('gfb-' + li + '-' + i);
-  if(fb && fb.className.indexOf('ok') < 0){ fb.className = 'fb bad show'; }
-  var ex = $('gex-' + li + '-' + i);
-  if(ex && ex.className.indexOf('show') < 0){ ex.className = 'expl show'; }
-  ex = ex || fb;
-  if(ex && ex.innerHTML.indexOf('Correct') < 0){ ex.innerHTML = '<b>Raté, réponse figée.</b> ' + it.e; }
-};
-window.checkGenFill = function(subj, modId, li, i){
-  window.bumpAction();
-  var it = window.DATA.generic[modId].lists[li].items[i];
-  var holder = $('gin-' + li + '-' + i);
-  var inputs = holder.querySelectorAll('.gf-in');
-  var allOk = true, details = '';
-  for(var n=0;n<inputs.length;n++){
-    var acc = it.a[n];
-    if(inputs.length === 1) acc = it.a;
-    if(!Array.isArray(acc)) acc = [acc];
-    var ok = false;
-    for(var v=0;v<acc.length;v++){ if(norm(inputs[n].value) === norm(acc[v])){ ok = true; break; } }
-    inputs[n].style.borderColor = ok ? 'var(--ok)' : 'var(--bad)';
-    if(!ok){ details += '<br>Réponse : <b>' + (Array.isArray(it.a[n]) ? it.a[n] : it.a[0]) + '</b>'; allOk = false; }
-  }
-  var fb = $('gfb-' + li + '-' + i);
-  fb.className = 'fb ' + (allOk ? 'ok' : 'bad');
-  if(allOk){
-    var isNew = addPoint(genKey(subj, modId, li, i));
-    window.genLock(subj, modId, li, i);
-    fb.innerHTML = 'Parfait ! ' + it.e + (isNew ? ' +1 Révi point (+1 min de jeu)' : '');
-  } else {
-    var anyVal = false;
-    for(var z=0;z<inputs.length;z++){ if(norm(inputs[z].value)) anyVal = true; }
-    if(anyVal){
-      window.genFail(subj, modId, li, i);
-      fb.innerHTML = 'Raté, réponse figée.' + details + '<br><i>' + it.e + '</i>';
-    } else {
-      fb.innerHTML = 'Remplis les champs puis valide.';
-    }
-  }
-  genUpdateScore(modId, li);
-};
-function genUpdateScore(modId, li){
-  var L = window.DATA.generic[modId].lists[li];
-  var done = 0;
-  for(var i=0;i<L.items.length;i++){
-    var fb = $('gfb-' + li + '-' + i);
-    var ex = $('gex-' + li + '-' + i);
-    if((fb && fb.className.indexOf('ok') >= 0) || (ex && ex.className.indexOf('show') >= 0 && ex.innerHTML.indexOf('Correct') >= 0)) done++;
-  }
-  $('gsc-' + li).innerHTML = done + ' / ' + L.items.length + ' réussies' + (done === L.items.length ? ' — parfait !' : '');
-}
-function route(){
-  window.scrollTo(0,0);
-  var h = location.hash.replace(/^#\/?/, '');
-  var parts = h.split('/');
-  refreshChip();
-  if(parts[0] === 'confidentialite'){ renderPrivacy(); return; }
-  if(parts[0] === 'certificat'){ renderCertificate(); return; }
-  if(parts[0] === 'creatif'){
-    if(!getActiveProfile()){ home(); return; }
-    renderCreatif(); return;
-  }
-  if(parts[0] === 'profil'){ renderProfiles(); return; }
-  if(!getActiveId()){
-    if(parts[0] === 'invite'){ setActive('invite'); }
-    renderProfiles();
-    if(getActiveId() === 'invite' && parts[0] === 'invite'){ home(); }
-    if(!getActiveId()){ return; }
-  }
-  if(!parts[0]) { home(); return; }
-  if(parts.length === 1){ subject(parts[0]); return; }
-  modulePage(parts[0], parts[1]);
-}
-window.inviteMode = function(){ setActive('invite'); location.hash = '#/'; route(); };
-window.addEventListener('hashchange', route);
-route();
-try {
-  var _lvl = getLevel();
-  var _ls = document.getElementById('lvl-switch');
-  if(_ls){
-    var _bs = _ls.querySelectorAll('button');
-    for(var _i=0; _i<_bs.length; _i++){
-      var _b = _bs[_i];
-      _b.className = (_b.getAttribute('data-lvl') === _lvl) ? 'on' : '';
-      if(_b.getAttribute('data-lvl') === 'daron'){ _b.style.display = (_lvl === 'daron') ? '' : 'none'; }
-    }
-  }
-  var _sub = document.querySelector('.brand-sub');
-  if(_sub){ _sub.textContent = (_lvl === '4') ? 'Révisions 4e' : (_lvl === '6') ? 'Révisions 6e' : (_lvl === '3') ? 'Révisions 3e' : (_lvl === 'daron' ? 'Mode Daron' : (_lvl === 'cm2' ? 'CM2' : 'Révisions 5e')); }
-  document.title = (_lvl === 'daron') ? 'Révi5 — Mode Daron' : 'Saison 1 — Révi5';
-  document.body.className = (document.body.className || '').replace(' daron', '') + (_lvl === 'daron' ? ' daron' : '');
-  var _creaBtn = document.getElementById('bar-crea');
-  if(_creaBtn && !getActiveProfile()){ _creaBtn.classList.add('crea-guest'); }
-  if(_lvl !== 'daron'){
-    var _brand = document.querySelector('.brand');
-    if(_brand){
-      var _taps = 0, _tt = null;
-      _brand.addEventListener('click', function(){
-        _taps++;
-        clearTimeout(_tt);
-        _tt = setTimeout(function(){ _taps = 0; }, 1200);
-        if(_taps >= 5){
-          _taps = 0;
-          var _c = prompt('Code parental requis pour ouvrir le Mode Daron :');
-          if(_c && normPin(_c) === 'R56677'){ setLevel('daron'); }
-        }
-      });
-    }
-  }
-} catch(e){}
-
-/* ---------- auto-refresh : toujours la derniere version ---------- */
-try {
-  if (window.fetch && sessionStorage.getItem('revi5-checked') !== R5_VERSION){
-    window.fetch('js/app.js?_v=' + Date.now(), { cache: 'no-store' })
-      .then(function(r){ return r.text(); })
-      .then(function(txt){
-        var m = txt.match(/var R5_VERSION = '([^']+)'/);
-        var dist = m && m[1];
-        if (dist && dist !== R5_VERSION && sessionStorage.getItem('revi5-checked') !== dist){
-          sessionStorage.setItem('revi5-checked', dist);
-          if (window.caches && caches.keys){
-            caches.keys().then(function(ks){
-              var ps = [];
-              for (var ci = 0; ci < ks.length; ci++){ ps.push(caches.delete(ks[ci])); }
-              return Promise.all(ps);
-            }).then(function(){ location.reload(); }, function(){ location.reload(); });
-          } else { location.reload(); }
-        } else {
-          sessionStorage.setItem('revi5-checked', R5_VERSION);
-        }
-      })
-      .catch(function(){});
-  }
-} catch(e){}
-})();
