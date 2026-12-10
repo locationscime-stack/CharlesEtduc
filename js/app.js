@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-10.34';
+var R5_VERSION = '2026-12-10.35';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -265,6 +265,21 @@ window.bumpAction = function(){
   var p = Math.max(0.02, 0.5 * Math.pow(60 / n, 1.2));
   if (Math.random() < p) window.openEgg();
 };
+function eggAnyLeft(){
+  var pool = window.DATA.eggs || [];
+  for (var k = 0; k < pool.length; k++) if (!eggTried('egg.' + k)) return true;
+  return false;
+}
+window.goAdvent = function(){
+  var q = document.getElementById('daily-quest');
+  if (q && q.scrollIntoView) q.scrollIntoView({behavior:'smooth'});
+  else alert('Fenêtre déjà ouverte aujourd’hui — reviens demain à 7h !');
+};
+window.openEgg = function(){
+  if (eggOpen) return;
+  if (eggAnyLeft()) window.showEgg();
+  else alert('Tous les Easter Eggs ont déjà été joués — une seule tentative par question !');
+};
 window.showEgg = function(){
   var pool = window.DATA.eggs || [];
   var free = [];
@@ -300,93 +315,10 @@ window.eggPick = function(i, o){
     setTimeout(function(){ if (ov.parentNode) ov.parentNode.removeChild(ov); eggOpen = false; route(); }, 2500);
   } else { eggOpen = false; }
 };
-/* ---------- easter egg special francais : 5 questions, 7h00-19h30 ---------- */
-var eggFrStep = 0;
-function eggFrWindow(){
-  var t = new Date();
-  var m = t.getHours() * 60 + t.getMinutes();
-  return m >= 420 && m < 1170;
-}
-function eggFrLeft(){
-  var pool = window.DATA.eggsFr || [];
-  var n = 0;
-  for (var k = 0; k < pool.length; k++) if (!eggTried('eggfr.' + k)) n++;
-  return n;
-}
-function eggAnyLeft(){
-  if (eggFrLeft() > 0) return true;
-  var pool = window.DATA.eggs || [];
-  for (var k = 0; k < pool.length; k++) if (!eggTried('egg.' + k)) return true;
-  return false;
-}
-window.goAdvent = function(){
-  var q = document.getElementById('daily-quest');
-  if (q && q.scrollIntoView) q.scrollIntoView({behavior:'smooth'});
-  else alert('Fenêtre déjà ouverte aujourd’hui — reviens demain à 7h !');
-};
-window.openEgg = function(){
-  if (eggOpen) return;
-  if (eggFrWindow() && eggFrLeft() > 0){ window.showEggFr(); return; }
-  var pool = window.DATA.eggs || [];
-  var free = 0;
-  for (var k = 0; k < pool.length; k++) if (!eggTried('egg.' + k)) free++;
-  if (free > 0){ window.showEgg(); return; }
-  if (eggFrLeft() > 0) alert('L\'Easter Egg français est disponible de 7h00 à 19h30 !');
-  else alert('Tous les Easter Eggs ont déjà été joués — une seule tentative par question !');
-};
-window.showEggFr = function(){
-  var pool = window.DATA.eggsFr || [];
-  if (!pool.length) return;
-  eggOpen = true; eggFrStep = 0;
-  var d = document.createElement('div');
-  d.className = 'lvlup egg';
-  d.id = 'egg-overlay';
-  d.innerHTML = '<div>🥚</div><b>EASTER EGG SPÉCIAL FRANÇAIS !</b><br>5 questions très difficiles — points comptés <u>double</u> !<br><span class="s" id="egg-fr-hdr"></span><br><span class="rankt eggq" id="egg-fr-q"></span><br><div class="eggopts" id="egg-fr-opts"></div><span class="s eggfb" id="egg-fb"></span>';
-  document.body.appendChild(d);
-  window.eggFrShow(0);
-};
-window.eggFrShow = function(i){
-  var pool = window.DATA.eggsFr || [];
-  var ov = $('egg-overlay');
-  while (i < pool.length && eggTried('eggfr.' + i)) i++;
-  if (i >= pool.length){
-    if (ov) setTimeout(function(){ if (ov.parentNode) ov.parentNode.removeChild(ov); eggOpen = false; route(); }, 2500);
-    else eggOpen = false;
-    return;
-  }
-  eggFrStep = i;
-  var it = pool[i];
-  var hdr = $('egg-fr-hdr'), q = $('egg-fr-q'), optsEl = $('egg-fr-opts'), fb = $('egg-fb');
-  if (!hdr || !q || !optsEl) { if (ov && ov.parentNode) ov.parentNode.removeChild(ov); eggOpen = false; return; }
-  hdr.innerHTML = 'Question ' + (i + 1) + ' / ' + pool.length;
-  q.innerHTML = it.q;
-  var oh = '';
-  for (var o = 0; o < it.opts.length; o++) oh += '<button onclick="eggFrPick(' + i + ',' + o + ')">' + it.opts[o] + '</button>';
-  optsEl.innerHTML = oh;
-  if (fb) fb.innerHTML = '';
-};
-window.eggFrPick = function(i, o){
-  var it = window.DATA.eggsFr[i];
-  markEggTried('eggfr.' + i);
-  var fb = $('egg-fb');
-  var good = it.a === o;
-  if (good) {
-    addPoint('eggfr.' + i, 2);
-    if (fb) fb.innerHTML = 'Bravo ! +2 Révi points (+2 min de jeu)';
-  } else {
-    if (fb) fb.innerHTML = 'Raté ! ' + it.e;
-  }
-  var ov = $('egg-overlay');
-  if (ov){
-    var bs = ov.querySelectorAll('button');
-    for (var b = 0; b < bs.length; b++) bs[b].disabled = true;
-  }
-  setTimeout(function(){ window.eggFrShow(i + 1); }, 1600);
-};
 /* ---------- certificat d'etudes ---------- */
 function countEggs(){
   var s = loadScore(), n = 0;
-  for(var k in s){ if(k.indexOf('egg.') === 0 || k.indexOf('eggfr.') === 0) n += 1; }
+  for(var k in s){ if(k.indexOf('egg.') === 0) n += 1; }
   return n;
 }
 /* ---------- Temps de jeu : minutes utilisables, points conserves ---------- */
@@ -867,14 +799,13 @@ function home(){
     }
     return det.length ? 'Révi points par matière — ' + det.join(' · ') : 'Des points à gagner dans toutes les matières';
   })() + '</p></section>';
-  var egFr = eggFrWindow() && eggFrLeft() > 0;
   var _now = new Date();
   var _adLog = window.adventDone ? window.adventDone() : null;
   var _advPlayed = !!loadScore()['bonus' + getLevel() + '.' + todayStr()] || (!!_adLog && !!_adLog[todayStr()]);
   var advOk = window.DATA.daily && ((_now.getHours() * 60 + _now.getMinutes()) >= 420) && !_advPlayed;
   h += '<div class="home-banner">';
   if (advOk) h += '<span class="adv-banner">🎁 Calendrier de l’Avent — fenêtre du jour <a href="#/" onclick="goAdvent(); return false">Y accéder</a></span>';
-  if (eggAnyLeft()) h += '<span class="egg-banner">🐣 Easter Egg — ' + (egFr ? '5 questions de français, points comptés double ! <a href="#/" onclick="openEgg(); return false">Y accéder 🎯</a>' : 'question bonus surprise, points doubles <a href="#/" onclick="openEgg(); return false">Tenter 🎯</a> · français de 7h00 à 19h30') + '</span>';
+  if (eggAnyLeft()) h += '<span class="egg-banner">🐣 Easter Egg — question bonus surprise, points comptés double ! <a href="#/" onclick="openEgg(); return false">Tenter 🎯</a></span>';
   h += '</div>';
   if(window.DATA.daily){
     var dIt = window.DATA.daily.items[window.dailyIndex()];
