@@ -1,4 +1,4 @@
-/* Révi — moteur audio (Web Audio API, zéro fichier externe) v3
+/* Révi — moteur audio (Web Audio API, zéro fichier externe) v4
    - Sons : tap, bonne réponse, erreur, victoire.
    - Musique de fond générative, bouton haut-parleur dans la barre du bas.
    - Correction iOS : les sons sont (re)planifiés une fois l'AudioContext réellement running.
@@ -81,18 +81,30 @@ function win(){
   });
 }
 
-/* --- Musique de fond générative --- */
-var SCALE = [220, 261.63, 293.66, 329.63, 392, 440, 523.25, 587.33];
-var CHORDS = [[110, 164.81, 220], [98, 146.83, 196], [123.47, 185, 246.94], [87.31, 130.81, 174.61]];
+/* --- Musique d'ambiance générative (progression C-Am-F-G, pads + mélodie) --- */
+var PROG = [
+  { pad: [261.63, 329.63, 392.00], bass: 130.81, mel: [523.25, 587.33, 659.25, 783.99] },   /* Do  */
+  { pad: [220.00, 261.63, 329.63], bass: 110.00, mel: [440.00, 523.25, 659.25, 587.33] },   /* La m */
+  { pad: [174.61, 220.00, 261.63], bass: 87.31,  mel: [349.23, 523.25, 440.00, 349.23] },   /* Fa  */
+  { pad: [196.00, 246.94, 293.66], bass: 98.00,  mel: [392.00, 587.33, 493.88, 392.00] }    /* Sol */
+];
 function musicStep(){
   if (!st.music) return;
   whenRunning(function (c){
+    var bar = Math.floor(step / 8) % PROG.length;
+    var ch = PROG[bar];
     var t = at(c, 0.05);
-    var chord = CHORDS[Math.floor(step / 8) % CHORDS.length];
-    if (step % 8 === 0) chord.forEach(function (f){ tone(c, f, t, 3.6, 'sine', 0.05, musicGain); });
-    if (step % 2 === 0 || Math.random() < 0.3) {
-      var n = SCALE[Math.floor(Math.random() * SCALE.length)];
-      tone(c, n, t + (step % 4) * 0.18, 0.5, 'triangle', 0.045, musicGain);
+    if (step % 8 === 0) {
+      ch.pad.forEach(function (f){ tone(c, f, t, 3.5, 'sine', 0.045, musicGain); });
+      tone(c, ch.bass, t, 3.5, 'sine', 0.04, musicGain);
+    }
+    /* mélodie régulière sur les temps forts, note tenue sur les autres */
+    if (step % 2 === 0) {
+      var n = ch.mel[(step / 2 | 0) % ch.mel.length];
+      tone(c, n, t, 0.75, 'triangle', 0.035, musicGain);
+    } else if (Math.random() < 0.35) {
+      var n2 = ch.mel[Math.floor(Math.random() * ch.mel.length)] / 2;
+      tone(c, n2, t, 0.4, 'sine', 0.025, musicGain);
     }
     step++;
   });
@@ -101,9 +113,9 @@ function startMusic(){
   var c = ac(); if (!c || musicTimer) return;
   musicGain.gain.cancelScheduledValues(c.currentTime);
   musicGain.gain.setValueAtTime(0.0001, c.currentTime);
-  musicGain.gain.exponentialRampToValueAtTime(0.5, c.currentTime + 1.5);
+  musicGain.gain.exponentialRampToValueAtTime(0.55, c.currentTime + 1.5);
   musicStep();
-  musicTimer = setInterval(musicStep, 720);
+  musicTimer = setInterval(musicStep, 420);
 }
 function stopMusic(){
   var c = ac();
@@ -164,6 +176,7 @@ function classify(text){
   return null;
 }
 function scanNode(node){
+  if (node.nodeType === 1 && node.className && node.className.indexOf('lvlup') === 0 && node.className.indexOf('egg') === -1) { win(); return; }
   if (node.nodeType !== 1 && node.nodeType !== 3) return;
   var cls = classify((node.textContent || '').trim().slice(0, 200));
   if (cls === 'good') good();
