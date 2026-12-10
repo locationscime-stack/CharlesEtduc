@@ -1,7 +1,8 @@
-/* Révi — moteur audio (Web Audio API, zéro fichier externe)
-   Sons synthétisés : tap, bonne réponse, mauvaise réponse, victoire.
-   Musique de fond générative (pentatonique douce), désactivable.
-   État persisté : localStorage 'revi5-sound-v1' → {sfx:true, music:false} */
+/* Révi — moteur audio (Web Audio API, zéro fichier externe) v2
+   - Sons : tap, bonne réponse, erreur, victoire.
+   - Musique de fond générative, bouton haut-parleur dans la barre du bas.
+   - Correction iOS : les sons sont (re)planifiés une fois l'AudioContext réellement running.
+   - Détection des réponses : classes 'fb ok' / 'fb bad' + textes Bravo/Raté. */
 (function(){
 'use strict';
 var KEY = 'revi5-sound-v1';
@@ -15,7 +16,7 @@ function ac(){
   if (!ctx) {
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
-    ctx = new AC();
+    try { ctx = new AC(); } catch (e) { return null; }
     master = ctx.createGain();
     master.gain.value = 0.9;
     master.connect(ctx.destination);
@@ -23,11 +24,21 @@ function ac(){
     musicGain.gain.value = 0;
     musicGain.connect(master);
   }
-  if (ctx.state === 'suspended') ctx.resume();
+  if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
   return ctx;
 }
-function tone(freq, t0, dur, type, vol, dest, glideTo){
+/* Exécute fn(ctx) dès que le contexte est running (réessaie après resume). */
+function whenRunning(fn, tried){
   var c = ac(); if (!c) return;
+  if (c.state === 'running') { fn(c); return; }
+  if (tried) return;
+  try {
+    var p = c.resume();
+    if (p && p.then) p.then(function (){ if (c.state === 'running') fn(c); }, function (){});
+    else setTimeout(function (){ if (c.state === 'running') fn(c); }, 150);
+  } catch (e) {}
+}
+function tone(c, freq, t0, dur, type, vol, dest, glideTo){
   var o = c.createOscillator(), g = c.createGain();
   o.type = type || 'sine';
   o.frequency.setValueAtTime(freq, t0);
@@ -38,44 +49,53 @@ function tone(freq, t0, dur, type, vol, dest, glideTo){
   o.connect(g); g.connect(dest || master);
   o.start(t0); o.stop(t0 + dur + 0.05);
 }
-function now(){ var c = ac(); return c ? c.currentTime : 0; }
+function at(c, delay){ return c.currentTime + (delay || 0); }
 
 /* --- Effets --- */
 function tap(){
-  if (!st.sfx) return; var c = ac(); if (!c) return;
-  tone(660, now(), 0.07, 'triangle', 0.12, null, 880);
+  if (!st.sfx) return;
+  whenRunning(function (c){ tone(c, 660, at(c, 0.005), 0.07, 'triangle', 0.14, null, 880); });
 }
 function good(){
-  if (!st.sfx) return; var c = ac(); if (!c) return; var t = now();
-  tone(523.25, t, 0.12, 'sine', 0.22);
-  tone(659.25, t + 0.09, 0.12, 'sine', 0.22);
-  tone(783.99, t + 0.18, 0.22, 'sine', 0.24);
+  if (!st.sfx) return;
+  whenRunning(function (c){
+    var t = at(c, 0.005);
+    tone(c, 523.25, t, 0.12, 'sine', 0.24);
+    tone(c, 659.25, t + 0.09, 0.12, 'sine', 0.24);
+    tone(c, 783.99, t + 0.18, 0.22, 'sine', 0.26);
+  });
 }
 function bad(){
-  if (!st.sfx) return; var c = ac(); if (!c) return; var t = now();
-  tone(196, t, 0.18, 'sawtooth', 0.14, null, 150);
-  tone(147, t + 0.14, 0.26, 'sawtooth', 0.12, null, 110);
+  if (!st.sfx) return;
+  whenRunning(function (c){
+    var t = at(c, 0.005);
+    tone(c, 196, t, 0.18, 'sawtooth', 0.16, null, 150);
+    tone(c, 147, t + 0.14, 0.26, 'sawtooth', 0.14, null, 110);
+  });
 }
 function win(){
-  if (!st.sfx) return; var c = ac(); if (!c) return; var t = now();
-  [523.25, 659.25, 783.99, 1046.5].forEach(function (f, k){ tone(f, t + k * 0.09, 0.25, 'triangle', 0.2); });
+  if (!st.sfx) return;
+  whenRunning(function (c){
+    var t = at(c, 0.005);
+    [523.25, 659.25, 783.99, 1046.5].forEach(function (f, k){ tone(c, f, t + k * 0.09, 0.25, 'triangle', 0.22); });
+  });
 }
 
 /* --- Musique de fond générative --- */
 var SCALE = [220, 261.63, 293.66, 329.63, 392, 440, 523.25, 587.33];
 var CHORDS = [[110, 164.81, 220], [98, 146.83, 196], [123.47, 185, 246.94], [87.31, 130.81, 174.61]];
 function musicStep(){
-  var c = ac(); if (!c || !st.music) return;
-  var t = now() + 0.05;
-  var chord = CHORDS[Math.floor(step / 8) % CHORDS.length];
-  if (step % 8 === 0) {
-    chord.forEach(function (f){ tone(f, t, 3.6, 'sine', 0.05, musicGain); });
-  }
-  if (step % 2 === 0 || Math.random() < 0.3) {
-    var n = SCALE[Math.floor(Math.random() * SCALE.length)];
-    tone(n, t + (step % 4) * 0.18, 0.5, 'triangle', 0.045, musicGain);
-  }
-  step++;
+  if (!st.music) return;
+  whenRunning(function (c){
+    var t = at(c, 0.05);
+    var chord = CHORDS[Math.floor(step / 8) % CHORDS.length];
+    if (step % 8 === 0) chord.forEach(function (f){ tone(c, f, t, 3.6, 'sine', 0.05, musicGain); });
+    if (step % 2 === 0 || Math.random() < 0.3) {
+      var n = SCALE[Math.floor(Math.random() * SCALE.length)];
+      tone(c, n, t + (step % 4) * 0.18, 0.5, 'triangle', 0.045, musicGain);
+    }
+    step++;
+  });
 }
 function startMusic(){
   var c = ac(); if (!c || musicTimer) return;
@@ -101,12 +121,12 @@ function setMusic(on){
 }
 function setSfx(on){ st.sfx = !!on; save(); updateToggle(); }
 
-/* --- Bouton de contrôle dans la barre du bas --- */
-var SPK_ON = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z" fill="#fff"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a8.5 8.5 0 0 1 0 13" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>';
-var SPK_OFF = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z" fill="#fff"/><path d="M16 9l6 6M22 9l-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
+/* --- Bouton haut-parleur dans la barre du bas (même style que les autres) --- */
+var SPK_ON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z" fill="#fff"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a8.5 8.5 0 0 1 0 13" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>';
+var SPK_OFF = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z" fill="#fff" opacity=".55"/><path d="M16 9l6 6M22 9l-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
 function updateToggle(){
   var b = (typeof document.getElementById === 'function') ? document.getElementById('snd-toggle') : null;
-  if (b) b.innerHTML = st.music ? SPK_ON : SPK_OFF;
+  if (b) b.innerHTML = (st.music || st.sfx) ? SPK_ON : SPK_OFF;
 }
 function ensureToggle(){
   var bar = document.querySelector && document.querySelector('.bottombar');
@@ -114,49 +134,73 @@ function ensureToggle(){
   if (!bar || already) return;
   var b = document.createElement('button');
   b.id = 'snd-toggle';
+  b.className = 'lvl-cert';
   b.setAttribute('aria-label', 'Musique');
-  b.style.cssText = 'background:none; border:none; padding:4px; cursor:pointer; display:flex; align-items:center; opacity:.85';
-  b.onclick = function (e){ e.stopPropagation(); setMusic(!st.music); if (st.sfx) tap(); };
+  b.title = 'Musique de fond';
+  b.onclick = function (e){
+    e.preventDefault(); e.stopPropagation();
+    setMusic(!st.music);
+    if (st.music && st.sfx) good();
+  };
   bar.appendChild(b);
   updateToggle();
 }
 
-/* --- Détection des réponses (texte de feedback inséré dans le DOM) --- */
-var GOOD_RE = /(bien jou|bravo|parfait|exact|correct|super|gagn|c’est bien|bien !)/i;
-var BAD_RE = /(presque|oups|incorrect|essaie encore|raté|faux|perdu|erreur|pas ça)/i;
+/* --- Détection des réponses --- */
+var GOOD_RE = /(bravo|parfait|exact|bien jou|super|gagn|c’est bien)/i;
+var BAD_RE = /(raté|presque|oups|incorrect|essaie encore|erreur|faux|réponse attendue)/i;
 function classify(text){
   if (BAD_RE.test(text)) return 'bad';
   if (GOOD_RE.test(text)) return 'good';
   return null;
 }
 function scanNode(node){
-  if (node.nodeType !== 1) return;
-  var text = (node.textContent || '').trim();
-  if (!text || text.length > 220) return;
-  var cls = classify(text);
+  if (node.nodeType !== 1 && node.nodeType !== 3) return;
+  var cls = classify((node.textContent || '').trim().slice(0, 200));
   if (cls === 'good') good();
   else if (cls === 'bad') bad();
 }
-var obs = null;
+var obs = null, classObs = null, seen = 0;
 function startObserver(){
-  if (obs || !window.MutationObserver) return;
+  if (!window.MutationObserver || obs) return;
   obs = new MutationObserver(function (muts){
-    muts.forEach(function (m){
-      for (var k = 0; k < m.addedNodes.length; k++) scanNode(m.addedNodes[k]);
-    });
+    for (var m = 0; m < muts.length; m++) {
+      var ad = muts[m].addedNodes;
+      for (var k = 0; k < ad.length; k++) {
+        var n = ad[k];
+        if (n.nodeType === 1 && n.className && n.className.indexOf('fb') > -1 && (n.className.indexOf('ok') > -1 || n.className.indexOf('bad') > -1)) {
+          (n.className.indexOf('ok') > -1) ? good() : bad();
+        } else scanNode(n);
+      }
+    }
   });
   obs.observe(document.body, { childList: true, subtree: true });
+  /* Changements de className sur éléments existants (fb ok / fb bad) */
+  classObs = new MutationObserver(function (muts){
+    for (var m = 0; m < muts.length; m++) {
+      var t = muts[m].target;
+      if (!t || !t.className) continue;
+      if (/fb/.test(t.className)) {
+        if (t.className.indexOf('ok') > -1) good();
+        else if (t.className.indexOf('bad') > -1) bad();
+      }
+    }
+  });
+  classObs.observe(document.body, { attributes: true, attributeFilter: ['class'], subtree: true });
 }
 
 /* --- Déverrouillage audio (politique navigateurs) --- */
 function unlock(){
-  ac();
+  whenRunning(function (){});
   if (st.music) startMusic();
   document.removeEventListener('touchend', unlock);
+  document.removeEventListener('touchstart', unlock);
   document.removeEventListener('click', unlock);
+  document.removeEventListener('pointerdown', unlock);
 }
-document.addEventListener('touchend', unlock, { once: false, passive: true });
-document.addEventListener('click', unlock, { once: false });
+['touchend', 'touchstart', 'pointerdown', 'click'].forEach(function (ev){
+  document.addEventListener(ev, unlock, { passive: true });
+});
 
 /* --- Tap global sur boutons et liens --- */
 document.addEventListener('click', function (e){
