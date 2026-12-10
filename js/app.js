@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-10.40';
+var R5_VERSION = '2026-12-10.41';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -1531,6 +1531,14 @@ function route(){
 }
 window.inviteMode = function(){ setActive('invite'); location.hash = '#/'; route(); };
 window.addEventListener('hashchange', route);
+window.lvlDrawerClose = function(){
+  var dr = document.getElementById('lvl-drawer');
+  if(dr) dr.classList.remove('open');
+};
+document.addEventListener('click', function(ev){
+  var dr = document.getElementById('lvl-drawer');
+  if(dr && dr.classList.contains('open') && !dr.contains(ev.target)) dr.classList.remove('open');
+}, true);
 route();
 try {
   var _lvl = getLevel();
