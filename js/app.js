@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-10.43';
+var R5_VERSION = '2026-12-10.44';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -73,9 +73,11 @@ window.loadCustomMods = function(){
       var m = mods[i];
       m.lists = creaNormalize(m.lists || []);
       if(!m.lists.length) continue;
-      window.DATA.modules.mesrevis.push({id:m.id, title:m.title, desc:m.desc, ic:m.ic || '📸', color:'#ec4899'});
-      window.DATA.fiches[m.id] = m.fiche;
-      window.DATA.lessons[m.id] = m.fiche;
+      window.DATA.modules.mesrevis.push({id:m.id, title: creaText(m.title), desc: creaText(m.desc), ic: m.ic || '📸', color:'#ec4899'});
+      var fichesS = [];
+      for(var fi=0; fi<(m.fiche || []).length; fi++) fichesS.push(creaSan(m.fiche[fi]));
+      window.DATA.fiches[m.id] = fichesS;
+      window.DATA.lessons[m.id] = fichesS;
       window.DATA.generic[m.id] = { lists: m.lists };
     }
   } catch(e){}
@@ -370,6 +372,8 @@ function renderCertificate(){
   document.getElementById('app').innerHTML = h;
 }
 /* ---------- Révi Créatif : photo du cours -> page personnelle ---------- */
+function creaText(s){ s = String(s || ''); s = s.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'"); return esc(s); }
+function creaSan(str){ return String(str || '').replace(/<\s*script[\s\S]*?<\s*\/\s*script\s*>/gi, '').replace(/<\s*\/?\s*script[^>]*>/gi, '').replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '').replace(/javascript:/gi, ''); }
 function creaNormalize(lists){
   var out = [];
   for(var li=0; li<lists.length; li++){
@@ -379,14 +383,14 @@ function creaNormalize(lists){
     if(L.type === 'fill'){
       for(var k=0; k<L.items.length; k++){
         var it = L.items[k];
-        var src = String(it.s || it.q || '').replace(/\{\s*\}/g, '{...}');
+        var src = creaText(it.s || it.q || '').replace(/\{\s*\}/g, '{...}');
         var marks = src.match(/\{[^}]*\}/g) || [];
         if(!marks.length) continue;
         var ans = it.a;
         if(typeof ans === 'string') ans = [ans];
         if(!Array.isArray(ans) || !ans.length) continue;
         while(ans.length < marks.length) ans.push(ans[ans.length - 1]);
-        items.push({ s: src, a: ans, e: it.e || '' });
+        items.push({ s: src, a: ans, e: creaText(it.e) });
       }
     } else if(L.type === 'choice'){
       for(var c=0; c<L.items.length; c++){
@@ -395,16 +399,18 @@ function creaNormalize(lists){
         var ai = ct.a;
         if(typeof ai === 'string') ai = parseInt(ai, 10);
         if(typeof ai !== 'number' || ai < 0 || ai >= ct.opts.length) ai = 0;
-        items.push({ q: ct.q, opts: ct.opts, a: ai, e: ct.e || '' });
+        var optE = [];
+        for(var oe=0; oe<ct.opts.length; oe++) optE.push(creaText(ct.opts[oe]));
+        items.push({ q: creaText(ct.q), opts: optE, a: ai, e: creaText(ct.e) });
       }
     } else if(L.type === 'transform'){
       for(var t=0; t<L.items.length; t++){
         var tt = L.items[t];
         if(!tt.q || (!tt.a && !tt.alts)) continue;
-        items.push({ q: tt.q, a: tt.a || '', alts: tt.alts || [], hint: tt.hint || '' });
+        items.push({ q: creaText(tt.q), a: creaSan(tt.a || ''), alts: (tt.alts || []).map(creaSan), hint: creaText(tt.hint) });
       }
     }
-    if(items.length) out.push({ type: L.type, title: L.title || 'Exercice', items: items });
+    if(items.length) out.push({ type: L.type, title: creaText(L.title || 'Exercice'), items: items });
   }
   return out;
 }
@@ -492,7 +498,7 @@ window.analyzeCreatif = function(){
     data.lists = creaNormalize(data.lists || []);
     var saveMod = function(d){
       var list = creativData();
-      list.push({ id: 'crea' + Date.now(), title: d.titre || 'Mon cours', desc: d.desc || 'Fiche et exercices créés depuis une photo', ic: '📸', fiche: d.fiche || [], lists: d.lists });
+      list.push({ id: 'crea' + Date.now(), title: creaText(d.titre || 'Mon cours'), desc: creaText(d.desc || 'Fiche et exercices créés depuis une photo'), ic: '📸', fiche: (d.fiche || []).map(creaSan), lists: d.lists });
       creativSave(list);
       location.hash = '#/mesrevis';
       location.reload();

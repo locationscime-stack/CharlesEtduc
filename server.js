@@ -41,7 +41,7 @@ const server = http.createServer(function (req, res) {
   });
 });
 
-server.listen(PORT, '0.0.0.0', function () {
+server.listen(PORT, '127.0.0.1', function () {
   const os = require('os');
   const ifs = os.networkInterfaces();
   const ips = [];
