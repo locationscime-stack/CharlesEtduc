@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-10.33';
+var R5_VERSION = '2026-12-10.34';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -297,7 +297,7 @@ window.eggPick = function(i, o){
   if (ov) {
     var bs = ov.querySelectorAll('button');
     for (var b = 0; b < bs.length; b++) bs[b].disabled = true;
-    setTimeout(function(){ if (ov.parentNode) ov.parentNode.removeChild(ov); eggOpen = false; }, 2500);
+    setTimeout(function(){ if (ov.parentNode) ov.parentNode.removeChild(ov); eggOpen = false; route(); }, 2500);
   } else { eggOpen = false; }
 };
 /* ---------- easter egg special francais : 5 questions, 7h00-19h30 ---------- */
@@ -350,7 +350,7 @@ window.eggFrShow = function(i){
   var ov = $('egg-overlay');
   while (i < pool.length && eggTried('eggfr.' + i)) i++;
   if (i >= pool.length){
-    if (ov) setTimeout(function(){ if (ov.parentNode) ov.parentNode.removeChild(ov); eggOpen = false; }, 2500);
+    if (ov) setTimeout(function(){ if (ov.parentNode) ov.parentNode.removeChild(ov); eggOpen = false; route(); }, 2500);
     else eggOpen = false;
     return;
   }
@@ -843,6 +843,7 @@ window.dailyPick = function(o){
     for(var w=0;w<buttons.length;w++){ buttons[w].disabled = true; }
     fb.innerHTML = 'Raté, réponse figée — aucun point pour cette fenêtre. ' + it.e + ' Reviens demain à 7h !';
   }
+  setTimeout(function(){ route(); }, 3500);
 };
 function home(){
   var g = noteGlobale();
@@ -868,7 +869,9 @@ function home(){
   })() + '</p></section>';
   var egFr = eggFrWindow() && eggFrLeft() > 0;
   var _now = new Date();
-  var advOk = window.DATA.daily && ((_now.getHours() * 60 + _now.getMinutes()) >= 420);
+  var _adLog = window.adventDone ? window.adventDone() : null;
+  var _advPlayed = !!loadScore()['bonus' + getLevel() + '.' + todayStr()] || (!!_adLog && !!_adLog[todayStr()]);
+  var advOk = window.DATA.daily && ((_now.getHours() * 60 + _now.getMinutes()) >= 420) && !_advPlayed;
   h += '<div class="home-banner">';
   if (advOk) h += '<span class="adv-banner">🎁 Calendrier de l’Avent — fenêtre du jour <a href="#/" onclick="goAdvent(); return false">Y accéder</a></span>';
   if (eggAnyLeft()) h += '<span class="egg-banner">🐣 Easter Egg — ' + (egFr ? '5 questions de français, points comptés double ! <a href="#/" onclick="openEgg(); return false">Y accéder 🎯</a>' : 'question bonus surprise, points doubles <a href="#/" onclick="openEgg(); return false">Tenter 🎯</a> · français de 7h00 à 19h30') + '</span>';
