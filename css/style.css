@@ -141,7 +141,7 @@ body.daron{background:linear-gradient(rgba(15,18,38,.45),rgba(15,18,38,.6)),url(
 @keyframes lvlbounce{from{transform:translateY(0)}to{transform:translateY(-14px) scale(1.06)}}
 
 /* ===== Barre de navigation basse ===== */
-.bottombar{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(env(safe-area-inset-bottom, 0px) + 12px); z-index:20; display:flex; align-items:center; justify-content:center; gap:8px; padding:8px 16px; background:rgba(99,102,241,.42); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,.65); border-radius:999px; box-shadow:0 6px 18px rgba(15,23,42,.28)}
+.bottombar{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(env(safe-area-inset-bottom, 0px) + 4px); z-index:20; display:flex; align-items:center; justify-content:center; gap:8px; padding:8px 16px; background:rgba(99,102,241,.42); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,.65); border-radius:999px; box-shadow:0 6px 18px rgba(15,23,42,.28)}
 .bottombar .prof-chip{margin-left:0; background:rgba(255,255,255,.18); padding:.3rem .7rem .3rem .3rem; font-size:.78rem; max-width:38vw; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; flex:none}
 .bottombar .lvl-home{border-color:rgba(255,255,255,.6); font-size:1.2rem; background:rgba(255,255,255,.14)}
 body{padding-bottom:64px}
