@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-10.31';
+var R5_VERSION = '2026-12-10.32';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -243,9 +243,21 @@ window.levelUpToast = function(oldPts){
   document.body.appendChild(d);
   setTimeout(function(){ if (d.parentNode) d.parentNode.removeChild(d); }, 4000);
 };
-/* ---------- easter egg : question bonus doublement comptee ---------- */
+/* ---------- easter egg : question bonus doublement comptee, une seule tentative par question ---------- */
 var eggOpen = false;
 function actionsKey(){ return 'revi5-actions-' + (getActiveId() || 'invite'); }
+function eggTriedKey(){ return 'revi5-eggtried-' + (getActiveId() || 'invite'); }
+function loadEggTried(){
+  try { var v = JSON.parse(localStorage.getItem(eggTriedKey()) || '[]'); return Array.isArray(v) ? v : []; } catch(e){ return []; }
+}
+function markEggTried(id){
+  var t = loadEggTried();
+  if (t.indexOf(id) < 0){
+    t.push(id);
+    try { localStorage.setItem(eggTriedKey(), JSON.stringify(t)); } catch(e){}
+  }
+}
+function eggTried(id){ return loadEggTried().indexOf(id) >= 0; }
 window.bumpAction = function(){
   var n = 0;
   try { n = parseInt(localStorage.getItem(actionsKey()) || '0', 10) + 1; localStorage.setItem(actionsKey(), String(n)); } catch(e){ return; }
@@ -255,9 +267,11 @@ window.bumpAction = function(){
 };
 window.showEgg = function(){
   var pool = window.DATA.eggs || [];
-  if (!pool.length) return;
+  var free = [];
+  for (var k = 0; k < pool.length; k++) if (!eggTried('egg.' + k)) free.push(k);
+  if (!free.length) return;
   eggOpen = true;
-  var i = Math.floor(Math.random() * pool.length);
+  var i = free[Math.floor(Math.random() * free.length)];
   var it = pool[i];
   var d = document.createElement('div');
   d.className = 'lvlup egg';
@@ -270,6 +284,7 @@ window.showEgg = function(){
 };
 window.eggPick = function(i, o){
   var it = window.DATA.eggs[i];
+  markEggTried('egg.' + i);
   var fb = $('egg-fb');
   var good = it.a === o;
   if (good) {
@@ -293,10 +308,10 @@ function eggFrWindow(){
   return m >= 420 && m < 1170;
 }
 function eggFrLeft(){
-  var s = loadScore(), n = 0;
-  for(var k in s){ if(k.indexOf('eggfr.') === 0) n += 1; }
   var pool = window.DATA.eggsFr || [];
-  return Math.max(0, pool.length - n);
+  var n = 0;
+  for (var k = 0; k < pool.length; k++) if (!eggTried('eggfr.' + k)) n++;
+  return n;
 }
 window.goAdvent = function(){
   var q = document.getElementById('daily-quest');
@@ -305,8 +320,12 @@ window.goAdvent = function(){
 };
 window.openEgg = function(){
   if (eggOpen) return;
-  if (eggFrWindow() && eggFrLeft() > 0) window.showEggFr();
-  else window.showEgg();
+  if (eggFrWindow() && eggFrLeft() > 0){ window.showEggFr(); return; }
+  var pool = window.DATA.eggs || [];
+  var free = 0;
+  for (var k = 0; k < pool.length; k++) if (!eggTried('egg.' + k)) free++;
+  if (free > 0) window.showEgg();
+  else alert('Tous les Easter Eggs ont déjà été joués — une seule tentative par question !');
 };
 window.showEggFr = function(){
   var pool = window.DATA.eggsFr || [];
@@ -322,6 +341,7 @@ window.showEggFr = function(){
 window.eggFrShow = function(i){
   var pool = window.DATA.eggsFr || [];
   var ov = $('egg-overlay');
+  while (i < pool.length && eggTried('eggfr.' + i)) i++;
   if (i >= pool.length){
     if (ov) setTimeout(function(){ if (ov.parentNode) ov.parentNode.removeChild(ov); eggOpen = false; }, 2500);
     else eggOpen = false;
@@ -340,6 +360,7 @@ window.eggFrShow = function(i){
 };
 window.eggFrPick = function(i, o){
   var it = window.DATA.eggsFr[i];
+  markEggTried('eggfr.' + i);
   var fb = $('egg-fb');
   var good = it.a === o;
   if (good) {
