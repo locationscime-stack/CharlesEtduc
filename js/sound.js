@@ -1,4 +1,4 @@
-/* Révi — moteur audio (Web Audio API, zéro fichier externe) v2
+/* Révi — moteur audio (Web Audio API, zéro fichier externe) v3
    - Sons : tap, bonne réponse, erreur, victoire.
    - Musique de fond générative, bouton haut-parleur dans la barre du bas.
    - Correction iOS : les sons sont (re)planifiés une fois l'AudioContext réellement running.
@@ -6,7 +6,7 @@
 (function(){
 'use strict';
 var KEY = 'revi5-sound-v1';
-var st = { sfx: true, music: false };
+var st = { sfx: true, music: false, musicPref: false };
 try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); if (o && typeof o.sfx === 'boolean') st = o; } } catch (e) {}
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
 
@@ -139,8 +139,17 @@ function ensureToggle(){
   b.title = 'Musique de fond';
   b.onclick = function (e){
     e.preventDefault(); e.stopPropagation();
-    setMusic(!st.music);
-    if (st.music && st.sfx) good();
+    var on = st.sfx || st.music;
+    if (on) {
+      st.musicPref = st.music;
+      st.music = false; st.sfx = false;
+      stopMusic(); save(); updateToggle();
+    } else {
+      st.sfx = true; st.music = !!st.musicPref;
+      save(); updateToggle();
+      if (st.music) startMusic();
+      good();
+    }
   };
   bar.appendChild(b);
   updateToggle();
