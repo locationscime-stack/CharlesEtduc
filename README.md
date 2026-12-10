@@ -45,7 +45,7 @@ Maths financières (intérêts simples/composés, règle de 72, emprunts, TAEG, 
 - **Utiliser mon temps** : depuis le Certificat d'Études, conversion des Révi points en minutes de jeu — première utilisation : 20 min, ensuite par tranches de 10 min ; chaque validation demande le code parent (R5-6667). Les Révi points restent acquis pour le niveau, seules les minutes utilisées disparaissent.
 - **Certificat d'Études** : diplôme de l'Académie Révi5 affichant le nom du profil, la date, les Révi points, le rang et niveau atteints, le temps de jeu gagné et le nombre d'Easter Eggs trouvés.
 - **Révi Créatif (📸)** : photographie une page de cours, l'API vision Mistral génère une fiche de révision + 5 QCM + 5 champs à trous dans la matière « Mes Révis » ; si l'IA renvoie le cours sans exercices, une seconde passe les génère automatiquement à partir de la fiche. Clé API saisie une fois par un parent (vérifiée en direct), stockée uniquement sur l'appareil ; visible uniquement avec un profil connecté ; révis cloisonnées par profil ; suppression d'un profil purge ses données (RGPD).
-- **Easter Egg** : question bonus maths en plein écran (même style que le passage de niveau), points comptés double (+2 Révi points). Déclenchement aléatoire après 60 questions validées, puis de plus en plus rare (50 % à 60 actions, plancher 2 %). Une seule tentative.
+- **Easter Egg** : question bonus maths en plein écran (même style que le passage de niveau), points comptés double (+2 Révi points). Déclenchement aléatoire après 60 questions validées, puis de plus en plus rare (50 % à 60 actions, plancher 2 %). Pool limité à 2 questions, une seule tentative chacune.
 - **Easter Egg** (mise à jour) : question bonus maths surprise, une seule tentative par question puis elle disparaît ; bandeau 🐣 masqué une fois toutes les questions jouées. (La série spéciale française 7h00–19h30 a été supprimée en v3.18.) Signalé sur l’accueil par un badge 🐣 au style Saison 2 (dégradé magenta/violet, texte jaune, liseré vert, halo animé) avec un lien d’accès direct (chaque question ne rapporte des points qu’une fois). À partir de 7h00, un badge 🎁 au même style signale la fenêtre du calendrier de l’Avent avec un lien d’accès.
 - **Suivi par module** : chaque module affiche une pastille « x/y » sur la page matière — grise (rien fait), violette (entamé), verte « tout est fait ! » (complet).
 - **Réponses tolérantes** : la normalisation ignore les différences d'article (le/la/l'/un...), la casse, la ponctuation et les accents ; « clés » = « clefs », « cm » = « centimètres ».
@@ -153,6 +153,9 @@ Sur le téléphone connecté au même réseau wifi, ouvrir l'adresse wifi affich
 ### v3.7 — Révi Créatif : exercices corrigés
 - Correction du bug « seul le cours s'affiche » : les exercices générés par l'IA sont convertis au format interne (champs `s`/`q`, réponses en tableau, index numériques, accolades vides `{}` acceptées) à la création ET au chargement — QCM et champs à trous s'affichent, se valident et rapportent des points, y compris pour les modules déjà créés avant le correctif.
 - Items invalides filtrés, modèle vision `mistral-medium-latest` vérifié par test réel, clé API validée en direct à l'enregistrement, accès limité aux profils connectés.
+
+### v3.19 — Easter Egg : pool réduit à 2 questions
+- Le pool de questions bonus maths passe de 10 à 2 ; l’Easter Egg se termine donc après 2 questions jouées par profil.
 
 ### v3.18 — Suppression de l’Easter Egg français (7h00–19h30)
 - La série spéciale de 5 questions de français et sa plage horaire 7h00–19h30 sont supprimées : l’Easter Egg redevient uniquement la question bonus maths classique (une seule tentative par question, bandeau masqué une fois tout joué).

@@ -426,14 +426,6 @@ exos: {
 eggs: [
   {q:'Combien font 7 × 8 + 4 × 5 ?', opts:['76','56','96'], a:0, e:'7×8 = 56, 4×5 = 20, 56 + 20 = 76. Multiplications avant additions !'},
   {q:'Quel est le périmètre d’un rectangle de 7 cm sur 4 cm ?', opts:['28 cm','22 cm','11 cm'], a:1, e:'2 × (7 + 4) = 22 cm.'},
-  {q:'Combien de minutes dans 2 h 35 min ?', opts:['155','135','235'], a:0, e:'2 × 60 + 35 = 155 min.'},
-  {q:'Les angles d’un triangle mesurent 90° et 45°. Le troisième ?', opts:['45°','55°','90°'], a:0, e:'180 − 90 − 45 = 45°.'},
-  {q:'0,5 × 0,4 = ?', opts:['0,2','2','0,09'], a:0, e:'5 × 4 = 20, deux chiffres après la virgule : 0,20.'},
-  {q:'Un triangle a 3 côtés égaux. Ses angles valent ?', opts:['60° chacun','90° chacun','45° chacun'], a:0, e:'Équilatéral : 180 ÷ 3 = 60°.'},
-  {q:'Combien font 15 % de 200 ?', opts:['30','20','35'], a:0, e:'200 × 15 ÷ 100 = 30.'},
-  {q:'Le double de la moitié de 54 ?', opts:['54','27','108'], a:0, e:'Moitié : 27, double : 54.'},
-  {q:'Avec quelle unité mesure-t-on un angle ?', opts:['Le degré','Le cm²','Le litre'], a:0, e:'Les angles se mesurent en degrés (°).'},
-  {q:'5³ = ?', opts:['125','15','53'], a:0, e:'5 × 5 × 5 = 125.'}
 ],
 daily: { bonus: 2, items: [
     {q:'Que vaut la somme des angles d’un triangle ?', opts:['90°','180°','360°'], a:1, e:'Toujours 180°.', mod:'Maths'},
