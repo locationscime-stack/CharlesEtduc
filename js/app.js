@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-10.39';
+var R5_VERSION = '2026-12-10.40';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -934,7 +934,7 @@ function home(){
     'chaque bonne réponse rapporte 1 Révi point, et 1 Révi point = 1 minute de jeu gagnée (120 min max).</p></section>';
   var _pq = getActiveProfile();
   if(_pq && (((_pq.fav || []).filter(Boolean).length) || ((_pq.weak || []).filter(Boolean).length))){
-    h += '<p style="text-align:center; margin:.6rem 0"><a class="btn" href="#/monquizz" style="display:inline-block; text-decoration:none; width:100%">🎯 Mon quizz du jour — tes matières' + (window.mqDone() ? ' (déjà gagné aujourd’hui)' : '') + '</a></p>';
+    h += '<p style="text-align:center; margin:.6rem 0"><a class="btn" href="#/monquizz" style="display:inline-block; text-decoration:none; width:100%; background:#fff; color:var(--primary-dark); border:1.5px solid var(--primary)">🎯 Mon quizz du jour — tes matières' + (window.mqDone() ? ' (déjà gagné aujourd’hui)' : '') + '</a></p>';
   }
   h += '<section class="exo"><h2>Ma progression</h2>' +
     '<div class="pbar"><span style="width:' + pct + '%"></span></div>' +
