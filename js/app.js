@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-10.51';
+var R5_VERSION = '2026-12-10.52';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -949,7 +949,7 @@ function home(){
   var pct = Math.round(g.pts / g.total * 100);
   var p = getActiveProfile();
   var h = '<section class="hero"><span class="hero-tag">SAISON 1 — NOUVELLES QUÊTES</span><h1>Bienvenue sur Révi</h1>' +
-    '<p>Ta nouvelle appli de révisions !!<br>Choisis ta classe ici <a href=\"javascript:void(0)\" onclick=\"document.getElementById('lvl-drawer').classList.add('open')\" style=\"vertical-align:middle\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" style=\"vertical-align:middle\"><circle cx=\"5\" cy=\"5\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"5\" cy=\"12\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"5\" cy=\"19\" r=\"2.2\" fill=\"#fff\"/><path d=\"M10.5 5h10M10.5 12h10M10.5 19h10\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg></a><br>1 bonne réponse = 1 min de temps de jeu gagné.</p></section>';
+    '<p>Ta nouvelle appli de révisions !!<br>Choisis ta classe ici <svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\" style=\"vertical-align:middle\"><circle cx=\"5\" cy=\"5\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"5\" cy=\"12\" r=\"2.2\" fill=\"#fff\"/><circle cx=\"5\" cy=\"19\" r=\"2.2\" fill=\"#fff\"/><path d=\"M10.5 5h10M10.5 12h10M10.5 19h10\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg><br>1 bonne réponse = 1 min de temps de jeu gagné.</p></section>';
   var _pq = getActiveProfile();
   if(_pq && (((_pq.fav || []).filter(Boolean).length) || ((_pq.weak || []).filter(Boolean).length))){
     h += '<p style="text-align:center; margin:.6rem 0"><a class="btn" href="#/monquizz" style="display:inline-block; text-decoration:none; width:100%; background:#fff; color:var(--primary-dark); border:1.5px solid var(--primary)">🎯 Mon quizz du jour — tes matières' + (window.mqDone() ? ' (déjà gagné aujourd’hui)' : '') + '</a></p>';
