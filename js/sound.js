@@ -113,9 +113,8 @@ function musicStep(){
 }
 function startMusic(){
   var c = ac(); if (!c || musicTimer) return;
-  musicGain.gain.cancelScheduledValues(c.currentTime);
-  musicGain.gain.setValueAtTime(0.0001, c.currentTime);
-  musicGain.gain.exponentialRampToValueAtTime(0.55, c.currentTime + 1.5);
+  try { musicGain.gain.cancelScheduledValues(c.currentTime); } catch (e) {}
+  musicGain.gain.value = 0.55;
   musicStep();
   musicTimer = setInterval(musicStep, 420);
 }
