@@ -83,49 +83,25 @@ function win(){
   });
 }
 
-/* --- Musique d'ambiance générative (progression C-Am-F-G, pads + mélodie) --- */
-var PROG = [
-  { pad: [261.63, 329.63, 392.00], bass: 130.81, mel: [523.25, 587.33, 659.25, 783.99] },   /* Do  */
-  { pad: [220.00, 261.63, 329.63], bass: 110.00, mel: [440.00, 523.25, 659.25, 587.33] },   /* La m */
-  { pad: [174.61, 220.00, 261.63], bass: 87.31,  mel: [349.23, 523.25, 440.00, 349.23] },   /* Fa  */
-  { pad: [196.00, 246.94, 293.66], bass: 98.00,  mel: [392.00, 587.33, 493.88, 392.00] }    /* Sol */
-];
-function musicStep(){
-  if (!st.music) return;
-  whenRunning(function (c){
-    var bar = Math.floor(step / 8) % PROG.length;
-    var ch = PROG[bar];
-    var t = at(c, 0.05);
-    if (step % 8 === 0) {
-      ch.pad.forEach(function (f){ tone(c, f, t, 3.5, 'sine', 0.045, musicGain); });
-      tone(c, ch.bass, t, 3.5, 'sine', 0.04, musicGain);
-    }
-    /* mélodie régulière sur les temps forts, note tenue sur les autres */
-    if (step % 2 === 0) {
-      var n = ch.mel[(step / 2 | 0) % ch.mel.length];
-      tone(c, n, t, 0.75, 'triangle', 0.035, musicGain);
-    } else if (Math.random() < 0.35) {
-      var n2 = ch.mel[Math.floor(Math.random() * ch.mel.length)] / 2;
-      tone(c, n2, t, 0.4, 'sine', 0.025, musicGain);
-    }
-    step++;
-  });
+/* --- Musique d'ambiance : boucle <audio> (fiable sur iOS, navigateur et signet) --- */
+var audioEl = null;
+function getAudio(){
+  if (!audioEl && typeof Audio === 'function' && window.AMBIANCE_DATAURI) {
+    try {
+      audioEl = new Audio(window.AMBIANCE_DATAURI);
+      audioEl.loop = true;
+      audioEl.volume = 0.5;
+      audioEl.preload = 'auto';
+    } catch (e) { audioEl = null; }
+  }
+  return audioEl;
 }
 function startMusic(){
-  var c = ac(); if (!c || musicTimer) return;
-  try { musicGain.gain.cancelScheduledValues(c.currentTime); } catch (e) {}
-  musicGain.gain.value = 0.55;
-  musicStep();
-  musicTimer = setInterval(musicStep, 420);
+  var a = getAudio(); if (!a) return;
+  try { var p = a.play(); if (p && p.catch) p.catch(function (){}); } catch (e) {}
 }
 function stopMusic(){
-  var c = ac();
-  if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
-  if (c && musicGain) {
-    musicGain.gain.cancelScheduledValues(c.currentTime);
-    musicGain.gain.setValueAtTime(musicGain.gain.value, c.currentTime);
-    musicGain.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 0.6);
-  }
+  if (audioEl) { try { audioEl.pause(); } catch (e) {} }
 }
 function setMusic(on){
   st.music = !!on; save();
