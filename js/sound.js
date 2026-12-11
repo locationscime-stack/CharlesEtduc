@@ -85,12 +85,14 @@ function win(){
 
 /* --- Musique d'ambiance : boucle <audio> (fiable sur iOS, navigateur et signet) --- */
 var audioEl = null;
+var TRACKS = ["Musique Espionnage  Spy Music 🔎 Musique de Film  Série  Générique   Musique Libre de Droit.mp3","happy.mp3","piano.mp3"];
+var curTrack = -1;
 function getAudio(){
   if (audioEl) return audioEl;
   if (typeof Audio !== 'function') return null;
   try {
     var a = new Audio();
-    a.loop = true;
+    a.loop = false;
     a.volume = 1;
     a.preload = 'auto';
     var c = ac();
@@ -109,7 +111,19 @@ function getAudio(){
         try { a.src = window.AMBIANCE_DATAURI; a.load(); } catch (e) {}
       }
     }, true);
-    a.src = encodeURI('Musique Espionnage  Spy Music 🔎 Musique de Film  Série  Générique   Musique Libre de Droit.mp3') + '?v=1';
+    var pick = Math.floor(Math.random() * TRACKS.length);
+    curTrack = pick;
+    a.src = encodeURI(TRACKS[pick]) + '?v=1';
+    a.addEventListener('ended', function (){
+      try {
+        var n = Math.floor(Math.random() * TRACKS.length);
+        if (TRACKS.length > 1) { while (n === curTrack) n = Math.floor(Math.random() * TRACKS.length); }
+        curTrack = n;
+        a.src = encodeURI(TRACKS[n]) + '?v=1';
+        a.load();
+        if (st.music) { var p = a.play(); if (p && p.catch) p.catch(function (){}); }
+      } catch (e) {}
+    });
     a.load();
     audioEl = a;
   } catch (e) { audioEl = null; }
