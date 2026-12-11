@@ -86,14 +86,22 @@ function win(){
 /* --- Musique d'ambiance : boucle <audio> (fiable sur iOS, navigateur et signet) --- */
 var audioEl = null;
 function getAudio(){
-  if (!audioEl && typeof Audio === 'function' && window.AMBIANCE_DATAURI) {
-    try {
-      audioEl = new Audio(window.AMBIANCE_DATAURI);
-      audioEl.loop = true;
-      audioEl.volume = 0.5;
-      audioEl.preload = 'auto';
-    } catch (e) { audioEl = null; }
-  }
+  if (audioEl) return audioEl;
+  if (typeof Audio !== 'function') return null;
+  try {
+    var a = new Audio();
+    a.loop = true;
+    a.volume = 0.5;
+    a.preload = 'auto';
+    a.addEventListener('error', function (){
+      if (window.AMBIANCE_DATAURI && a.src.indexOf('musique.mp3') > -1) {
+        try { a.src = window.AMBIANCE_DATAURI; a.load(); } catch (e) {}
+      }
+    }, true);
+    a.src = 'audio/musique.mp3?v=1';
+    a.load();
+    audioEl = a;
+  } catch (e) { audioEl = null; }
   return audioEl;
 }
 function startMusic(){
