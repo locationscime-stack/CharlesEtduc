@@ -94,11 +94,11 @@ function getAudio(){
     a.volume = 0.5;
     a.preload = 'auto';
     a.addEventListener('error', function (){
-      if (window.AMBIANCE_DATAURI && a.src.indexOf('musique.mp3') > -1) {
+      if (window.AMBIANCE_DATAURI && a.src.indexOf('data:audio') < 0) {
         try { a.src = window.AMBIANCE_DATAURI; a.load(); } catch (e) {}
       }
     }, true);
-    a.src = 'audio/musique.mp3?v=1';
+    a.src = encodeURI('Musique Espionnage  Spy Music 🔎 Musique de Film  Série  Générique   Musique Libre de Droit.mp3') + '?v=1';
     a.load();
     audioEl = a;
   } catch (e) { audioEl = null; }
