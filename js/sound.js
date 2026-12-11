@@ -91,7 +91,7 @@ function getAudio(){
   try {
     var a = new Audio();
     a.loop = true;
-    a.volume = 0.5;
+    a.volume = 0.35;
     a.preload = 'auto';
     a.addEventListener('error', function (){
       if (window.AMBIANCE_DATAURI && a.src.indexOf('data:audio') < 0) {
@@ -107,7 +107,6 @@ function getAudio(){
 function startMusic(){
   var a = getAudio(); if (!a) return;
   try { var p = a.play(); if (p && p.catch) p.catch(function (e){}); } catch (e) {}
-  setTimeout(function (){ showAudioDebug(a); }, 1500);
 }
 function showAudioDebug(a){
   try {
@@ -242,7 +241,10 @@ document.addEventListener('click', function (e){
 }, true);
 
 document.addEventListener('visibilitychange', function (){
-  try { if (!document.hidden && st.music) { ac(); if (ctx && ctx.state === 'running') startMusic(); } } catch (e) {}
+  try {
+    if (document.hidden) { if (audioEl) audioEl.pause(); }
+    else if (st.music) startMusic();
+  } catch (e) {}
 });
 
 /* --- API globale --- */
