@@ -30,8 +30,15 @@ function ac(){
 /* Exécute fn(ctx) dès que le contexte est running (réessaie après resume). */
 function whenRunning(fn){
   var c = ac(); if (!c) return;
-  fn(c);
-  if (c.state !== 'running') { try { var p = c.resume(); if (p && p.then) p.then(null, function (){}); } catch (e) {} }
+  if (c.state === 'running') { fn(c); return; }
+  var done = false, tries = 0;
+  function go(){ if (!done && c.state === 'running') { done = true; fn(c); } }
+  try { var p = c.resume(); if (p && p.then) p.then(go, function (){}); } catch (e) {}
+  var t = setInterval(function (){
+    if (c.state === 'running') { clearInterval(t); go(); return; }
+    try { c.resume(); } catch (e) {}
+    if (++tries > 25) clearInterval(t);
+  }, 200);
 }
 function tone(c, freq, t0, dur, type, vol, dest, glideTo){
   var o = c.createOscillator(), g = c.createGain();
@@ -211,7 +218,7 @@ function unlock(){
   whenRunning(function (c){
     try {
       var o = c.createOscillator(), g = c.createGain();
-      g.gain.value = 0;
+      g.gain.value = 0.0001;
       o.connect(g); g.connect(c.destination);
       o.start(0); o.stop(c.currentTime + 0.03);
     } catch (e) {}
