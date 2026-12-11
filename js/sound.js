@@ -91,8 +91,19 @@ function getAudio(){
   try {
     var a = new Audio();
     a.loop = true;
-    a.volume = 0.35;
+    a.volume = 1;
     a.preload = 'auto';
+    var c = ac();
+    if (c) {
+      try {
+        var src = c.createMediaElementSource(a);
+        var g = c.createGain();
+        g.gain.value = 0.3;
+        src.connect(g);
+        g.connect(c.destination);
+        a._viaWebAudio = true;
+      } catch (e) { a.volume = 0.3; }
+    } else { a.volume = 0.3; }
     a.addEventListener('error', function (){
       if (window.AMBIANCE_DATAURI && a.src.indexOf('data:audio') < 0) {
         try { a.src = window.AMBIANCE_DATAURI; a.load(); } catch (e) {}
@@ -107,21 +118,6 @@ function getAudio(){
 function startMusic(){
   var a = getAudio(); if (!a) return;
   try { var p = a.play(); if (p && p.catch) p.catch(function (e){}); } catch (e) {}
-}
-function showAudioDebug(a){
-  try {
-    var src = a.src || '';
-    var kind = src.indexOf('data:audio') === 0 ? 'boucle intégrée' : (src.indexOf('.mp3') > -1 ? 'MP3' : '?');
-    var msg = 'audio: ' + kind + ' | readyState=' + a.readyState + ' network=' + a.networkState +
-      ' | error=' + (a.error ? a.error.code : 'aucun') + ' | paused=' + a.paused + ' | t=' + a.currentTime +
-      ' | vol=' + a.volume;
-    if (a.error && a.error.message) msg += ' | ' + a.error.message;
-    var d = document.createElement('div');
-    d.textContent = msg;
-    d.style.cssText = 'position:fixed; top:8px; left:8px; right:8px; z-index:9999; background:rgba(15,23,42,.92); color:#fff; font:12px monospace; padding:8px; border-radius:8px;';
-    document.body.appendChild(d);
-    setTimeout(function (){ if (d.parentNode) d.parentNode.removeChild(d); }, 9000);
-  } catch (e) {}
 }
 function stopMusic(){
   if (audioEl) { try { audioEl.pause(); } catch (e) {} }
