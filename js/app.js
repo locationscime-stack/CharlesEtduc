@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-11.4';
+var R5_VERSION = '2026-12-11.5';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -10,7 +10,7 @@ window.getLevel = function(){ try { return localStorage.getItem(LEVEL_KEY) || '5
 window.setLevel = function(l){
   l = (l === '6' || l === '4' || l === '3' || l === 'cm2' || l === 'daron') ? l : '5';
   try { localStorage.setItem(LEVEL_KEY, l); } catch(e){}
-  try { window.applyLevelData(); window.setBg(); } catch(e){} location.hash = '#/'; route();
+  try { window.applyLevelData(); window.setBg(); window.updateLevelUI(); } catch(e){} location.hash = '#/'; route();
 };
 /* ---- Saison 2 : onglet teaser, sortie le 31-12-2026 ---- */
 var S2_RELEASE = '2026-12-31T00:00:00';
@@ -1569,8 +1569,7 @@ document.addEventListener('click', function(ev){
   var dr = document.getElementById('lvl-drawer');
   if(dr && dr.classList.contains('open') && !dr.contains(ev.target)) dr.classList.remove('open');
 }, true);
-route();
-try {
+window.updateLevelUI = function(){
   var _lvl = getLevel();
   var _ls = document.getElementById('lvl-drawer');
   if(_ls){
@@ -1588,6 +1587,9 @@ try {
   document.body.className = (document.body.className || '').replace(' daron', '') + (_lvl === 'daron' ? ' daron' : '');
   var _creaBtn = document.getElementById('bar-crea');
   if(_creaBtn && !getActiveProfile()){ _creaBtn.classList.add('crea-guest'); }
+};
+try { window.updateLevelUI(); } catch(e){}
+try {
   if(_lvl !== 'daron'){
     var _brand = document.querySelector('.brand');
     if(_brand){
