@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-11.3';
+var R5_VERSION = '2026-12-11.4';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -10,7 +10,7 @@ window.getLevel = function(){ try { return localStorage.getItem(LEVEL_KEY) || '5
 window.setLevel = function(l){
   l = (l === '6' || l === '4' || l === '3' || l === 'cm2' || l === 'daron') ? l : '5';
   try { localStorage.setItem(LEVEL_KEY, l); } catch(e){}
-  location.hash = '#/'; location.reload();
+  try { window.applyLevelData(); window.setBg(); } catch(e){} location.hash = '#/'; route();
 };
 /* ---- Saison 2 : onglet teaser, sortie le 31-12-2026 ---- */
 var S2_RELEASE = '2026-12-31T00:00:00';
@@ -35,12 +35,16 @@ window.saison2 = function(){
     setInterval(update, 3600000);
   } catch(e){}
 })();
-var _lvl0 = window.getLevel();
-if(_lvl0 === '4' && window.DATA4){ window.DATA5 = window.DATA; window.DATA = window.DATA4; }
-else if(_lvl0 === '6' && window.DATA6){ window.DATA5 = window.DATA; window.DATA = window.DATA6; }
-else if(_lvl0 === '3' && window.DATA3){ window.DATA5 = window.DATA; window.DATA = window.DATA3; }
-else if(_lvl0 === 'daron' && window.DATAD){ window.DATA5 = window.DATA; window.DATA = window.DATAD; }
-else if(_lvl0 === 'cm2' && window.DATACM2){ window.DATA5 = window.DATA; window.DATA = window.DATACM2; }
+window.applyLevelData = function(){
+  var l = window.getLevel();
+  if(l === '4' && window.DATA4){ window.DATA5 = window.DATA; window.DATA = window.DATA4; }
+  else if(l === '6' && window.DATA6){ window.DATA5 = window.DATA; window.DATA = window.DATA6; }
+  else if(l === '3' && window.DATA3){ window.DATA5 = window.DATA; window.DATA = window.DATA3; }
+  else if(l === 'daron' && window.DATAD){ window.DATA5 = window.DATA; window.DATA = window.DATAD; }
+  else if(l === 'cm2' && window.DATACM2){ window.DATA5 = window.DATA; window.DATA = window.DATACM2; }
+  else if(window.DATA5){ window.DATA = window.DATA5; }
+};
+window.applyLevelData();
 /* ---- Fond d'ecran aleatoire : change a chaque chargement de page / changement de niveau ---- */
 window.setBg = function(){
   var pool = window.BG_ALL ? window.BG_ALL() : [];
