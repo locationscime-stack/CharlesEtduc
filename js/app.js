@@ -608,8 +608,6 @@ function renderProfiles(){
       '</div></div>' +
       '<div class="row"><a class="btn" style="text-decoration:none" href="#/">Continuer</a>' +
       '<button class="btn sec" onclick="deleteProfile(\'' + act.id + '\')">Supprimer ce profil</button></div></section>';
-  } else if(getActiveId() === 'invite'){
-    h += '<section class="exo"><p>Mode invité actif. <a href="#" onclick="logoutProfile();return false">Créer un profil</a></p></section>';
   }
   h += '<p style="text-align:center; margin:.8rem 0 .3rem"><button class="btn" onclick="startOnboarding()" style="width:100%">Créer un profil</button></p>';
   h += '<p style="text-align:center; margin:.3rem 0 .6rem"><button class="btn" onclick="inviteMode()" style="width:100%">Continuer sans profil (mode invité)</button></p>';
