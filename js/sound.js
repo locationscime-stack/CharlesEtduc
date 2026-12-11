@@ -158,9 +158,9 @@ function ensureToggle(){
       st.music = false; st.sfx = false;
       stopMusic(); save(); updateToggle();
     } else {
-      st.sfx = true; st.music = !!st.musicPref;
+      st.sfx = true; st.music = true;
       save(); updateToggle();
-      if (st.music) startMusic();
+      startMusic();
       good();
     }
   };
