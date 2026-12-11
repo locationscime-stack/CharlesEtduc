@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-11.2';
+var R5_VERSION = '2026-12-11.3';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -263,12 +263,7 @@ function markEggTried(id){
 }
 function eggTried(id){ return loadEggTried().indexOf(id) >= 0; }
 window.bumpAction = function(){
-  var n = 0;
-  try { n = parseInt(localStorage.getItem(actionsKey()) || '0', 10) + 1; localStorage.setItem(actionsKey(), String(n)); } catch(e){ return; }
-  if (eggOpen || n < 60) return;
-  if (!eggAnyLeft()) return;
-  var p = Math.max(0.02, 0.5 * Math.pow(60 / n, 1.2));
-  if (Math.random() < p) window.openEgg();
+  try { localStorage.setItem(actionsKey(), String(parseInt(localStorage.getItem(actionsKey()) || '0', 10) + 1)); } catch(e){}
 };
 function eggAnyLeft(){
   var pool = window.DATA.eggs || [];

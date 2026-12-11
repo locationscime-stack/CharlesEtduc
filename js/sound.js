@@ -213,7 +213,14 @@ function startObserver(){
 
 /* --- Déverrouillage audio (politique navigateurs) --- */
 function unlock(){
-  whenRunning(function (){});
+  whenRunning(function (c){
+    try {
+      var o = c.createOscillator(), g = c.createGain();
+      g.gain.value = 0;
+      o.connect(g); g.connect(c.destination);
+      o.start(0); o.stop(c.currentTime + 0.03);
+    } catch (e) {}
+  });
   if (st.music) startMusic();
   document.removeEventListener('touchend', unlock);
   document.removeEventListener('touchstart', unlock);
