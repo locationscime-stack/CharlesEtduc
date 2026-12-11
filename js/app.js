@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-10.52';
+var R5_VERSION = '2026-12-11.1';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -93,12 +93,17 @@ function norm(s){
     .replace(/[\u00AB\u00BB\u201C\u201D\"'?!.,;:\u2013\u2014-]/g, ' ')
     .replace(/\s+/g, ' ').trim();
 }
+function looseEq(v, ref){ var a = norm(v), b = norm(ref); if(!a || !b) return false; if(a === b) return true; var x = a.replace(/(es|e|s)$/, ''), y = b.replace(/(es|e|s)$/, ''); return x === y && x.length >= 4; }
 function match(v, item){
   var n = norm(v);
   if(!n) return false;
-  if(n === norm(item.a)) return true;
-  var i, alts = item.alts || [];
-  for(i=0;i<alts.length;i++){ if(n === norm(alts[i])) return true; }
+  var pool = [];
+  if(Array.isArray(item.a)){ pool = pool.concat(item.a); } else { pool.push(item.a); }
+  var alts = item.alts || [];
+  pool = pool.concat(alts);
+  var i;
+  for(i=0;i<pool.length;i++){ if(n === norm(pool[i])) return true; }
+  for(i=0;i<pool.length;i++){ if(looseEq(n, pool[i])) return true; }
   return false;
 }
 /* ---------- profils ---------- */
@@ -261,6 +266,7 @@ window.bumpAction = function(){
   var n = 0;
   try { n = parseInt(localStorage.getItem(actionsKey()) || '0', 10) + 1; localStorage.setItem(actionsKey(), String(n)); } catch(e){ return; }
   if (eggOpen || n < 60) return;
+  if (!eggAnyLeft()) return;
   var p = Math.max(0.02, 0.5 * Math.pow(60 / n, 1.2));
   if (Math.random() < p) window.openEgg();
 };
@@ -1489,7 +1495,7 @@ window.checkGenFill = function(subj, modId, li, i){
     if(inputs.length === 1) acc = it.a;
     if(!Array.isArray(acc)) acc = [acc];
     var ok = false;
-    for(var v=0;v<acc.length;v++){ if(norm(inputs[n].value) === norm(acc[v])){ ok = true; break; } }
+    for(var v=0;v<acc.length;v++){ if(looseEq(inputs[n].value, acc[v])){ ok = true; break; } }
     inputs[n].style.borderColor = ok ? 'var(--ok)' : 'var(--bad)';
     if(!ok){ details += '<br>Réponse : <b>' + (Array.isArray(it.a[n]) ? it.a[n] : it.a[0]) + '</b>'; allOk = false; }
   }
