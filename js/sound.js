@@ -28,15 +28,10 @@ function ac(){
   return ctx;
 }
 /* Exécute fn(ctx) dès que le contexte est running (réessaie après resume). */
-function whenRunning(fn, tried){
+function whenRunning(fn){
   var c = ac(); if (!c) return;
-  if (c.state === 'running') { fn(c); return; }
-  if (tried) return;
-  try {
-    var p = c.resume();
-    if (p && p.then) p.then(function (){ if (c.state === 'running') fn(c); }, function (){});
-    else setTimeout(function (){ if (c.state === 'running') fn(c); }, 150);
-  } catch (e) {}
+  fn(c);
+  if (c.state !== 'running') { try { var p = c.resume(); if (p && p.then) p.then(null, function (){}); } catch (e) {} }
 }
 function tone(c, freq, t0, dur, type, vol, dest, glideTo){
   var o = c.createOscillator(), g = c.createGain();
@@ -239,6 +234,10 @@ document.addEventListener('click', function (e){
     t = t.parentNode;
   }
 }, true);
+
+document.addEventListener('visibilitychange', function (){
+  try { if (!document.hidden && st.music) { ac(); if (ctx && ctx.state === 'running') startMusic(); } } catch (e) {}
+});
 
 /* --- API globale --- */
 window.SND = {
