@@ -1,5 +1,5 @@
 (function(){
-var R5_VERSION = '2026-12-11.1';
+var R5_VERSION = '2026-12-11.2';
 window.R5_VERSION = R5_VERSION;
 var PRONOUNS = ['je','tu','il/elle','nous','vous','ils/elles'];
 var PROFILES_KEY = 'revi5-profiles-v1';
@@ -597,6 +597,7 @@ function renderProfiles(){
   var h = '<h1>Connexion</h1>';
   var act = getActiveProfile();
   var list = loadProfiles();
+  h += '<p class="s" style="text-align:center">Connexions ce mois (cet appareil) : ' + (window.visitsThisMonth ? window.visitsThisMonth() : 0) + '</p>';
   if(act){
     var g = { pts: countPoints(''), total: totalMax() };
     h += '<section class="exo prof-card"><h2>Profil actif</h2>' +
