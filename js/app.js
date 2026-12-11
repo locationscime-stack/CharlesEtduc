@@ -1590,7 +1590,8 @@ window.updateLevelUI = function(){
 };
 try { window.updateLevelUI(); } catch(e){}
 try {
-  if(_lvl !== 'daron'){
+  if(!window._brandTapHook){
+    window._brandTapHook = true;
     var _brand = document.querySelector('.brand');
     if(_brand){
       var _taps = 0, _tt = null;
