@@ -596,7 +596,6 @@ function renderProfiles(){
   var h = '<h1>Connexion</h1>';
   var act = getActiveProfile();
   var list = loadProfiles();
-  h += '<p class="s" style="text-align:center">Connexions ce mois (cet appareil) : ' + (window.visitsThisMonth ? window.visitsThisMonth() : 0) + '</p>';
   if(act){
     var g = { pts: countPoints(''), total: totalMax() };
     h += '<section class="exo prof-card"><h2>Profil actif</h2>' +
