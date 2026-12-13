@@ -252,67 +252,9 @@ window.levelUpToast = function(oldPts){
   setTimeout(function(){ if (d.parentNode) d.parentNode.removeChild(d); }, 4000);
 };
 /* ---------- easter egg : question bonus doublement comptee, une seule tentative par question ---------- */
-var eggOpen = false;
 function actionsKey(){ return 'revi5-actions-' + (getActiveId() || 'invite'); }
-function eggTriedKey(){ return 'revi5-eggtried-' + (getActiveId() || 'invite'); }
-function loadEggTried(){
-  try { var v = JSON.parse(localStorage.getItem(eggTriedKey()) || '[]'); return Array.isArray(v) ? v : []; } catch(e){ return []; }
-}
-function markEggTried(id){
-  var t = loadEggTried();
-  if (t.indexOf(id) < 0){
-    t.push(id);
-    try { localStorage.setItem(eggTriedKey(), JSON.stringify(t)); } catch(e){}
-  }
-}
-function eggTried(id){ return loadEggTried().indexOf(id) >= 0; }
 window.bumpAction = function(){
   try { localStorage.setItem(actionsKey(), String(parseInt(localStorage.getItem(actionsKey()) || '0', 10) + 1)); } catch(e){}
-};
-function eggAnyLeft(){
-  var pool = window.DATA.eggs || [];
-  for (var k = 0; k < pool.length; k++) if (!eggTried('egg.' + k)) return true;
-  return false;
-}
-window.openEgg = function(){
-  if (eggOpen) return;
-  if (eggAnyLeft()) window.showEgg();
-  else alert('Tous les Easter Eggs ont déjà été joués — une seule tentative par question !');
-};
-window.showEgg = function(){
-  var pool = window.DATA.eggs || [];
-  var free = [];
-  for (var k = 0; k < pool.length; k++) if (!eggTried('egg.' + k)) free.push(k);
-  if (!free.length) return;
-  eggOpen = true;
-  var i = free[Math.floor(Math.random() * free.length)];
-  var it = pool[i];
-  var d = document.createElement('div');
-  d.className = 'lvlup egg';
-  d.id = 'egg-overlay';
-  var h = '<div>🥚</div><b>EASTER EGG !</b><br>Question bonus maths — points comptés <u>double</u> !<br><span class="rankt eggq">' + it.q + '</span><br><div class="eggopts">';
-  for (var o = 0; o < it.opts.length; o++) h += '<button onclick="eggPick(' + i + ',' + o + ')">' + it.opts[o] + '</button>';
-  h += '</div><span class="s eggfb" id="egg-fb"></span>';
-  d.innerHTML = h;
-  document.body.appendChild(d);
-};
-window.eggPick = function(i, o){
-  var it = window.DATA.eggs[i];
-  markEggTried('egg.' + i);
-  var fb = $('egg-fb');
-  var good = it.a === o;
-  if (good) {
-    addPoint('egg.' + i, 2);
-    fb.innerHTML = 'Bravo ! +2 Révi points (+2 min de jeu)';
-  } else {
-    fb.innerHTML = 'Raté ! ' + it.e;
-  }
-  var ov = $('egg-overlay');
-  if (ov) {
-    var bs = ov.querySelectorAll('button');
-    for (var b = 0; b < bs.length; b++) bs[b].disabled = true;
-    setTimeout(function(){ if (ov.parentNode) ov.parentNode.removeChild(ov); eggOpen = false; route(); }, 2500);
-  } else { eggOpen = false; }
 };
 /* ---------- certificat d'etudes ---------- */
 function countEggs(){
@@ -928,7 +870,6 @@ function home(){
     return det.length ? 'Révi points par matière — ' + det.join(' · ') : 'Des points à gagner dans toutes les matières';
   })() + '</p></section>';
   h += '<div class="home-banner">';
-  if (eggAnyLeft()) h += '<span class="egg-banner">🐣 Easter Egg — question bonus surprise, points comptés double ! <a href="#/" onclick="openEgg(); return false">Tenter 🎯</a></span>';
   h += '</div>';
   h += '<div class="grid">';
   var S = window.DATA.subjects;
