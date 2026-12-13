@@ -415,11 +415,15 @@ window.analyzeCreatif = function(){
   if(!key){ $('crea-status').className = 'fb bad show'; $('crea-status').innerHTML = 'Configure d’abord la clé API (demande à un parent).'; return; }
   if(!window.__creaImg){ $('crea-status').className = 'fb bad show'; $('crea-status').innerHTML = 'Prends d’abord une photo de ton cours.'; return; }
   $('crea-status').className = 'fb info show'; $('crea-status').innerHTML = '⏳ Analyse de la photo en cours…';
+  var ask = '';
+  try { ask = ($('crea-ask') && $('crea-ask').value ? $('crea-ask').value : '').trim(); } catch(e){}
+  if(ask && ask.length > 500) ask = ask.slice(0, 500);
   var prompt = 'Tu es un professeur. À partir de cette photo de cours ou d’exercice, crée une fiche de révision et des exercices. Réponds UNIQUEMENT avec un JSON valide, sans texte autour, au format exact : ' +
     '{"titre":"...","desc":"...","fiche":["<p>...</p>","<p>...</p>"],"lists":[' +
     '{"type":"choice","title":"Question de cours","items":[{"q":"...","opts":["...","...","..."],"a":0,"e":"explication"}]},' +
     '{"type":"fill","title":"À retenir","items":[{"q":"phrase avec un {} à compléter","a":["mot attendu"],"e":"explication"}]}]} ' +
     'Règles IMPÉRATIVES : fiche COURTE (3 à 5 lignes max, HTML <p>/<b>/<i> uniquement) ; ENSUITE obligatoirement une liste "choice" avec exactement 5 QCM (a = index 0/1/2 de la bonne réponse, 3 options) et une liste "fill" avec exactement 5 champs à trous (un seul {} par question, a = tableau de variantes acceptées) ; en français. La clé "lists" du JSON doit contenir les DEUX listes remplies. Ne réponds RIEN d’autre que le JSON.';
+  if(ask) prompt += ' Demande particulière de l’élève, à respecter en priorité par rapport aux règles précédentes : ' + ask + ' (garde le format JSON inchangé).';
   fetch('https://api.mistral.ai/v1/chat/completions', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
@@ -496,6 +500,8 @@ function renderCreatif(){
       : '<p class="fb bad show">Première utilisation : un parent entre une clé API Mistral (gratuite sur console.mistral.ai). Elle reste uniquement sur cet appareil.</p><div class="row"><input type="password" id="crea-key" placeholder="Clé API Mistral" style="flex:1" onchange="creaKey()"><button class="btn" onclick="creaKey()">Enregistrer</button></div>') +
     '<label class="btn">📷 Prendre une photo<input type="file" accept="image/*" capture="environment" style="display:none" onchange="creaPhotoChange(this)"></label>' +
     '<img id="crea-preview" class="crea-preview" alt="Photo du cours" style="display:none">' +
+    '<p class="s" style="margin-top:.8rem"><b>Précise ta demande</b> (facultatif) :</p>' +
+    '<textarea id="crea-ask" placeholder="Ex : fais-moi un cours en anglais · traduis la leçon en anglais · explique comme si j’avais 10 ans…" style="width:100%;min-height:60px;padding:.5rem;border-radius:10px;border:1px solid #cbd5e1;font:inherit;box-sizing:border-box"></textarea>' +
     '<div class="row" style="margin-top:.6rem"><button class="btn" onclick="analyzeCreatif()">✨ Créer mes révisions</button></div>' +
     '<div class="fb" id="crea-status"></div></section>';
   if(mods.length){
