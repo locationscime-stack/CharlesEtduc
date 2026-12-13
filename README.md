@@ -51,6 +51,10 @@ Maths financières (intérêts simples/composés, règle de 72, emprunts, TAEG, 
 - **Réponses tolérantes** : la normalisation ignore les différences d'article (le/la/l'/un...), la casse, la ponctuation et les accents ; « clés » = « clefs », « cm » = « centimètres ».
 - **Tâches planifiées** : pool quotidien vérifié chaque matin à 7h (Europe/Paris) ; 2-4 exercices ajoutés chaque lundi à 7h.
 
+## Règles d'affichage (figées — ne pas modifier)
+
+- **Lien « Qui sommes-nous ? »** : visible **uniquement sur la page Profil** (`#/profil`, rendu par `renderProfiles()` dans `js/app.js`). Ne **jamais** le remettre dans le `<footer>` global de `index.html` : l'app est une SPA, le footer statique s'affiche sur **toutes** les pages. `about.html` reste accessible directement par son URL.
+
 ## Utilisation
 
 ### En ligne

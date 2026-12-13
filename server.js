@@ -19,7 +19,8 @@ const MIME = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.ico': 'image/x-icon',
-  '.woff2': 'font/woff2'
+  '.woff2': 'font/woff2',
+  '.woff': 'font/woff'
 };
 
 const server = http.createServer(function (req, res) {
@@ -41,7 +42,7 @@ const server = http.createServer(function (req, res) {
   });
 });
 
-server.listen(PORT, '127.0.0.1', function () {
+server.listen(PORT, '0.0.0.0', function () {
   const os = require('os');
   const ifs = os.networkInterfaces();
   const ips = [];
