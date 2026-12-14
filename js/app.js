@@ -10,16 +10,52 @@ window.getLevel = function(){ try { return localStorage.getItem(LEVEL_KEY) || '5
 window.setLevel = function(l){
   l = (l === '6' || l === '4' || l === '3' || l === 'cm2' || l === 'daron') ? l : '5';
   try { localStorage.setItem(LEVEL_KEY, l); } catch(e){}
-  try { window.applyLevelData(); window.setBg(); window.updateLevelUI(); } catch(e){} location.hash = '#/'; route();
+  try { 
+/* Encart compte à rebours Saison 1 — image bouclier Avengers */
+(function(){
+  var host = document.querySelector('main#app');
+  if (!host || !host.parentNode) return;
+  var encart = document.createElement('div');
+  encart.id = 'saison1-encart';
+  encart.style.cssText = 'max-width:720px;margin:0 auto .8rem;display:flex;align-items:center;gap:.7rem;background:linear-gradient(135deg,#1e3a8a,#3b82f6);border-radius:14px;padding:.6rem .9rem;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer';
+  var img = document.createElement('img');
+  img.src = 'img/bg-avengers3.jpeg';
+  img.alt = 'Saison 1 — bouclier Captain America';
+  img.style.cssText = 'width:52px;height:52px;object-fit:cover;border-radius:10px;flex:none';
+  img.onerror = function(){ img.style.display = 'none'; };
+  var txt = document.createElement('div');
+  txt.style.cssText = 'color:#fff;font-weight:700;font-size:.95rem;line-height:1.35';
+  var t1 = document.createElement('div');
+  t1.textContent = 'Saison 1 arrive !';
+  var t2 = document.createElement('div');
+  t2.style.cssText = 'color:#dbeafe;font-size:.8rem;font-weight:400';
+  txt.appendChild(t1); txt.appendChild(t2);
+  encart.appendChild(img); encart.appendChild(txt);
+  encart.onclick = function(){ try { window.saison2(); } catch(e){} };
+  var update = function(){
+    var diff = new Date(S2_RELEASE).getTime() - Date.now();
+    if (diff > 0) {
+      var j = Math.floor(diff / 86400000), h = Math.floor(diff % 86400000 / 3600000), m = Math.floor(diff % 3600000 / 60000);
+      t2.textContent = 'Lancement le 16 décembre — J-' + j + ' · ' + h + ' h ' + (m < 10 ? '0' : '') + m + ' min';
+    } else {
+      t1.textContent = 'Saison 1 est en ligne !';
+      t2.textContent = 'Ouvre l\'application pour découvrir la suite.';
+    }
+  };
+  update();
+  setInterval(update, 60000);
+  host.parentNode.insertBefore(encart, host);
+})();
+window.applyLevelData(); window.setBg(); window.updateLevelUI(); } catch(e){} location.hash = '#/'; route();
 };
 /* ---- Saison 2 : onglet teaser, sortie le 31-12-2026 ---- */
-var S2_RELEASE = '2026-12-31T00:00:00';
+var S2_RELEASE = '2026-12-16T00:00:00';
 window.saison2 = function(){
   if (Date.now() < new Date(S2_RELEASE).getTime()) {
-    alert('Saison 2 arrive le 31 décembre 2026 ! Encore un peu de révisions avant le grand saut.');
+    alert('Saison 1 arrive le 16 décembre 2026 ! Encore un peu de révisions avant le grand saut.');
     return;
   }
-  alert('Saison 2 est lancée ! Ouvre l\'app pour découvrir la suite.');
+  alert('Saison 1 est lancée ! Ouvre l\'app pour découvrir la suite.');
 };
 (function(){
   try {
@@ -28,8 +64,8 @@ window.saison2 = function(){
     var rel = new Date(S2_RELEASE).getTime();
     var update = function(){
       var d = Math.ceil((rel - Date.now()) / 86400000);
-      if (d > 0) { b.textContent = 'Saison 2 · J-' + d; b.classList.add('s2-lock'); }
-      else { b.textContent = 'Saison 2'; b.classList.remove('s2-lock'); }
+      if (d > 0) { b.textContent = 'Saison 1 · J-' + d; b.classList.add('s2-lock'); }
+      else { b.textContent = 'Saison 1'; b.classList.remove('s2-lock'); }
     };
     update();
     setInterval(update, 3600000);
