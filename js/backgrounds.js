@@ -3650,7 +3650,7 @@ window.BGS = [
 
 /* Fonds d'ecran : images integrees + images deposees dans img/ (upload GitHub UI).
    Toutes les images trouvees sont melangees au hasard : aucune n'est attachee a un niveau. */
-window.BGS_REMOTE_NAMES = ['bg-fortnite','bg-splinter','bg-pokemon','bg-zelda','bg-licorne','bg-gta'];
+window.BGS_REMOTE_NAMES = ['bg-avengers1','bg-avengers2','bg-avengers3','bg-fortnite','bg-splinter','bg-pokemon','bg-zelda','bg-licorne','bg-gta'];
 window.BGS_REMOTE = [];
 window.BG_REMOTE_SEEN = 0;
 (function () {
@@ -3673,6 +3673,6 @@ window.BG_REMOTE_SEEN = 0;
 })();
 window.BG_ALL = function () {
   var a = (window.BGS || []).slice();
-  for (var k = 0; k < (window.BGS_REMOTE || []).length; k++) a.push(window.BGS_REMOTE[k]);
+  for (var k = 0; k < (window.BGS_REMOTE || []).length; k++) { a.push(window.BGS_REMOTE[k]); a.push(window.BGS_REMOTE[k]); } // doublon : les fonds distants sortent 2x plus souvent
   return a;
 };
