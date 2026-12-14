@@ -200,7 +200,7 @@ Sur le téléphone connecté au même réseau wifi, ouvrir l'adresse wifi affich
 - 30 QCM + fiche + cours détaillé.
 
 ### v3.11 — Fonds Avengers/licorne temporaires, bandeau « Aveng*rs révisions », Saison 1 au 31/12
-- Fonds d'écran temporaires : avengers 1-3 + licorne (`js/avbg1-3.js`, `js/avlic.js`, `js/av-bg.js`), affichés en rotation jusqu'au 17/12/2026 23:59 (heure de Paris), puis retour automatique aux fonds d'origine.
+- Fonds d'écran : avengers 1-3 + licorne (`js/avbg1-3.js`, `js/avlic.js`, `js/av-bg.js`) ajoutés en permanence à la rotation des fonds d'origine (aucune date limite).
 - Bandeau du menu principal : « Aveng*rs révisions » avec compte à rebours, affiché une seule fois (dédoublonné à chaque navigation).
 - Saison 1 annoncée pour le 31 décembre 2026 (compte à rebours et alerte du menu recalés sur `S2_RELEASE = 2026-12-31T00:00:00`).
 
