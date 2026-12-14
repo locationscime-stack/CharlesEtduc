@@ -15,6 +15,7 @@ window.setLevel = function(l){
 (function(){
   var host = document.querySelector('main#app');
   if (!host || !host.parentNode) return;
+  document.querySelectorAll('#saison1-encart').forEach(function(e){ e.parentNode.removeChild(e); });
   var encart = document.createElement('div');
   encart.id = 'saison1-encart';
   encart.style.cssText = 'max-width:720px;margin:0 auto .8rem;display:flex;align-items:center;gap:.7rem;background:linear-gradient(135deg,#1e3a8a,#3b82f6);border-radius:14px;padding:.6rem .9rem;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer';
