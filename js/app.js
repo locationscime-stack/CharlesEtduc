@@ -26,7 +26,7 @@ window.setLevel = function(l){
   var txt = document.createElement('div');
   txt.style.cssText = 'color:#fff;font-weight:700;font-size:.95rem;line-height:1.35';
   var t1 = document.createElement('div');
-  t1.textContent = 'Saison 1 arrive !';
+  t1.textContent = 'Aveng*rs révisions';
   var t2 = document.createElement('div');
   t2.style.cssText = 'color:#dbeafe;font-size:.8rem;font-weight:400';
   txt.appendChild(t1); txt.appendChild(t2);
@@ -36,7 +36,7 @@ window.setLevel = function(l){
     var diff = new Date(S2_RELEASE).getTime() - Date.now();
     if (diff > 0) {
       var j = Math.floor(diff / 86400000), h = Math.floor(diff % 86400000 / 3600000), m = Math.floor(diff % 3600000 / 60000);
-      t2.textContent = 'Lancement le 16 décembre — J-' + j + ' · ' + h + ' h ' + (m < 10 ? '0' : '') + m + ' min';
+      t2.textContent = 'Lancement le 31 décembre — J-' + j + ' · ' + h + ' h ' + (m < 10 ? '0' : '') + m + ' min';
     } else {
       t1.textContent = 'Saison 1 est en ligne !';
       t2.textContent = 'Ouvre l\'application pour découvrir la suite.';
@@ -49,10 +49,10 @@ window.setLevel = function(l){
 window.applyLevelData(); window.setBg(); window.updateLevelUI(); } catch(e){} location.hash = '#/'; route();
 };
 /* ---- Saison 2 : onglet teaser, sortie le 31-12-2026 ---- */
-var S2_RELEASE = '2026-12-16T00:00:00';
+var S2_RELEASE = '2026-12-31T00:00:00';
 window.saison2 = function(){
   if (Date.now() < new Date(S2_RELEASE).getTime()) {
-    alert('Saison 1 arrive le 16 décembre 2026 ! Encore un peu de révisions avant le grand saut.');
+    alert('Saison 1 arrive le 31 décembre 2026 ! Encore un peu de révisions avant le grand saut.');
     return;
   }
   alert('Saison 1 est lancée ! Ouvre l\'app pour découvrir la suite.');
