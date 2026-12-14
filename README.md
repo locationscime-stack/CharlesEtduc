@@ -199,6 +199,11 @@ Sur le téléphone connecté au même réseau wifi, ouvrir l'adresse wifi affich
 - Nouveau module SVT 5e construit à partir du cours « Des phénomènes géologiques témoins de l’activité de la Terre » : séisme du Myanmar (28 mars 2025), échelles de Richter et MSK (isoséistes), éruptions effusive (Piton de la Fournaise) et explosive (Lewotobi Laki-Laki), répartition mondiale des séismes et des volcans.
 - 30 QCM + fiche + cours détaillé.
 
+### v3.11 — Fonds Avengers/licorne temporaires, bandeau « Aveng*rs révisions », Saison 1 au 31/12
+- Fonds d'écran temporaires : avengers 1-3 + licorne (`js/avbg1-3.js`, `js/avlic.js`, `js/av-bg.js`), affichés en rotation jusqu'au 17/12/2026 23:59 (heure de Paris), puis retour automatique aux fonds d'origine.
+- Bandeau du menu principal : « Aveng*rs révisions » avec compte à rebours, affiché une seule fois (dédoublonné à chaque navigation).
+- Saison 1 annoncée pour le 31 décembre 2026 (compte à rebours et alerte du menu recalés sur `S2_RELEASE = 2026-12-31T00:00:00`).
+
 ### v3.10 — Module 5e « Géométrie : droites, angles, triangles »
 - Nouveau module maths 5e construit à partir du cours complet de géométrie : notations (droite (AB), segment [AB], demi-droite [Ax)), positions de deux droites (sécantes, perpendiculaires, parallèles), constructions à la règle, l’équerre et le compas, mesure et tracé d’angles au rapporteur, types d’angles, inégalité triangulaire, constructions de triangles, triangles particuliers et calculs d’angles.
 - 28 QCM + 18 exercices de calcul avec rédaction (angles manquants, inégalité triangulaire, problèmes de synthèse) + fiche + cours détaillé.
