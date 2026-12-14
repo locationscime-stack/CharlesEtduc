@@ -453,7 +453,8 @@ generic: {
       {s:'Dans un triangle, deux angles mesurent 50° et 60°. Le troisième mesure {réponse en °}°.', a:['70'], e:'180 − (50 + 60) = 70°.'},
       {s:'Un triangle équilatéral a des côtés de 6 cm. Le segment qui joint les milieux de deux côtés mesure {réponse en cm} cm.', a:['3'], e:'Droite des milieux : la moitié du troisième côté, 6 ÷ 2 = 3 cm.'},
       {s:'Un triangle a pour côtés 3 cm, 4 cm et 8 cm. Ce triangle est-il possible ? Écris oui ou non : {oui / non}', a:['non'], e:'3 + 4 = 7, plus petit que 8 : l’inégalité triangulaire n’est pas respectée.'},
-      {s:'Un triangle possède un angle droit et un angle de 35°. Le troisième angle mesure {réponse en °}°.', a:['55'], e:'180 − (90 + 35) = 55°.'}
+      {s:'Un triangle possède un angle droit et un angle de 35°. Le troisième angle mesure {réponse en °}°.', a:['55'], e:'180 − (90 + 35) = 55°.'},
+      {s:'Un triangle isocèle a un angle de sommet principal de 100°. Chaque angle de la base mesure {réponse en °}°.', a:['40'], e:'(180 − 100) ÷ 2 = 40°.'}
     ]}
   ]},
   unites: { lists: [
@@ -465,7 +466,8 @@ generic: {
       {s:'1,5 L = {en mL} mL', a:['1500'], e:'1 L = 1 000 mL.'},
       {s:'45 min = {en s} s', a:['2700'], e:'45 × 60 = 2 700 s.'},
       {s:'3 m² = {en dm²} dm²', a:['300'], e:'1 m² = 100 dm².'},
-      {s:'2 t = {en kg} kg', a:['2000'], e:'1 tonne = 1 000 kg.'}
+      {s:'2 t = {en kg} kg', a:['2000'], e:'1 tonne = 1 000 kg.'},
+      {s:'2 h 20 min = {en min} min', a:['140'], e:'2 × 60 + 20 = 140 min.'}
     ]},
     {type:'choice', title:'Question de cours', items:[
       {q:'1 hm correspond à :', opts:['10 m','100 m','1 000 m'], a:1, e:'hecto = × 100, donc 1 hm = 100 m.'},
@@ -484,7 +486,8 @@ generic: {
     ]},
     {type:'fill', title:'Calcule', items:[
       {s:'Le complémentaire d’un angle de 35° mesure {réponse en °}°.', a:['55'], e:'90 − 35 = 55°.'},
-      {s:'Le supplémentaire d’un angle de 75° mesure {réponse en °}°.', a:['105'], e:'180 − 75 = 105°.'}
+      {s:'Le supplémentaire d’un angle de 75° mesure {réponse en °}°.', a:['105'], e:'180 − 75 = 105°.'},
+      {s:'La bissectrice d’un angle de 84° forme deux angles de {réponse en °}° chacun.', a:['42'], e:'84 ÷ 2 = 42°.'}
     ]}
   ]},
   geometrie: { lists: [
@@ -567,6 +570,7 @@ generic: {
       {s:'Nosotros {vivir} en Madrid.', a:['vivimos'], e:'-ir avec nosotros : -imos.'},
       {s:'Ellos {estudiar} mucho.', a:['estudian'], e:'-ar avec ellos : -an.'},
       {s:'Yo {ser} alto.', a:['soy'], e:'ser est irrégulier : soy, eres, es...'},
+      {s:'Vosotros {escribir} una carta.', a:['escribís'], e:'-ir avec vosotros : -ís.'},
       {s:'Nosotros {ir} al cine.', a:['vamos'], e:'ir est irrégulier : voy, vas, va, vamos...'}
     ]},
     {type:'choice', title:'Les terminaisons', items:[
