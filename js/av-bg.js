@@ -1,10 +1,8 @@
-/* Rotation permanente : les fonds avengers + licorne sont melanges aux fonds d'origine, sans date limite. */
+/* Fonds d'ecran : uniquement Avengers + licorne (15/12/2026 — demande Frederic). */
 (function(){
-  var orig = window.BG_ALL;
   window.BG_ALL = function(){
-    var base = orig();
-    if (window.AV_BGS && window.AV_BGS.length) return base.concat(window.AV_BGS);
-    return base;
+    if (window.AV_BGS && window.AV_BGS.length) return window.AV_BGS.slice();
+    return (window.BGS || []).slice();
   };
   var refresh = function(){ try { if (window.setBg) window.setBg(); } catch(e){} };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(refresh, 100); });
