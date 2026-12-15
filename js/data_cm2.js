@@ -205,6 +205,61 @@ generic: {
 }
 };
 
+// ===== Ajout : questionnaire « Révision » (+6 points par module CM2) pour atteindre >= 100 points =====
+(function(){
+  var add = function(id, items){
+    window.DATACM2.generic[id].lists.push({type:'choice', title:'Révision', items: items});
+  };
+  add('cm2gram', [
+    {q:'Dans « Les enfants jouent dehors », « Les enfants » est :', opts:['le sujet','le COD','un adjectif'], a:0, e:'Qui joue ? Les enfants.'},
+    {q:'« Manga » est un mot venu du :', opts:['japonais','anglais','espagnol'], a:0, e:'Manga = japonais.'},
+    {q:'La nature de « rapidement » est :', opts:['un adverbe','un nom','un verbe'], a:0, e:'Il décrit comment (vite).'},
+    {q:'Dans « Elle offre des fleurs à sa mère », « à sa mère » est :', opts:['un COI','le sujet','un COD'], a:0, e:'Offre à qui ? COI.'},
+    {q:'Le contraire de « courageux » est :', opts:['lâche','fort','grand'], a:0, e:'Sans courage.'},
+    {q:'« Il a gagné » : « gagné » est :', opts:['un participe passé','un adjectif','un nom'], a:0, e:'Avec avoir, participe passé.'}
+  ]);
+  add('cm2conj', [
+    {q:'Imparfait de « finir » à la 1re personne du pluriel :', opts:['nous finissions','nous finis','nous finîmes'], a:0, e:'Radical finiss- + -ions.'},
+    {q:'Passé composé de « aller » à la 3e personne du singulier :', opts:['il est allé','il a allé','il allait'], a:0, e:'Être + participe passé, accord.'},
+    {q:'Le verbe avoir à la 3e personne du singulier s’écrit :', opts:['a','à'], a:0, e:'a = verbe avoir ; à = préposition, avec un accent grave.'},
+    {q:'« Ses » ou « ces » ? « ___ chaussures sont sales » :', opts:['ces','ses'], a:0, e:'Ces = démonstratif (ces chaussures).'},
+    {q:'Imparfait de « être » à la 2e personne du singulier :', opts:['tu étais','tu fus','tu es'], a:0, e:'Étais.'},
+    {q:'« Ils ___ (venir) en retard » au passé composé :', opts:['sont venus','ont venus','viennent'], a:0, e:'Être + venus, accord avec ils.'}
+  ]);
+  add('cm2nombres', [
+    {q:'0,5 × 10 =', opts:['5','50','0,05'], a:0, e:'Virgule à droite : 5.'},
+    {q:'Les 2/5 de 30 =', opts:['12','15','6'], a:0, e:'30 ÷ 5 × 2 = 12.'},
+    {q:'7,8 + 2,5 =', opts:['10,3','9,13','10,13'], a:0, e:'7,8 + 2,5 = 10,3.'},
+    {q:'Quel nombre est le plus grand ?', opts:['0,9','0,75','0,09'], a:0, e:'0,9 > 0,75 > 0,09.'},
+    {q:'1/4 de 100 =', opts:['25','40','4'], a:0, e:'Le quart de 100.'},
+    {q:'Convertis 250 centimes en euros :', opts:['2,50 €','25 €','0,25 €'], a:0, e:'100 centimes = 1 €.'}
+  ]);
+  add('cm2geo', [
+    {q:'Aire d’un rectangle de 5 cm sur 3 cm :', opts:['15 cm²','16 cm','8 cm²'], a:0, e:'L × l = 5 × 3 = 15 cm².'},
+    {q:'Périmètre d’un carré de côté 4 cm :', opts:['16 cm','8 cm','4 cm'], a:0, e:'4 × 4 = 16 cm.'},
+    {q:'50 % de 80 =', opts:['40','8','50'], a:0, e:'La moitié de 80.'},
+    {q:'25 % de 200 =', opts:['50','25','100'], a:0, e:'Le quart de 200.'},
+    {q:'Aire d’un triangle de base 6 cm et hauteur 4 cm :', opts:['12 cm²','24 cm²','10 cm²'], a:0, e:'(6 × 4) ÷ 2 = 12 cm².'},
+    {q:'Sur une échelle 1:100, 1 cm représente :', opts:['100 cm = 1 m','10 cm','1 km'], a:0, e:'1 cm = 100 cm = 1 m.'}
+  ]);
+  add('cm2rev', [
+    {q:'La Révolution française commence en :', opts:['1789','1815','1914'], a:0, e:'Prise de la Bastille, 14 juillet 1789.'},
+    {q:'La Déclaration des droits de l’homme et du citoyen date de :', opts:['1789','1804','1848'], a:0, e:'Août 1789.'},
+    {q:'Napoléon se fait couronner empereur en :', opts:['1804','1789','1815'], a:0, e:'2 décembre 1804.'},
+    {q:'Le Code civil (Code Napoléon) date de :', opts:['1804','1848','1958'], a:0, e:'1804.'},
+    {q:'« Liberté, Égalité, Fraternité » est la :', opts:['devise de la République','loi de 1789','marque de voiture'], a:0, e:'Devise nationale.'},
+    {q:'La fin de l’Empire de Napoléon :', opts:['1815 (Waterloo)','1804','1830'], a:0, e:'Défaite de Waterloo, 1815.'}
+  ]);
+  add('cm2indus', [
+    {q:'La machine à vapeur est associée à :', opts:['James Watt','Newton','Edison'], a:0, e:'James Watt, 1769.'},
+    {q:'La Première Guerre mondiale a lieu de :', opts:['1914-1918','1939-1945','1870-1871'], a:0, e:'1914-1918.'},
+    {q:'Les « poilus » sont :', opts:['les soldats de 14-18','les mineurs','les marins'], a:0, e:'Surnom des soldats français.'},
+    {q:'La ville française de la soie qui grandit avec l’industrie au XIXe siècle :', opts:['Lyon','Paris','Marseille'], a:0, e:'Lyon, capitale de la soie, et ses usines textiles.'},
+    {q:'La colonisation au XIXe siècle :', opts:['l’extension des empires européens en Afrique et Asie','la conquête de l’Amérique','la décolonisation'], a:0, e:'Empires coloniaux.'},
+    {q:'Le traité de Versailles (fin de la Grande Guerre) est signé en :', opts:['1919','1918','1920'], a:0, e:'28 juin 1919.'}
+  ]);
+})();
+
 
 // ===== Ajout : fiches et leçons du cahier de vacances CM2 « Vers la 6ème » (Pass-education) =====
 (function(){
@@ -286,6 +341,48 @@ generic: {
       '<p>Angle <b>droit</b> (90°), <b>aigu</b> (moins), <b>obtus</b> (plus). Cercle : centre, rayon, diamètre (deux fois le rayon).</p>',
       '<h2>4. Proportionnalité et échelles</h2>',
       '<p>Vitesse : d = v × t (24 km/h pendant 4 h = 96 km). Pourcentages : 10 % de 250 000 = 25 000. Échelle d’un plan : 1 cm sur le plan = 2 m en vrai.</p>'
+    ]
+  });
+})();
+
+// ===== Enrichissement CM2 vérifié (15/12/2026 — règle CONTENT_RULES.md, sources en ligne confirmées) =====
+(function(){
+  var push = function(sec, items){
+    Object.keys(items).forEach(function(id){
+      var arr = window.DATACM2[sec][id] = window.DATACM2[sec][id] || [];
+      items[id].forEach(function(x){ arr.push(x); });
+    });
+  };
+  push('fiches', {
+    cm2gram: [
+      '<h2>Fiche — pièges nature/fonction</h2>',
+      '<p>Un même mot peut changer de nature : « un grand garçon » (adjectif) / « le grand de la classe » (nom). Toujours regarder le mot DANS sa phrase.</p>',
+      '<p>Le pronom remplace un nom pour éviter la répétition : « Marie chante. Elle chante. » (elle = sujet).</p>'
+    ],
+    cm2conj: [
+      '<h2>Fiche — leur/leurs et tout/tous</h2>',
+      '<p><b>leur</b> (singulier) : ils donnent leur avis. <b>leurs</b> (pluriel) : ils donnent leurs avis. Devant un verbe, « leur » est un pronom invariable : on leur parle.</p>',
+      '<p><b>tout</b> peut être adjectif (toute la journée), nom (en tout) ou adverbe (tout content). Au féminin devant une consonne : toute, toutes.</p>'
+    ],
+    cm2nombres: [
+      '<h2>Fiche — multiplier avec des décimaux</h2>',
+      '<p>Multiplier un décimal par un entier : 2,5 × 4 = 10 (25 × 4 = 100, puis on replace la virgule d\'un rang). <b>Piège</b> : multiplier par 0,1, c\'est diviser par 10 (3 × 0,1 = 0,3).</p>',
+      '<p><b>Ordre de grandeur</b> : 4,8 × 6 ≈ 5 × 6 = 30. Le résultat exact (28,8) doit rester proche : sinon, il y a une erreur à chercher.</p>'
+    ],
+    cm2geo: [
+      '<h2>Fiche — unités d\'aire et volume</h2>',
+      '<p>1 m² = 100 dm² = 10 000 cm² ; 1 cm² = 100 mm². Chaque unité d\aire vaut <b>100 fois</b> la suivante (pas 10 !).</p>',
+      '<p>Volume du pavé droit = longueur × largeur × hauteur (cm³, m³). 1 L = 1 dm³.</p>'
+    ],
+    cm2rev: [
+      '<h2>Fiche — de 1789 à la République : les étapes</h2>',
+      '<p>Mai 1789 : le roi convoque les <b>États généraux</b> (noblesse, clergé, tiers état). 20 juin : <b>serment du Jeu de Paume</b>. Nuit du <b>4 août 1789</b> : abolition des privilèges.</p>',
+      '<p><b>Piège d\'examen</b> : Bastille (juillet 1789) avant la République (1792), elle-même avant l\'Empire (1804). Range toujours les dates dans l\'ordre.</p>'
+    ],
+    cm2indus: [
+      '<h2>Fiche — inventions et arrière</h2>',
+      '<p>Fin XIXe : l\'<b>électricité</b> éclaire les villes, l\'<b>automobile</b> et le train rapprochent les distances. Le 25 juillet 1909, <b>Louis Blériot</b> traverse la Manche en avion.</p>',
+      '<p>Grande Guerre : <b>Clémenceau</b> dirige la France à partir de 1917 (« le père la Victoire »). Les femmes remplacent les hommes au front : c\'est l\'arrière.</p>'
     ]
   });
 })();
