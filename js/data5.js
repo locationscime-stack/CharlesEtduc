@@ -1896,3 +1896,29 @@ generic: {
     ]});
   }
 })();
+
+/* ===== Ajout hebdomadaire Révi5 (21/12/2026) : 4 exercices, modules existants ===== */
+(function(){
+  var D = window.DATA;
+  D.generic = D.generic || {};
+  var addList = function(id, list){
+    if(!D.generic[id]) D.generic[id] = { lists: [] };
+    if(!D.generic[id].lists.some(function(l){ return l.title === list.title; })) D.generic[id].lists.push(list);
+  };
+  addList('triangles', { type: 'fill', title: 'Problèmes de triangles', items: [
+    {s:'Un triangle isocèle a deux angles de base de 30°. L’angle du sommet principal mesure {réponse en °}°.', a:['120'], e:'180 − (30 + 30) = 120°.'},
+    {s:'Un triangle a des côtés de 10 cm, 6 cm et 5 cm. Ce triangle est-il possible ? Écris oui ou non : {oui / non}', a:['oui'], e:'6 + 5 = 11 > 10 : l’inégalité triangulaire est respectée.'}
+  ]});
+  addList('unites', { type: 'fill', title: 'Conversions : durées et aires', items: [
+    {s:'1 h 45 min = {en min} min', a:['105'], e:'60 + 45 = 105 min.'},
+    {s:'2,3 m² = {en cm²} cm²', a:['23000','23 000','23000,0'], e:'1 m² = 10 000 cm², donc 2,3 × 10 000 = 23 000 cm².'}
+  ]});
+  addList('angles', { type: 'fill', title: 'Angles : calculs rapides', items: [
+    {s:'Deux angles complémentaires : l’un mesure 27°. L’autre mesure {réponse en °}°.', a:['63'], e:'90 − 27 = 63°.'},
+    {s:'La bissectrice d’un angle de 117° forme deux angles de {réponse en °}° chacun.', a:['58,5','58.5'], e:'117 ÷ 2 = 58,5°.'}
+  ]});
+  addList('presente', { type: 'choice', title: 'Présent : verbes irréguliers', items: [
+    {q:'Yo ser, au présent :', opts:['soy','eres','es'], a:0, e:'ser : soy, eres, es, somos, sois, son.'},
+    {q:'Tú ir, au présent :', opts:['voy','vas','va'], a:1, e:'ir : voy, vas, va, vamos, vais, van.'}
+  ]});
+})();
